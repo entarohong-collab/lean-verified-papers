@@ -14,6 +14,28 @@ license:
   - CC-BY-4.0
 version: "1.0.0"
 date-released: 2026-12-20
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25443145
+    description: "Paper 1A on Zenodo (PDF, LaTeX source, Lean package)"
+  - type: doi
+    value: 10.5281/zenodo.25443369
+    description: "Paper 1B on Zenodo (PDF, LaTeX source, Lean package)"
+  - type: doi
+    value: 10.5281/zenodo.25443853
+    description: "Paper 4 on Zenodo (PDF, LaTeX source, Lean package)"
+  - type: doi
+    value: 10.5281/zenodo.25443957
+    description: "Paper 5 on Zenodo (PDF, LaTeX source, Lean package)"
+  - type: doi
+    value: 10.5281/zenodo.25444063
+    description: "Paper 6 on Zenodo (PDF, LaTeX source, Lean package)"
+  - type: doi
+    value: 10.5281/zenodo.25443508
+    description: "Paper 3A on Zenodo (PDF, LaTeX source, Lean package)"
+  - type: doi
+    value: 10.5281/zenodo.25443643
+    description: "Paper 3B on Zenodo (PDF, LaTeX source, Lean package)"
 keywords:
   - Lean 4
   - formal verification

@@ -5,6 +5,7 @@ Seven mathematics manuscripts by **Jae-Hwa Hong** (Independent Researcher, Repub
 - ORCID: [0009-0000-2426-2695](https://orcid.org/0009-0000-2426-2695)
 - Contact: entarohong@gmail.com
 - Companion repository (verification tool, Paper 2): [unified-verifier](https://github.com/entarohong-collab/unified-verifier)
+- Archived on Zenodo: every paper has its own DOI (see [DOIs](#dois))
 
 These are preprints. None of them has been peer reviewed yet.
 
@@ -21,6 +22,22 @@ These are preprints. None of them has been peer reviewed yet.
 | 3B | Maximum Stride Amplitude in Double Cumulative Sums of the Legendre Symbol | Number theory (math.NT) | New extremal result | `03_SL2F5_Spin_and_Legendre_Stride_Full_Lean` |
 
 The PDF of every paper is in [`papers/`](papers/). The LaTeX source of each paper is inside its package.
+
+## DOIs
+
+Each paper is archived on Zenodo with its PDF, its LaTeX source and its Lean package (ZIP).
+
+| Paper | DOI |
+|---|---|
+| 1A | [10.5281/zenodo.25443145](https://doi.org/10.5281/zenodo.25443145) |
+| 1B | [10.5281/zenodo.25443369](https://doi.org/10.5281/zenodo.25443369) |
+| 4 | [10.5281/zenodo.25443853](https://doi.org/10.5281/zenodo.25443853) |
+| 5 | [10.5281/zenodo.25443957](https://doi.org/10.5281/zenodo.25443957) |
+| 6 | [10.5281/zenodo.25444063](https://doi.org/10.5281/zenodo.25444063) |
+| 3A | [10.5281/zenodo.25443508](https://doi.org/10.5281/zenodo.25443508) |
+| 3B | [10.5281/zenodo.25443643](https://doi.org/10.5281/zenodo.25443643) |
+
+Paper 2 (verification tool): [10.5281/zenodo.25444151](https://doi.org/10.5281/zenodo.25444151); the tool itself, unified_verifier 1.2.3: [10.5281/zenodo.25444313](https://doi.org/10.5281/zenodo.25444313).
 
 ## What is machine-checked, and what is not
 
@@ -103,4 +120,4 @@ See [NOTICE](NOTICE).
 
 ## Citation
 
-Please cite the individual paper you use. Citation metadata for this repository is in [CITATION.cff](CITATION.cff).
+Please cite the individual paper you use, with its DOI (see [DOIs](#dois)). Citation metadata for this repository is in [CITATION.cff](CITATION.cff).
