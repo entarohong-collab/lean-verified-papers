@@ -1,0 +1,247 @@
+{
+  "package": "06_AHS_Conjecture_10_Finite_Certificates_Dim3",
+  "problem": "Averkov, Hojny, and Schymura (Math. Program. 197(2):1173-1200, 2023; arXiv:2105.12509) Conjecture 10",
+  "revision": "v3_public_release",
+  "verdict": "RESOLVED_AND_VERIFIED",
+  "timestamp_utc": "2026-12-20T06:23:13Z",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "exporter": "lean4export 3.1.0",
+  "self_contained_sources": true,
+  "external_workspace_paths_used": false,
+  "all_verified": true,
+  "total_lean_modules_verified": 4,
+  "total_lean_lines_verified": 4691,
+  "total_wall_sec": 944.31,
+  "hygiene": {
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "custom_axiom_count": 0,
+    "unused_core_module_excluded": true,
+    "warning_as_error": true,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "open_problem_count_note": {
+    "arxiv_2105_12509_solved": "3 of 3 (Conjecture 10, Question 19, Question 21)",
+    "journal_mp2023_solved": "3 of 5 (Conjecture 10, Question 20, Question 24)",
+    "journal_mp2023_still_open": "2 of 5 (Question 21 and Question 22 in fixed dimensions d >= 4)"
+  },
+  "scope_note": "Formally verified in Lean 4.35.0 across 4 active modules (4,691 lines): Cases 6a and 6b, unconditional SageMath-free Prop. 9, observer sufficiency, explicit X_{a,b} 4-facet relaxation, and the 6-case master assembly yielding both finite-certificate existence and rc_loc(X) = rc(X) (ahs_conjecture_10_rcLoc_eq_rc). Proved on paper and supplied as explicit hypotheses to the Lean master theorem: the 6-case structural observer dichotomy from AS2022 Section 6 (AverkovSchymura3DStructure, including the Case 4 pyramid reduction) and finite-relaxation existence by Weyl-Minkowski (hPoly).",
+  "manuscripts": {
+    "tex_rel": "Paper_AHS_C10_Finite_Certificates_Dim3.tex",
+    "tex_sha256": "8b0683123ef55d1605ec820eae22f8d99b9e1ea6b2d95522a553ea9600ed067b",
+    "tex_lines": 320,
+    "tex_bytes": 35807
+  },
+  "lean_modules": [
+    {
+      "module": "Defs",
+      "source_rel": "sources/Defs.lean",
+      "lines": 733,
+      "bytes": 41018,
+      "sha256": "5197a90700d41f50740cac3e8bbee365e62a7f91f307929ee8c7f852483f766a",
+      "compile_rc": 0,
+      "compile_sec": 78.01,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 115.96,
+      "inline_audited_decls": 2,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Parallel",
+      "source_rel": "sources/Parallel.lean",
+      "lines": 1738,
+      "bytes": 90166,
+      "sha256": "bb12fc0584641aa370686ae335e59f7df066f86977e48d62ad8a4c26eee62d9a",
+      "compile_rc": 0,
+      "compile_sec": 56.06,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 239.8,
+      "inline_audited_decls": 4,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Prop9",
+      "source_rel": "sources/Prop9.lean",
+      "lines": 974,
+      "bytes": 50115,
+      "sha256": "6e93b2cf3663e3e91280738ff3906c0b6c19b3c0022e20a4433e2a5ba326baf1",
+      "compile_rc": 0,
+      "compile_sec": 106.85,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 208.76,
+      "inline_audited_decls": 5,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Main",
+      "source_rel": "sources/Main.lean",
+      "lines": 1246,
+      "bytes": 67258,
+      "sha256": "85ec7afefdfbc964c5e843fa099dc4ff157f3672cf958b31b46c3554d4b8d472",
+      "compile_rc": 0,
+      "compile_sec": 31.47,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 27.37,
+      "inline_audited_decls": 8,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    }
+  ],
+  "crown_9_axioms": {
+    "checked_count": 9,
+    "missing": [],
+    "non_standard": {},
+    "axioms_by_decl": {
+      "AHSC10.ahs_conjecture_10_rcLoc_eq_rc": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSC10.ahs_conjecture_10_resolved": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSC10.case6b_conjecture10": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSC10.case6b_exact_equiv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSC10.case6a_delta2_prism_rc4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSC10.ahs_prop9_no_lt4_sep": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSC10.outsider_Xab_rc4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSC10.pyramid_conjecture10": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSC10.obs_sufficient_for_relaxation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "external_checkers_crown9": {
+    "requested_declarations": [
+      "AHSC10.ahs_conjecture_10_rcLoc_eq_rc",
+      "AHSC10.ahs_conjecture_10_resolved",
+      "AHSC10.case6b_conjecture10",
+      "AHSC10.case6b_exact_equiv",
+      "AHSC10.case6a_delta2_prism_rc4",
+      "AHSC10.ahs_prop9_no_lt4_sep",
+      "AHSC10.outsider_Xab_rc4",
+      "AHSC10.pyramid_conjecture10",
+      "AHSC10.obs_sufficient_for_relaxation"
+    ],
+    "all_requested_present_in_pp": true,
+    "utf8_ndjson_bytes": 104528764,
+    "ndjson_lines": 2045950,
+    "export_sec": 12.47,
+    "nanoda_bin": {
+      "rc": 0,
+      "checked_declarations": 11889,
+      "unpermitted_axiom_hard_error": true,
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elapsed_sec": 7.77
+    },
+    "con_leche_verified": {
+      "rc": 0,
+      "accepted_declarations": 10999,
+      "elapsed_sec": 5.66
+    },
+    "con_ron_verified": {
+      "rc": 0,
+      "accepted_declarations": 10999,
+      "elapsed_sec": 2.99
+    }
+  },
+  "external_checkers_all_printed_19": {
+    "requested_declarations": [
+      "AHSC10.delta3_no_3facet_sep",
+      "AHSC10.sqPyr_no_3facet_sep",
+      "AHSC10.fm_asymptotic_recession",
+      "AHSC10.interior_row_exists_on_z1",
+      "AHSC10.case6a_delta2_prism_rc4",
+      "AHSC10.case6b_parallel_lines_local_to_global",
+      "AHSC10.s2_no_3facet_sep",
+      "AHSC10.s3_no_3facet_sep",
+      "AHSC10.s4_no_3facet_sep",
+      "AHSC10.ahs_prop9_no_lt4_sep",
+      "AHSC10.conj10_of_rc_le_4",
+      "AHSC10.obs_sufficient_for_relaxation",
+      "AHSC10.finite_obs_conjecture10",
+      "AHSC10.outsider_Xab_rc4",
+      "AHSC10.pyramid_conjecture10",
+      "AHSC10.case6b_exact_equiv",
+      "AHSC10.case6b_conjecture10",
+      "AHSC10.ahs_conjecture_10_resolved",
+      "AHSC10.ahs_conjecture_10_rcLoc_eq_rc"
+    ],
+    "all_requested_present_in_pp": true,
+    "utf8_ndjson_bytes": 104886096,
+    "ndjson_lines": 2047161,
+    "export_sec": 13.59,
+    "nanoda_bin": {
+      "rc": 0,
+      "checked_declarations": 11899,
+      "unpermitted_axiom_hard_error": true,
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elapsed_sec": 8.75
+    },
+    "con_leche_verified": {
+      "rc": 0,
+      "accepted_declarations": 11009,
+      "elapsed_sec": 5.72
+    },
+    "con_ron_verified": {
+      "rc": 0,
+      "accepted_declarations": 11009,
+      "elapsed_sec": 3.03
+    }
+  },
+  "python_suite": {
+    "script": "sources/verify_ahs_c10_independent.py",
+    "sha256": "909474ea7b30666f1f7514babd3c9e32a388c3a5dcbcc004a00aa7fc4f515d34",
+    "rc": 0,
+    "elapsed_sec": 4.48,
+    "stdout": "PASS Case6a=72 InteriorRow=6734 Xab=103 Prop9_3core={'Delta_3': 121, 'S_2': 120, 'S_3': 119, 'S_4': 119}",
+    "ok": true
+  }
+}

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use these results or formalizations, please cite the corresponding paper."
+title: "Lean-Verified Papers: seven mathematics manuscripts with Lean 4 verification packages"
+type: software
+authors:
+  - family-names: Hong
+    given-names: Jae-Hwa
+    affiliation: "Independent Researcher, Republic of Korea"
+    orcid: "https://orcid.org/0009-0000-2426-2695"
+    email: entarohong@gmail.com
+repository-code: "https://github.com/entarohong-collab/lean-verified-papers"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+version: "1.0.0"
+date-released: 2026-12-20
+keywords:
+  - Lean 4
+  - formal verification
+  - mixed-integer convex representability
+  - relaxation complexity
+  - representation theory
+  - Legendre symbol

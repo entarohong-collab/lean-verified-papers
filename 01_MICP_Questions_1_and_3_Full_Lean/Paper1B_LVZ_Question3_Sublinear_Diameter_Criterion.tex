@@ -1,0 +1,524 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\proj}{proj}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cD}{\mathcal{D}}
+
+\begin{document}
+
+\title[Exact Diameter-Growth Criterion for Periodic Decomposition]{An Exact Diameter-Growth Criterion for Periodic Decomposition in Rational Mixed-Integer Convex Representability}
+
+\newcommand{\AuthorName}{Jae-Hwa Hong}
+\newcommand{\AuthorAddress}{Independent Researcher, Republic of Korea}
+\newcommand{\AuthorEmail}{entarohong@gmail.com}
+
+\author{\AuthorName}
+\address{\AuthorAddress}
+\email{\AuthorEmail}
+
+\date{December 20, 2026}
+
+\subjclass[2020]{Primary 90C11, 90C25; Secondary 52A20, 90C22}
+\keywords{Mixed-integer convex programming, periodic decomposition, rational recession cone, diameter growth, semidefinite representability}
+
+\begin{abstract}
+Lubin, Vielma, and Zadik (\emph{Math.\ Oper.\ Res.}\ \textbf{47} (2022), no.~1, 720--749; arXiv:1706.05135v3, Question~3, p.~33) ask whether the uniform diameter hypothesis of their periodic decomposition theorem (Theorem~5.1) can be relaxed. We give an affirmative answer and characterize all universal upper bounds of this type. Let $g : (0, \infty) \to [0, \infty)$ be any nonnegative function of the radius (with no monotonicity assumption). For closed rational mixed-integer convex representable sets, bounding the lengths of all line segments inside each sufficiently large closed ball of radius $R$ by $g(R)$ forces a finite decomposition into compact convex sets and closed periodic sets in every finite dimension \emph{if and only if} $\liminf_{R \to \infty} g(R)/R = 0$. Every failure admits a four-dimensional witness using three integer variables and one continuous auxiliary variable whose convex subsets are all individually bounded, valid in both the maximum norm and the standard Euclidean norm. We also document via an explicit $\sqrt{2}$ example why the unclosed recession cone $I'_\infty$ in Lubin, Vielma, and Zadik's Definition~5.1 cannot be replaced by the closed recession cone $I'_{\overline{\infty}}$. All numbered results in this paper---including Proposition~\ref{prop:unclosed-cone}, the general normed-space and Euclidean-metric equivalences of Theorem~\ref{thm:main}, Corollary~\ref{cor:sublinear}, and the explicit $\sqrt{R}$ and $1/(4\varepsilon)$ bounds of Proposition~\ref{prop:strict}---are formally verified in Lean~4.35.0 and independently re-checked by \texttt{leanchecker} and three external kernel checkers (\texttt{nanoda\_bin}, \texttt{con-leche}, and \texttt{con-ron}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Definitions, and Main Results}\label{sec:intro}
+
+We follow Definitions~1.1, 1.7, 3.2, 3.3, 5.1, and~5.2 of Lubin, Vielma, and Zadik~\cite{LVZ2022} (citing the PDF numbering of arXiv:1706.05135v3). Throughout this paper, we write $\Z_+ = \{0, 1, 2, \dots\}$ and $\N = \{1, 2, \dots\}$ for consistency with~\cite[p.~7]{LVZ2022}.
+
+\begin{definition}[Rational MICP representability and periodic decomposition]\label{def:rat-micpr}
+Let $E$ be a finite-dimensional real normed space. A set $S \subseteq E$ is \emph{mixed-integer convex representable} (MICP-R; {\cite[Definition~1.1, p.~2]{LVZ2022}}) if there exist $p, d \in \Z_+$ and a closed convex set $M \subseteq E \times \R^p \times \R^d$ such that
+\begin{equation}\label{eq:lift}
+x \in S \iff \exists y \in \R^p,\ \exists z \in \Z^d,\quad (x, y, z) \in M.
+\end{equation}
+Let $I = \proj_z(M) = \{z \in \R^d : \exists x \in E,\ \exists y \in \R^p,\ (x, y, z) \in M\}$ denote the \emph{real index set} prior to imposing integrality.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Recession cone; {\cite[Definition~3.2]{LVZ2022}}.)} For a (not necessarily closed) convex set $C \subseteq \R^d$, its recession cone is
+\[
+C_\infty = \{r \in \R^d : x + \lambda r \in C\ \forall x \in C,\ \forall \lambda \ge 0\},
+\]
+which is distinct in general from the closed recession cone $C_{\overline{\infty}} = (\cl(C))_\infty$.
+\item \emph{(Rational unboundedness; {\cite[Definitions~5.1--5.2]{LVZ2022}}.)} The set $I$ (and the representation~\eqref{eq:lift}) is \emph{rationally unbounded} (or simply \emph{rational}) if for every rational affine map $\mathcal{R} : \R^d \to \R^{d'}$, the image $I' = \mathcal{R}(I)$ is either bounded or satisfies
+\begin{equation}\label{eq:rat-test}
+\Z^{d'} \cap (I'_\infty \setminus \{0\}) \ne \varnothing.
+\end{equation}
+Note that~\eqref{eq:rat-test} uses the \emph{unclosed} recession cone $I'_\infty$, not $I'_{\overline{\infty}}$. Since translations preserve both boundedness and recession cones, testing rational linear maps suffices.
+\item \emph{(Periodic set; {\cite[Definition~1.7]{LVZ2022}}.)} A set $P \subseteq E$ is \emph{periodic} if there exists a nonzero vector $v \in E \setminus \{0\}$ such that $x + nv \in P$ for all $x \in P$ and all $n \in \N$ (equivalently, all $n \in \Z_+$, since $x \in P$ handles $n = 0$). No negative translates are required.
+\item \emph{(Finite decomposition $\cD(S)$.)} We write $\cD(S)$ if $S$ is the union of finitely many compact convex sets and finitely many closed periodic sets (each periodic piece may have its own period vector $v \ne 0$).
+\end{enumerate}
+\end{definition}
+
+In~\cite[Definition~3.3]{LVZ2022}, the diameter of a set is measured in the Euclidean norm $\|\cdot\|_2$. Theorem~5.1 of~\cite[p.~16]{LVZ2022} proves that if a closed rational MICP-R set $S$ has a uniform finite upper bound on the diameter of all its convex subsets, then $\cD(S)$ holds. In Section~7 of~\cite[p.~33]{LVZ2022}, the authors ask:
+
+\begin{quote}
+\emph{Question~3.} ``Can the geometric assumption on the diameter of convex subsets in Theorem~5.1 be relaxed?''
+\end{quote}
+
+Before stating our characterization, we record why using the \emph{unclosed} recession cone $I'_\infty$ in Definition~\ref{def:rat-micpr}(b) is essential: replacing $I'_\infty$ with $I'_{\overline{\infty}}$ breaks even the original uniform-diameter Theorem~5.1 of~\cite{LVZ2022}.
+
+\begin{proposition}[Indispensability of the unclosed recession cone $I'_\infty$]\label{prop:unclosed-cone}
+There exists a closed subset $S \subset \R^2$ admitting a representation~\eqref{eq:lift} with $d = 3$ integer variables and $p = 3$ continuous variables such that:
+\begin{enumerate}[label=(\roman*)]
+\item for every rational affine map $\mathcal{R}$, if $\mathcal{R}(I)$ is unbounded then $\Z^{d'} \cap ((\mathcal{R}(I))_{\overline{\infty}} \setminus \{0\}) \ne \varnothing$;
+\item every convex subset of $S$ has at most one point (so $S$ has uniform diameter~$0$);
+\item $\cD(S)$ fails.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Define a closed convex set $M \subseteq \R^2 \times \R^3 \times \R^3$ in variables $(x, y, z) = ((x_1, x_2), (y_1, y_2, y_3), (z_1, z_2, z_3))$ by the constraints
+\[
+x = (z_1, z_2), \qquad z_1 \ge 0, \qquad 0 \le z_3 \le \tfrac{1}{2}, \qquad y_1, y_2 \ge 0,
+\]
+\[
+y_3 = \sqrt{2}\,z_1, \qquad (z_2 - y_3)^2 \le 1 + y_1, \qquad y_1^2 \le y_2 z_3.
+\]
+The linear constraint $y_3 = \sqrt{2}\,z_1$ can be modeled using a rational conic projection (cf.~\cite[Lemma~A.1]{LVZ2022}), and the inequality $(z_2 - y_3)^2 \le 1 + y_1$ together with $y_1^2 \le y_2 z_3$ ($y_1, y_2, z_3 \ge 0$) defines a closed convex set (each is a rotated second-order cone constraint). Projecting $M$ onto $z$ leaves $I$ unaffected by the auxiliary variable $y_3$, giving
+\[
+I = \bigl\{(z_1, z_2, z_3) : z_1 \ge 0,\ 0 < z_3 \le \tfrac{1}{2}\bigr\} \cup \bigl\{(z_1, z_2, 0) : z_1 \ge 0,\ |z_2 - \sqrt{2}\,z_1| \le 1\bigr\}.
+\]
+(Indeed, for $z_3 > 0$, any $z_2 \in \R$ is feasible by taking $y_1 = \max(0, (z_2 - \sqrt{2}z_1)^2 - 1)$ and $y_2 = y_1^2 / z_3$; for $z_3 = 0$, the constraint $y_1^2 \le 0$ forces $y_1 = 0$ and hence $|z_2 - \sqrt{2}z_1| \le 1$.)
+
+Its closure $\cl(I) = [0, \infty) \times \R \times [0, 1/2]$ is a nonempty rational polyhedron. For any rational affine map $\mathcal{R} : \R^3 \to \R^{d'}$, if $\mathcal{R}(I)$ is unbounded then the nonempty rational polyhedron $\mathcal{R}(\cl(I))$ is also unbounded, so it contains a nonzero integral recession vector $r \in \Z^{d'} \cap ((\mathcal{R}(\cl(I)))_\infty \setminus \{0\})$. Since $\mathcal{R}(\cl(I)) \subseteq \cl(\mathcal{R}(I))$ and both are closed convex sets, let us check $(\mathcal{R}(\cl(I)))_\infty \subseteq (\cl(\mathcal{R}(I)))_\infty$: for any $u \in \mathcal{R}(I) \subseteq \mathcal{R}(\cl(I))$, we have $u + \lambda r \in \mathcal{R}(\cl(I)) \subseteq \cl(\mathcal{R}(I))$ for all $\lambda \ge 0$; by continuity of addition and closedness of $\cl(\mathcal{R}(I))$, the same holds for all $u \in \cl(\mathcal{R}(I))$. Hence $r \in \Z^{d'} \cap ((\mathcal{R}(I))_{\overline{\infty}} \setminus \{0\})$, establishing~(i).
+
+Imposing $z \in \Z^3$ with $0 \le z_3 \le 1/2$ forces $z_3 = 0$, which forces $y_1 = 0$ and therefore
+\[
+S = \bigl\{(z_1, z_2) \in \Z^2 : z_1 \ge 0,\ |z_2 - \sqrt{2}\,z_1| \le 1\bigr\}.
+\]
+As a subset of $\Z^2$, $S$ is closed and discrete, so every convex subset of $S$ has at most one point, proving~(ii). Finally, $S$ is infinite (for every $z_1 \in \Z_+$, the point $(z_1, \lfloor \sqrt{2}\,z_1 \rfloor)$ lies in $S$). Any compact piece of a decomposition meets $S$ in finitely many points. Any periodic piece $P \subseteq S$ containing $(z_1, z_2)$ with nonzero period $(a, b) \in \Z^2 \setminus \{0\}$ must satisfy $z_1 + na \ge 0$ (hence $a \ge 0$) and $|(z_2 - \sqrt{2}z_1) + n(b - \sqrt{2}a)| \le 1$ for all $n \in \N$, forcing $b = \sqrt{2}\,a$. By irrationality of $\sqrt{2}$, this implies $a = b = 0$, a contradiction. Thus $S$ contains no nonempty periodic subset at all, proving~(iii).
+\end{proof}
+
+We now state our main characterization. For any real normed space $(E, \|\cdot\|)$, any subset $S \subseteq E$, and any radius $R > 0$, define the local segment-length envelope
+\begin{equation}\label{eq:DS-def}
+D_S(R) = \sup\bigl\{\|x - y\| \mid [x, y] \subseteq S \cap \overline{B}(0, R)\bigr\},
+\end{equation}
+with the convention $D_S(R) = 0$ if the set is empty (where $[x,y] = \{(1-\lambda)x + \lambda y : 0 \le \lambda \le 1\}$ and $\overline{B}(0, R) = \{x \in E : \|x\| \le R\}$). By convexity of $\overline{B}(0, R)$, $D_S(R)$ is precisely the supremum of the diameters of all convex subsets of $S \cap \overline{B}(0, R)$.
+
+\begin{theorem}[Exact diameter-growth criterion]\label{thm:main}
+For any function $g : (0, \infty) \to [0, \infty)$, the following statements are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+\item In every finite-dimensional real normed space $(E, \|\cdot\|)$, every closed rational MICP-representable set $S \subseteq E$ satisfying $D_S(R) \le g(R)$ for all sufficiently large $R$ satisfies $\cD(S)$.
+\item Statement~(1) holds in $\R^4$ (equipped with either the maximum norm $\|\cdot\|_\infty$ or the standard Euclidean norm $\|\cdot\|_2$), even when restricted to sets whose convex subsets are all individually bounded.
+\item There exists a sequence of radii $R_i \to \infty$ with $g(R_i)/R_i \to 0$; equivalently,
+\[
+\liminf_{R \to \infty} \frac{g(R)}{R} = 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+Note that the quantifier over sets in~(1) and~(2) is essential: an individual set such as a line through the origin satisfies $\cD(S)$ despite having $D_S(R) = 2R$.
+
+\begin{corollary}\label{cor:sublinear}
+If $S$ is a closed rational MICP-representable set in a finite-dimensional real normed space and $\liminf_{R \to \infty} D_S(R)/R = 0$, then $\cD(S)$ holds. In particular, any sublinear growth bound such as $D_S(R) \le C(1 + R^\alpha)$ with $C > 0$ and $0 < \alpha < 1$ suffices.
+\end{corollary}
+
+The following example shows that Theorem~\ref{thm:main} is a strict relaxation of~\cite[Theorem~5.1]{LVZ2022}: unbounded convex fibers with sublinear growth are permitted.
+
+\begin{proposition}[Strict relaxation example]\label{prop:strict}
+Consider the set
+\[
+S_{\mathrm{par}} = \{(m, t) \in \Z \times \R : 0 \le t,\ t^2 \le m\} \subset \R^2,
+\]
+equipped with the maximum norm $\|\cdot\|_\infty$. Then $S_{\mathrm{par}}$ is closed and rational MICP-representable with $d = 1$ integer variable, possesses convex fibers of arbitrarily large length, satisfies the uniform estimate
+\[
+\|x - y\|_\infty \le \varepsilon \|x\|_\infty + \frac{1}{4\varepsilon}
+\]
+for every segment $[x, y] \subseteq S_{\mathrm{par}}$ and every $\varepsilon > 0$, and satisfies $D_{S_{\mathrm{par}}}(R) \le \sqrt{R}$ for all $R > 0$.
+\end{proposition}
+
+\begin{proof}
+The set $M = \{(x_1, x_2, z) \in \R^2 \times \R : x_1 = z,\ 0 \le x_2,\ x_2^2 \le z\}$ is closed and convex, and imposing $z \in \Z$ represents $S_{\mathrm{par}}$. Its real index set is $I = [0, \infty)$, which trivially passes the rational unboundedness test (any rational linear map sends $[0, \infty)$ either to $\{0\}$ or to a closed half-line spanned by a nonzero rational recession vector, a positive integer multiple of which is integral). Since $S_{\mathrm{par}} = \bigcup_{m \in \Z_+} (\{m\} \times [0, \sqrt{m}])$ is a locally finite union of closed sets, it is closed. At $m = n^2$, the vertical fiber has length $n$, so convex subsets have unbounded diameter.
+
+For any segment $[x, y] \subseteq S_{\mathrm{par}}$ with $x = (m_1, t_1)$ and $y = (m_2, t_2)$, integrality of the first coordinate forces $m_1 = m_2 = m \in \Z_+$. Thus $\|x - y\|_\infty = |t_1 - t_2| \le \sqrt{m}$, while $\|x\|_\infty \ge m$. For any $R > 0$, if $x, y \in \overline{B}(0, R)$ then $m \le R$, so $\|x - y\|_\infty \le \sqrt{R}$, giving $D_{S_{\mathrm{par}}}(R) \le \sqrt{R}$. For any $\varepsilon > 0$, expanding $\bigl(\sqrt{\varepsilon m} - \frac{1}{2\sqrt{\varepsilon}}\bigr)^2 \ge 0$ gives $\sqrt{m} \le \varepsilon m + \frac{1}{4\varepsilon}$, and hence
+\[
+\|x - y\|_\infty \le \sqrt{m} \le \varepsilon m + \frac{1}{4\varepsilon} \le \varepsilon \|x\|_\infty + \frac{1}{4\varepsilon}.
+\]
+\end{proof}
+
+(Note also that $S_{\mathrm{par}}$ is visibly periodic with period $(1, 0)$. Both Proposition~\ref{prop:unclosed-cone} and Proposition~\ref{prop:strict} are illustrated in Figure~\ref{fig:q3-mechanisms}.)
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  % Panel (a): Irrational strip at z_3 = 0
+  \begin{scope}[xshift=0cm]
+    \node[font=\small,anchor=south] at (2.5,7.3) {(a) Prop.~\ref{prop:unclosed-cone}: $S$ at $z_3 = 0$};
+    % Shaded strip |z_2 - sqrt(2)*z_1| <= 1 clipped to [0,5] x [-1,7.1]
+    \fill[blue!10] (0,-1) -- (5,6.071) -- (5,7.1) -- (4.313,7.1) -- (0,1) -- cycle;
+    % Light lattice grid
+    \draw[gray!28,very thin] (0,-1) grid (5,7);
+    \draw[->,>=stealth,thick] (-0.2,0) -- (5.5,0) node[right,font=\scriptsize] {$z_1$};
+    \draw[->,>=stealth,thick] (0,-1.2) -- (0,7.3) node[above,font=\scriptsize] {$z_2$};
+    % Center line z_2 = sqrt(2)*z_1 and strip bounds
+    \draw[dashed,blue!70!black,thick] (0,0) -- (5,7.071);
+    \draw[blue!45!black,thin] (0,-1) -- (5,6.071);
+    \draw[blue!45!black,thin] (0,1) -- (4.313,7.1);
+    % Discrete integer points of S in [0,5] x [-1,7]
+    \foreach \x/\y in {0/0, 0/1, 1/1, 1/2, 2/2, 2/3, 3/4, 3/5, 4/5, 4/6, 5/7} {
+      \fill[red!75!black] (\x,\y) circle (0.13);
+    }
+    % Annotation box for closure of I
+    \node[draw,rounded corners=2pt,fill=white,font=\scriptsize,align=left,anchor=north west] at (0.15,6.85) {$S \subset \Z^2$: diam.\ $0$,\\no period ($\sqrt{2} \notin \mathbb{Q}$)};
+    \node[draw,rounded corners=2pt,fill=yellow!15,font=\scriptsize,align=left,anchor=south east] at (5.35,-0.95) {$0 < z_3 \le \tfrac{1}{2}$ fills\\$\cl(I) = [0,\infty)\!\times\!\R\!\times\![0,\tfrac{1}{2}]$};
+  \end{scope}
+
+  % Panel (b): Parabolic comb S_par
+  \begin{scope}[xshift=9.2cm,yscale=1.4]
+    \node[font=\small,anchor=south] at (4.5,5.2) {(b) Prop.~\ref{prop:strict}: $S_{\mathrm{par}}$ inside $\overline{B}_\infty(0,R)$};
+    % Box B_inf(0, R) for R = 9
+    \fill[gray!8] (0,0) rectangle (9,4.2);
+    \draw[dashed,gray!70!black,thick] (9,0) -- (9,4.2);
+    \draw[->,>=stealth,thick] (-0.3,0) -- (9.8,0) node[right,font=\scriptsize] {$m$};
+    \draw[->,>=stealth,thick] (0,-0.2) -- (0,4.5) node[above,font=\scriptsize] {$t$};
+    % Envelope t = sqrt(m)
+    \draw[dashed,blue!70!black,thick] plot[domain=0:9,samples=45] (\x,{sqrt(\x)});
+    % Vertical fibers {m} x [0, sqrt(m)]
+    \foreach \m in {0,1,2,3,4,5,6,7,8,9} {
+      \draw[red!75!black,very thick] (\m,0) -- (\m,{sqrt(\m)});
+      \fill[red!75!black] (\m,{sqrt(\m)}) circle (0.09);
+      \fill[red!75!black] (\m,0) circle (0.07);
+    }
+    % Height arrow at m = R = 9
+    \draw[<->,>=stealth,thick,blue!75!black] (9.35,0) -- (9.35,3);
+    \node[right,font=\scriptsize,blue!75!black] at (9.35,1.5) {$\sqrt{R}$};
+    % Period arrow v = (1,0)
+    \draw[->,>=stealth,very thick,black] (4.0,0.45) -- (5.0,0.45);
+    \node[above,font=\scriptsize] at (4.5,0.45) {$v=(1,0)$};
+    \node[below,font=\scriptsize] at (0,0) {$0$};
+    \node[below,font=\scriptsize] at (4,0) {$4$};
+    \node[below,font=\scriptsize] at (9,0) {$R=9$};
+    \node[left,font=\scriptsize] at (0,3) {$3$};
+    \node[font=\scriptsize,blue!70!black] at (6.0,3.25) {$t = \sqrt{m}$};
+    \node[draw,rounded corners=2pt,fill=white,font=\scriptsize,align=left,anchor=north west] at (0.3,4.05) {unbounded fibers,\\yet $D_{S_{\mathrm{par}}}(R) \le \sqrt{R} \ll R$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometric mechanisms illustrating Proposition~\ref{prop:unclosed-cone} and Proposition~\ref{prop:strict}. (a)~For $z_3 = 0$, the integer strip $S$ around the irrational line $z_2 = \sqrt{2}\,z_1$ is discrete and aperiodic, whereas positive $z_3 \in (0, 1/2]$ fills out the rational polyhedral closure $\cl(I)$. (b)~In $S_{\mathrm{par}}$, vertical fibers $\{m\} \times [0, \sqrt{m}]$ grow without bound yet remain strictly sublinear relative to $R$ and are periodic with period $(1, 0)$.}\label{fig:q3-mechanisms}
+\end{figure}
+
+\subsection*{Organization}
+Section~\ref{sec:sufficiency} proves the implication $(3) \implies (1)$ of Theorem~\ref{thm:main}. Section~\ref{sec:necessity} constructs the sharp four-dimensional counterexample $S_\lambda$, establishes its semidefinite lift and Euclidean metric transfer, and proves $(2) \implies (3)$, completing Theorem~\ref{thm:main} (since $(1) \implies (2)$ is trivial). Section~\ref{sec:declarations} provides attribution, the formal verification summary, and disclosures.
+
+\section{Proof of Sufficiency: $(3) \implies (1)$}\label{sec:sufficiency}
+
+\emph{Proof roadmap.} The argument proceeds by induction on the number of integer variables $d$ in three intuitive steps:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Scale extraction (Section~\ref{subsec:scales}):} along radii $R_i \to \infty$ with $g(R_i)/R_i \to 0$, extract integer scales $k_i \to \infty$ such that any segment in $S$ starting within $\overline{B}(0, Mk_i)$ has length $< k_i/M$.
+\item \emph{Common velocity (Section~\ref{subsec:velocity}):} split $\Z^d$ modulo~$2$ so that half-integral fibers lie in $S$. For an integral recession ray $r \in I_\infty$, convexity places the midpoints $L_i = (f_i + y)/2$ and $H_i = (x_0 + t_i)/2$ in the \emph{same} half-integral fiber, forcing every point $y \in X$ to drift along $r$ at the exact same asymptotic velocity $v = \lim f_i/k_i$.
+\item \emph{Periodicity vs.\ descent (Case~1 and Section~\ref{subsec:descent}):} if $v \ne 0$, then $\cl(X)$ is periodic with period $v$; if $v = 0$, entire real lines $z + \R r$ collapse into $S$, enabling rational projection $\pi_b$ onto $d - 1$ integer variables.
+\end{enumerate}
+
+Fix a finite-dimensional real normed space $(E, \|\cdot\|)$, a function $g : (0, \infty) \to [0, \infty)$, a sequence of radii $(R_i)$ with $R_i \to \infty$ and $g(R_i)/R_i \to 0$, and a closed rational MICP-representable set $S \subseteq E$ such that $D_S(R) \le g(R)$ for all $R \ge R_*$.
+
+\subsection{Uniform scale extraction}\label{subsec:scales}
+We first upgrade the two-endpoint bound $D_S(R)$ to a one-endpoint bound along the vanishing subsequence.
+
+\begin{lemma}[One-endpoint bound]\label{lem:one-endpoint}
+If $R \ge R_*$ and $g(R) < R/2$, then every segment $[x, y] \subseteq S$ with $\|x\| \le R/2$ satisfies $\|x - y\| \le g(R)$.
+\end{lemma}
+
+\begin{proof}
+Suppose $[x, y] \subseteq S$ and $\|x\| \le R/2$. If $\|y\| \le R$, then $[x, y] \subseteq S \cap \overline{B}(0, R)$ by convexity of the ball, so $\|x - y\| \le D_S(R) \le g(R)$. If $\|y\| > R$, then by the triangle inequality $\|y - x\| \ge \|y\| - \|x\| > R/2$. Putting $\lambda = \frac{R/2}{\|y - x\|} \in (0, 1)$ and $w = x + \lambda(y - x) \in [x, y] \subseteq S$, we have $\|w\| \le \|x\| + \lambda\|y - x\| \le R/2 + R/2 = R$, so $[x, w] \subseteq S \cap \overline{B}(0, R)$. This yields $R/2 = \|w - x\| \le D_S(R) \le g(R)$, contradicting $g(R) < R/2$.
+\end{proof}
+
+Construct an integer scale sequence $(k_i)_{i \ge 0}$ directly from the vanishing subsequence $(R_j)$ as follows. For each $i \ge 0$, put $M = i + 1$. Since $R_j \to \infty$ and $g(R_j)/R_j \to 0$, choose a radius $R = R^{(i)} \ge R_*$ from the subsequence such that
+\[
+\frac{R}{2} \ge M(M + 1) \qquad \text{and} \qquad g(R) \le \frac{R}{4M^2}.
+\]
+Note that automatically $g(R) \le R/(4M^2) \le R/4 < R/2$. Set
+\begin{equation}\label{eq:ki-def}
+k_i = \Bigl\lfloor \frac{R}{2M} \Bigr\rfloor.
+\end{equation}
+Then $k_i \ge M + 1 > M$ (hence $k_i \to \infty$), and $Mk_i \le R/2 < M(k_i + 1) < 2Mk_i$. For any segment $[x, y] \subseteq S$ with $\|x\| \le Mk_i$, we have $\|x\| \le R/2$, so Lemma~\ref{lem:one-endpoint} yields
+\begin{equation}\label{eq:scale-est}
+M\|x - y\| \le M g(R) \le \frac{R}{4M} < \frac{k_i + 1}{2} < k_i.
+\end{equation}
+Two immediate consequences follow from~\eqref{eq:scale-est}:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Individual boundedness:} Every convex subset $K \subseteq S$ is bounded. Indeed, fix $x_0 \in K$ and pick $i$ large enough that $\|x_0\| \le Mk_i$. Then every $y \in K$ satisfies $[x_0, y] \subseteq S$, hence $\|y - x_0\| < k_i/M$.
+\item \emph{Asymptotic shrinking:} Along any subsequence of $(k_i)$, if $[x_i, y_i] \subseteq S$ and $\|x_i\|/k_i$ remains bounded, then $(x_i - y_i)/k_i \to 0$. Indeed, once $\|x_i\|/k_i \le M_0$, every $i \ge M_0$ has $\|x_i\| \le Mk_i$, so $\|x_i - y_i\|/k_i < 1/M = 1/(i+1) \to 0$.
+\end{enumerate}
+
+\subsection{Induction invariant and parity splitting}\label{subsec:parity}
+Project out the continuous auxiliary variables in~\eqref{eq:lift} to obtain a convex set $G = \{(x, z) \in E \times \R^d : \exists y \in \R^p,\ (x, y, z) \in M\}$ whose fibers over $z \in \R^d$ are the convex sets $A_z = \{x \in E : (x, z) \in G\}$. Note that $G$ need not be closed, and its real index set is still $I = \{z \in \R^d : A_z \ne \varnothing\}$.
+
+We prove the following slightly stronger statement by induction on $d \in \Z_+$:
+\begin{quote}
+\textbf{Inductive claim $P(d)$.} \emph{If $G \subseteq E \times \R^d$ is convex, its real index set $I = \{z \in \R^d : A_z \ne \varnothing\}$ satisfies the rational unboundedness condition~\eqref{eq:rat-test}, and $X = \bigcup_{z \in \Z^d} A_z \subseteq S$, then $X$ is contained in a finite union of compact convex sets and closed periodic sets, each of which is a subset of $S$.}
+\end{quote}
+Applying $P(d)$ to the projection of $M$ (where $X = S$) proves $\cD(S)$.
+
+If $I$ is bounded, then $I \cap \Z^d$ is finite. For each $z \in I \cap \Z^d$, the fiber $A_z$ is a convex subset of $S$, hence bounded by~(a) above; since $S$ is closed, its closure $\cl(A_z)$ is a compact convex subset of $S$. This covers $X$ (and in particular establishes the base case $d = 0$, where $I \subseteq \R^0 = \{0\}$ is bounded).
+
+Assume now that $d \ge 1$, $P(d-1)$ holds, and $I$ is unbounded. Applying~\eqref{eq:rat-test} to the identity map yields a nonzero integral recession vector $r \in \Z^d \cap (I_\infty \setminus \{0\})$. Split $\Z^d$ into its $2^d$ parity classes $u + 2\Z^d$ ($u \in \{0, 1\}^d$). For each $u$, define the rescaled convex graph
+\[
+G^{(u)} = \{(x, w) \in E \times \R^d : (x, u + 2w) \in G\},
+\]
+with fibers $A^{(u)}_w = A_{u + 2w}$ and real index set $I^{(u)} = \frac{1}{2}(I - u)$. Clearly:
+\begin{itemize}
+\item $X = \bigcup_{u \in \{0,1\}^d} \bigcup_{w \in \Z^d} A^{(u)}_w$, so it suffices to cover each branch separately;
+\item since $w \mapsto u + 2w$ is a rational affine bijection, $I^{(u)}$ inherits the rational unboundedness condition~\eqref{eq:rat-test} by composition of rational affine maps;
+\item $\frac{1}{2}r \in (I^{(u)})_\infty$, and hence $r \in (I^{(u)})_\infty$ as well;
+\item for every \emph{half-integral} vector $w \in \frac{1}{2}\Z^d$, we have $u + 2w \in \Z^d$, so $A^{(u)}_w \subseteq S$.
+\end{itemize}
+Fix one nonempty branch $u$, and to simplify notation drop the superscript $(u)$: write $A_z$, $I$, and $X = \bigcup_{z \in \Z^d} A_z \subseteq S$, with $r \in \Z^d \cap (I_\infty \setminus \{0\})$ and $A_w \subseteq S$ for every $w \in \frac{1}{2}\Z^d$.
+
+If $A_z = \varnothing$ for all $z \in \Z^d$ in this branch, it is trivially covered by the empty union. Thus assume there exists some $z_0 \in I \cap \Z^d$ and pick $x_0 \in A_{z_0}$.
+
+\subsection{Common velocity via the midpoint identity}\label{subsec:velocity}
+Since $r \in I_\infty$ and $k_i \ge 1$, the fiber $A_{z_0 + k_i r}$ is nonempty for every $i \ge 0$; choose a point $f_i \in A_{z_0 + k_i r}$. By convexity of $G$, the point
+\[
+\Bigl(1 - \frac{1}{k_i}\Bigr)x_0 + \frac{1}{k_i} f_i
+\]
+belongs to the fiber $A_{z_0 + r}$. Because $A_{z_0 + r} \subseteq S$ is convex, it is bounded by~(a) of Section~\ref{subsec:scales}. Consequently the sequence $(f_i / k_i)_{i \ge 0}$ is bounded in the finite-dimensional space $E$. By compactness of closed balls in $E$, pass to a subsequence $(k_{i_\ell})_{\ell \ge 0}$ (which we relabel as $(k_i)$) such that
+\[
+\lim_{i \to \infty} \frac{f_i}{k_i} = v
+\]
+for some velocity vector $v \in E$.
+
+We claim that \emph{every} integral point $y \in X$ moves asymptotically with the same velocity $v$. Indeed, let $u \in \Z^d$, let $y \in A_u$, and for each $i$ pick any point $t_i \in A_{u + k_i r}$ (nonempty since $r \in I_\infty$). Consider the two midpoints
+\[
+L_i = \frac{f_i + y}{2}, \qquad H_i = \frac{x_0 + t_i}{2}.
+\]
+By convexity of $G$, both $L_i$ and $H_i$ belong to the fiber over the half-integral index
+\[
+\frac{(z_0 + k_i r) + u}{2} = \frac{z_0 + u + k_i r}{2} \in \frac{1}{2}\Z^d.
+\]
+Hence the entire segment $[L_i, H_i]$ lies inside that fiber, and therefore inside $S$. Since
+\[
+\frac{2L_i}{k_i} = \frac{f_i}{k_i} + \frac{y}{k_i} \to v,
+\]
+the sequence $(L_i / k_i)$ is bounded. Property~(b) of Section~\ref{subsec:scales} therefore forces $(H_i - L_i)/k_i \to 0$, so
+\[
+\frac{2H_i}{k_i} \to v.
+\]
+Because $2H_i/k_i = x_0/k_i + t_i/k_i$ and $x_0/k_i \to 0$, we conclude that
+\begin{equation}\label{eq:common-vel}
+\lim_{i \to \infty} \frac{t_i}{k_i} = v.
+\end{equation}
+Notice that~\eqref{eq:common-vel} holds for every choice of $u \in \Z^d$, $y \in A_u$, and $t_i \in A_{u + k_i r}$ along the \emph{same} subsequence $(k_i)$, with no diagonal extraction required.
+
+\medskip
+\noindent\emph{Case 1: $v \ne 0$.} For any $y \in A_u$ ($u \in \Z^d$), pick $t_i \in A_{u + k_i r}$ as above. By convexity of $G$, the point
+\[
+\Bigl(1 - \frac{1}{k_i}\Bigr)y + \frac{1}{k_i}t_i
+\]
+belongs to $A_{u + r} \subseteq X$. As $i \to \infty$, by~\eqref{eq:common-vel} these points converge to $y + v$. Thus $y + v \in \cl(X)$ for every $y \in X$. By continuity of translation, $\cl(X) + v \subseteq \cl(X)$, and iterating gives $x + nv \in \cl(X)$ for all $x \in \cl(X)$ and $n \in \Z_+$. Since $S$ is closed and $X \subseteq S$, the set $\cl(X)$ is a single closed periodic subset of $S$ containing $X$.
+
+\subsection{Zero velocity and coordinate descent}\label{subsec:descent}
+\noindent\emph{Case 2: $v = 0$.} We first show that every real-line fiber along the direction $r$ passing through an integer point is contained in $S$. Let $z \in \Z^d$, let $t \in \R$, and let $a \in A_{z + tr}$. Set $j = \lceil t \rceil \in \Z$, $c = j - t \in [0, 1)$, and $w = z + jr \in \Z^d$. For every $i \ge 0$, we have
+\[
+w + k_i r = (z + tr) + (c + k_i)r \in I
+\]
+because $c + k_i \ge k_i \ge 1 > 0$ and $r \in I_\infty$. Pick any $b_i \in A_{w + k_i r}$. Note that $w \in I$ as well (taking $c \ge 0$ in $(z + tr) + cr$), so picking any point in $A_w$ and applying~\eqref{eq:common-vel} with $v = 0$ yields $b_i / k_i \to 0$. Now consider the convex combination
+\[
+\frac{k_i}{k_i + c}\,a + \frac{c}{k_i + c}\,b_i,
+\]
+whose index is
+\[
+\frac{k_i}{k_i + c}(z + tr) + \frac{c}{k_i + c}(z + jr + k_i r) = z + \frac{k_i t + c(j + k_i)}{k_i + c}\,r = z + jr = w \in \Z^d,
+\]
+since $k_i t + c(j + k_i) = k_i(t + c) + cj = k_i j + cj = (k_i + c)j$. Hence this point lies in $A_w \subseteq S$. As $i \to \infty$, we have $\frac{k_i}{k_i + c} \to 1$ and $\frac{c}{k_i + c}b_i = \frac{c k_i}{k_i + c}\cdot\frac{b_i}{k_i} \to 0$, so the sequence converges to $a$. Because $S$ is closed, $a \in S$. Thus
+\begin{equation}\label{eq:line-closure}
+A_{z + tr} \subseteq S \qquad \text{for all } z \in \Z^d,\ t \in \R.
+\end{equation}
+
+Now descend from dimension $d$ to $d - 1$. Since $r \in \Z^d \setminus \{0\}$, pick a coordinate $h \in \{1, \dots, d\}$ with $r_h \ne 0$. For each residue $b \in \{0, 1, \dots, |r_h| - 1\}$, define the rational affine map $\pi_b : \R^d \to \R^{d-1}$ by deleting coordinate $h$ after projecting along $r$ onto the hyperplane $\{z_h = b\}$:
+\begin{equation}\label{eq:descent-proj}
+\pi_b(z)_j = z_j - \frac{z_h - b}{r_h}\,r_j \qquad (j \in \{1, \dots, d\} \setminus \{h\}).
+\end{equation}
+Define the projected convex graph $G_b = \{(x, \pi_b(z)) : (x, z) \in G\} \subseteq E \times \R^{d-1}$, with real index set $I_b = \pi_b(I)$.
+\begin{itemize}
+\item \emph{Rational unboundedness:} Since $\pi_b$ is a rational affine map, $I_b$ inherits~\eqref{eq:rat-test} from $I$ by composition of rational affine maps.
+\item \emph{Covering:} Every $z \in \Z^d$ satisfies $z_h \equiv b \pmod{|r_h|}$ for a unique $b \in \{0, \dots, |r_h| - 1\}$. For that $b$, $(z_h - b)/r_h \in \Z$, so $\pi_b(z) \in \Z^{d-1}$. Hence $X = \bigcup_{z \in \Z^d} A_z \subseteq \bigcup_{b=0}^{|r_h|-1} \bigcup_{w \in \Z^{d-1}} (G_b)_w$.
+\item \emph{Containment in $S$:} Conversely, suppose $w \in \Z^{d-1}$ and $(x, w) \in G_b$, so $x \in A_z$ for some $z \in \R^d$ with $\pi_b(z) = w$. Put $t = (z_h - b)/r_h \in \R$ and define $\tilde{z} = z - tr$. Then $\tilde{z}_h = b \in \Z$ and $\tilde{z}_j = w_j \in \Z$ for all $j \ne h$, so $\tilde{z} \in \Z^d$ and $z = \tilde{z} + tr$. By~\eqref{eq:line-closure}, $x \in A_{\tilde{z} + tr} \subseteq S$.
+\end{itemize}
+Applying the induction hypothesis $P(d-1)$ to each of the $|r_h|$ graphs $G_b$ covers $X$ by finitely many compact convex sets and closed periodic sets contained in $S$. This proves $P(d)$ and completes the proof of $(3) \implies (1)$. $\square$
+
+\section{Sharp Four-Dimensional Obstruction and Metric Transfer: $(2) \implies (3)$}\label{sec:necessity}
+
+Since $(1) \implies (2)$ is immediate, it remains to prove $(2) \implies (3)$. Suppose~(3) fails. Then $\liminf_{R \to \infty} g(R)/R > 0$, so there exists $\lambda > 0$ such that $g(R) > \lambda R$ for all sufficiently large $R$. We construct a four-dimensional witness $S_\lambda \subset \R^4$ violating~(2).
+
+\emph{Design intuition.} The integer constraints $1 \le x$, $x^2 \le y$, and $y^2 \le w$ create a superlinear spine $P_x = (x, x^2, x^4, \lambda x^3)$ that forces the first two coordinates $(a, b)$ of any candidate period vector $v = (a, b, c, d)$ to vanish. On the tight boundary $y = x^2$, the $3 \times 3$ positive semidefinite constraint~\eqref{eq:LMI} enforces the linear lock $xt = \lambda w$---pinning $x = \lambda c/d$ so no periodic piece can contain two spine points---while remaining strictly slack whenever $y > x^2$ so that the real index set $I$ stays rationally unbounded.
+
+For any fixed $\lambda > 0$, write points of $\R^4$ as $p = (x, y, w, t)$, equip $\R^4$ with the maximum norm $\|p\|_\infty = \max(|x|, |y|, |w|, |t|)$, and define
+\begin{equation}\label{eq:Slambda}
+S_\lambda = \bigl\{p = (x, y, w, t) \in \R^4 \mid x, y, w \in \Z,\ 1 \le x,\ x^2 \le y,\ y^2 \le w,\ 0 \le t \le \lambda w,\ (y = x^2 \implies xt = \lambda w)\bigr\}.
+\end{equation}
+
+\begin{proposition}[Properties of $S_\lambda$]\label{prop:Slambda}
+For every $\lambda > 0$:
+\begin{enumerate}[label=(\roman*)]
+\item $S_\lambda$ is closed in $\R^4$.
+\item $S_\lambda$ admits a closed rational MICP-R using $d = 3$ integer variables and $p = 1$ continuous auxiliary variable (via a $3 \times 3$ positive semidefinite constraint).
+\item Every convex subset of $S_\lambda$ is bounded, and every segment $[p, p'] \subseteq S_\lambda$ satisfies $\|p - p'\|_\infty \le \lambda \|p\|_\infty$ (and in fact $D_{S_\lambda}(R) \le \lambda R$ for all $R > 0$).
+\item $\cD(S_\lambda)$ fails.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) For integers $x, y$ satisfying $x^2 \le y$, the implication $y = x^2 \implies xt = \lambda w$ is equivalent to the closed disjunction $(y \ge x^2 + 1) \lor (xt = \lambda w)$. Since all other constraints defining $S_\lambda$ are closed (including $x, y, w \in \Z$), $S_\lambda$ is closed.
+
+(ii) Take $d = 3$ integer variables $z = (x, y, w) \in \Z^3$ (identified with the first three coordinates of $p$) and $p = 1$ continuous auxiliary variable $s \in \R$. Keep the closed convex constraints $1 \le x$, $x^2 \le y$, $y^2 \le w$, $0 \le t \le \lambda w$, and replace the implication $y = x^2 \implies xt = \lambda w$ by the closed convex linear matrix inequality
+\begin{equation}\label{eq:LMI}
+\begin{pmatrix}
+1 & x & t \\
+x & y & \lambda w \\
+t & \lambda w & s
+\end{pmatrix} \succeq 0.
+\end{equation}
+We verify that for any $(x, y, w, t)$ satisfying the convex inequalities, there exists $s \in \R$ satisfying~\eqref{eq:LMI} if and only if $(y = x^2 \implies xt = \lambda w)$:
+\begin{itemize}
+\item \emph{Forward direction:} Suppose~\eqref{eq:LMI} holds and $y = x^2$. Evaluating the quadratic form at $(a, b, c) = (-xb - t, b, 1)$ gives
+\[
+\bigl((-xb - t) + xb + t\bigr)^2 + 2(\lambda w - xt)b + (s - t^2) = s - t^2 + 2(\lambda w - xt)b \ge 0
+\]
+for every $b \in \R$. A linear function of $b$ bounded below on all of $\R$ must have zero slope, so $xt = \lambda w$.
+\item \emph{Reverse direction:} Suppose $y = x^2 \implies xt = \lambda w$. Choose $q \in \R$ such that $(y - x^2)q = \lambda w - xt$ (taking $q = 0$ if $y = x^2$, and $q = (\lambda w - xt)/(y - x^2)$ if $y > x^2$), and set $s = t^2 + (y - x^2)q^2$. Then for every $(a, b, c) \in \R^3$,
+\begin{align*}
+&\begin{pmatrix} a & b & c \end{pmatrix}
+\begin{pmatrix} 1 & x & t \\ x & y & \lambda w \\ t & \lambda w & s \end{pmatrix}
+\begin{pmatrix} a \\ b \\ c \end{pmatrix} \\
+&\quad = a^2 + 2xab + 2tac + yb^2 + 2\lambda w bc + \bigl(t^2 + (y - x^2)q^2\bigr)c^2 \\
+&\quad = (a + xb + tc)^2 + (y - x^2)(b + qc)^2 \ge 0,
+\end{align*}
+so~\eqref{eq:LMI} holds.
+\end{itemize}
+Notice also that the quadratic epigraph constraints $x^2 \le y$ and $y^2 \le w$ are closed convex inequalities (representable as $2 \times 2$ semidefinite constraints $\bigl(\begin{smallmatrix} 1 & x \\ x & y \end{smallmatrix}\bigr) \succeq 0$ and $\bigl(\begin{smallmatrix} 1 & y \\ y & w \end{smallmatrix}\bigr) \succeq 0$).
+
+The real index set is exactly $I = \{(x, y, w) \in \R^3 : 1 \le x,\ x^2 \le y,\ y^2 \le w\}$, because for any $(x, y, w)$ in this set, setting $t = \lambda w / x$ satisfies $0 \le t \le \lambda w$ (since $x \ge 1$ and $w \ge 1$) and $xt = \lambda w$ identically. To check the rational unboundedness condition~\eqref{eq:rat-test}, let $A \in \mathbb{Q}^{d' \times 3}$ be any rational linear map. If $A = 0$, then $A(I) = \{0\}$ is bounded. Otherwise, let $j \in \{1, 2, 3\}$ be the largest index such that the $j$-th column $A e_j$ of $A$ is nonzero. We claim $A e_j \in (A(I))_\infty$. Indeed, given any $u = A(x, y, w) \in A(I)$ and any $\tau \ge 0$, define $(x', y', w')$ by increasing coordinate $j$ by $\tau$ and adjusting later coordinates upward to maintain the inequalities:
+\begin{itemize}
+\item if $j = 3$: set $(x', y', w') = (x, y, w + \tau)$;
+\item if $j = 2$: set $(x', y', w') = (x, y + \tau, \max(w, (y + \tau)^2))$;
+\item if $j = 1$: set $(x', y', w') = (x + \tau, \max(y, (x + \tau)^2), \max(w, y'^2))$.
+\end{itemize}
+In every case $(x', y', w') \in I$, and because all columns of $A$ strictly after column $j$ vanish, we have $A(x', y', w') = A(x, y, w) + \tau A e_j = u + \tau A e_j \in A(I)$. Clearing denominators by a positive integer $N$ gives a nonzero integral recession vector $N A e_j \in \Z^{d'} \cap ((A(I))_\infty \setminus \{0\})$. Hence $I$ is rationally unbounded.
+
+(iii) Any segment $[p, p'] \subseteq S_\lambda$ must have constant $(x, y, w)$ coordinates (since the first three coordinates of every point in $S_\lambda$ are integers). Since $0 \le t, t' \le \lambda w$, we obtain
+\[
+\|p - p'\|_\infty = |t - t'| \le \lambda w \le \lambda \|p\|_\infty.
+\]
+Hence every convex subset of $S_\lambda$ lies on a single vertical fiber of length at most $\lambda w$ (so is bounded), and $D_{S_\lambda}(R) \le \lambda R$ for all $R > 0$. (The same estimate holds in the Euclidean norm $\|p\|_2$ in these explicit coordinates, since $\|p - p'\|_2 = |t - t'| \le \lambda w \le \lambda \|p\|_2$.)
+
+(iv) Consider the infinite family of boundary points
+\[
+P_x = (x, x^2, x^4, \lambda x^3) \in S_\lambda \qquad (x \in \N).
+\]
+Suppose $U \subseteq S_\lambda$ is a periodic subset with nonzero period $v = (a, b, c, d) \in \R^4 \setminus \{0\}$, and suppose $P_x \in U$. For every $n \in \Z_+$, we have $P_x + nv = (x + na, x^2 + nb, x^4 + nc, \lambda x^3 + nd) \in S_\lambda$, so
+\[
+(x + na)^2 \le x^2 + nb \qquad \text{and} \qquad (x^2 + nb)^2 \le x^4 + nc.
+\]
+Letting $n \to \infty$ in the first inequality forces $a = 0$; substituting $a = 0$ and letting $n \to \infty$ in the second forces $b = 0$. Since $a = b = 0$, the second coordinate of $P_x + nv$ remains equal to $x^2 = (x + na)^2$, so the boundary condition in~\eqref{eq:Slambda} enforces
+\[
+x(\lambda x^3 + nd) = \lambda(x^4 + nc) \implies xd = \lambda c
+\]
+for all $n \ge 1$. Because $v = (0, 0, c, d) \ne 0$ and $xd = \lambda c$ with $\lambda > 0$, we must have $d \ne 0$ and $c \ne 0$, and the relation $x = \lambda c / d$ uniquely determines $x$. Therefore every periodic subset of $S_\lambda$ contains at most one point of $\{P_x : x \in \N\}$. (Notice that this works identically with any unbounded subset of $\N$, such as the negative Pell witnesses $x_i = 5q_i + 4$ used in our Lean~4 formalization.)
+
+On the other hand, every compact (hence bounded) subset of $S_\lambda$ has bounded first coordinate, so it contains only finitely many points of $\{P_x : x \in \N\}$. Consequently, no finite union of compact convex sets and closed periodic sets can cover $S_\lambda$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}: $(2) \implies (3)$]
+Suppose~(3) fails, so there exists $\lambda > 0$ such that $g(R) > \lambda R$ for all sufficiently large $R$. For the maximum norm $\|\cdot\|_\infty$ on $\R^4$, Proposition~\ref{prop:Slambda} shows directly that $S_\lambda$ is closed, rational MICP-representable, has only bounded convex subsets, satisfies $D_{S_\lambda}(R) \le \lambda R < g(R)$ for all sufficiently large $R$, and fails $\cD(S_\lambda)$, contradicting~(2).
+
+For the standard Euclidean norm $\|\cdot\|_2$ on $\R^4$, let $T : (\R^4, \|\cdot\|_2) \to (\R^4, \|\cdot\|_\infty)$ be a linear homeomorphism (e.g., the identity map, where $\|T\| \le A = 1$ and $\|T^{-1}\| \le B = 2$; or in general any linear isomorphism with operator norm bounds $\|T\| \le A$ and $\|T^{-1}\| \le B$, $A, B > 0$). Consider the preimage $\widetilde{S} = T^{-1}(S_{\lambda/(BA)}) \subset \R^4$.
+\begin{itemize}
+\item Pulling back the $x$-coordinates of the lift $M$ for $S_{\lambda/(BA)}$ along $T$ yields a closed convex lift for $\widetilde{S}$; since $T$ is surjective, the real index set $I$ is unchanged, so $\widetilde{S}$ is closed and rational MICP-representable.
+\item Since $T$ is a linear homeomorphism, it preserves boundedness of convex subsets, compactness, closedness, and one-sided periodicity in both directions. Hence $\cD(\widetilde{S})$ fails (otherwise applying $T$ would yield $\cD(S_{\lambda/(BA)})$).
+\item For any segment $[u, v] \subseteq \widetilde{S}$, its image $[Tu, Tv]$ lies in $S_{\lambda/(BA)}$, so Proposition~\ref{prop:Slambda}(iii) gives
+\[
+\|u - v\|_2 \le B\|Tu - Tv\|_\infty \le B \cdot \frac{\lambda}{BA}\,\|Tu\|_\infty \le \lambda \|u\|_2.
+\]
+Hence $D_{\widetilde{S}}(R) \le \lambda R < g(R)$ for all sufficiently large $R$.
+\end{itemize}
+Thus $\widetilde{S}$ contradicts~(2) in the standard Euclidean norm as well. (For the concrete choice $T = \mathrm{id}$, Proposition~\ref{prop:Slambda}(iii) already gives $D_{S_\lambda}(R) \le \lambda R$ directly in $\|\cdot\|_2$.) This completes the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Attribution, Formal Verification, and Declarations}\label{sec:declarations}
+
+\subsection*{Relation to prior literature}
+The variable boundary slope mechanism in $S_\lambda$ adapts the construction of Zadik, Lubin, and Vielma~\cite{ZLV2024} (see Lemma~2.1 in arXiv:2103.03379v1). Their set admits the vertical period $(0, 1, 0, 0)$; adding the integer coordinate $w \ge y^2$ eliminates that period and yields an obstruction at every positive linear rate $\lambda > 0$. Question~2 of~\cite{LVZ2022} asks solely for a characterization of compact MICP-R sets; it was recently resolved by Xu, Wei, and Yu~\cite[Theorem~2.1]{XWY2026}. Their Theorems~3.1--3.3 also characterize three unbounded classes---a compact set plus a closed convex cone, closed cones, and epigraphs of lower semicontinuous functions on compact domains---and within these classes give finite convex decompositions without any diameter-growth or rationality hypothesis. Theorem~\ref{thm:main} instead quantifies over all closed rational MICP-R sets with a prescribed diameter growth, without restricting to such a class.
+
+\subsection*{Formal verification summary}
+Every numbered result in this paper---Proposition~\ref{prop:unclosed-cone}, Theorem~\ref{thm:main} (including the $\liminf$ equivalence in \texttt{EReal} and both the $\|\cdot\|_\infty$ and $\|\cdot\|_2$ four-dimensional equivalences), Corollary~\ref{cor:sublinear} (including the $C(1+R^\alpha)$ specialization), Proposition~\ref{prop:strict} (including the explicit $1/(4\varepsilon)$ and $\sqrt{R}$ bounds and period $(1,0)$), Lemma~\ref{lem:one-endpoint} and the Section~\ref{subsec:scales} scale estimates, and Proposition~\ref{prop:Slambda}---has been formally verified in Lean~4.35.0 under \texttt{lean -DwarningAsError=true}, replayed with \texttt{leanchecker --tstack=400000}, and checked by three independent external proof checkers (\texttt{nanoda\_bin}, \texttt{con-leche --verified}, and \texttt{con-ron --verified}), using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}). Table~\ref{tab:lean} summarizes the core audited modules in the companion package.
+
+\begin{table}[ht]
+\centering
+\caption{Principal Lean~4.35.0 verification modules for this manuscript.}\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+File & Audited decls & Principal theorems \\
+\midrule
+\texttt{Standalone.lean} & 104 & \texttt{Recession.classification}, \texttt{Recession.local\_four\_suffice}, \texttt{Examples.sharpness}, \texttt{Examples.strict\_relaxation} \\
+\texttt{PaperCheck.lean} & 8 & \texttt{Paper.answer}, \texttt{Paper.sharp}, \texttt{Paper.strict} \\
+\texttt{EuclideanCheck.lean} & 7 & \texttt{MetricCheck.euclidean\_answer}, \texttt{euclidean\_sharp}, \texttt{euclidean\_failure} \\
+\texttt{UnclosedCone.lean} & 18 & \texttt{Paper1B.proposition\_1\_2}, \texttt{closure\_I}, \texttt{no\_period} \\
+\texttt{Paper1BClaims.lean} & 21 & \texttt{Paper1B.theorem\_1\_3}, \texttt{corollary\_1\_4}, \texttt{corollary\_1\_4\_power}, \texttt{proposition\_3\_1\_iii}, \texttt{lemma\_2\_1}, \texttt{tex\_scale}, \texttt{line\_example} \\
+\texttt{EuclidDirect.lean} & 7 & \texttt{Paper1B.euclid\_direct}, \texttt{euclid\_failure\_direct}, \texttt{DS\_SE\_le} \\
+\texttt{SqrtBound.lean} & 3 & \texttt{Examples.steps\_DS\_le\_sqrt}, \texttt{steps\_segment\_step\_bound} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Methodological notes: (1) In \texttt{Paper1BClaims.lean}, $\liminf_{R \to \infty} g(R)/R = 0$ is stated in \texttt{EReal} (and proved equivalent to the subsequence condition~(3) via \texttt{liminf\_eq\_zero\_iff}), avoiding \texttt{Mathlib}'s default value~$0$ for unbounded real \texttt{liminf}. (2) In \texttt{UnclosedCone.lean}, Proposition~\ref{prop:unclosed-cone}(i) is proved directly from the coordinate recession rays $e_1, e_2$ of $\cl(I) = [0,\infty) \times \R \times [0,1/2]$ (allowing arbitrary real translations, hence slightly stronger than rational affine maps) without invoking external rational-polyhedron theorems. (3) Because \texttt{SqrtBound.lean} builds on the modular \texttt{Diameter.lean}/\texttt{StrictGrowth.lean} split while \texttt{Paper1BClaims.lean} imports the consolidated \texttt{Standalone.lean} (which defines the same \texttt{Examples} namespace), those two branches are compiled in separate environments within the same verification script; the two definitions of $D_S(R)$ on $\R \times \R$ are syntactically identical.
+
+\subsection*{Data and code availability}
+The complete self-contained Lean~4.35.0 source files ($11$ Q3 modules including both the consolidated and modular splits), verification script, external proof-checker logs, and SHA-256 manifest are archived in the companion artifact package (\texttt{01\_MICP\_\allowbreak Questions\_1\_\allowbreak and\_3\_Full\_Lean}).
+
+\subsection*{Competing interests}
+The author declares no competing financial or non-financial interests.
+
+\subsection*{AI usage disclosure}
+During the preparation of this research and manuscript, large language model systems (Anthropic Claude and Google Gemini) were used for mathematical exploration, proof drafting, Lean~4 formalization, automated verification scripting, adversarial internal auditing, and LaTeX typesetting. All Lean~4 declarations summarized in Table~\ref{tab:lean} were independently compiled from scratch and verified by the Lean~4.35.0 kernel, \texttt{leanchecker}, \texttt{nanoda\_bin}, \texttt{con-leche}, and \texttt{con-ron} using standard axioms only. The written exposition, definition alignment, literature comparisons, and priority statements remain the responsibility of the human author and are submitted for standard independent peer review.
+
+\begin{thebibliography}{99}
+
+\bibitem{LVZ2022}
+M.~Lubin, J.~P.~Vielma, and I.~Zadik,
+\emph{Mixed-integer convex representability},
+Math.\ Oper.\ Res.\ \textbf{47} (2022), no.~1, 720--749; arXiv:1706.05135v3.
+
+\bibitem{XWY2026}
+T.~Xu, L.~Wei, and K.~Yu,
+\emph{A characterization of compact mixed-integer convex representable sets},
+arXiv:2612.03152v2 (2026).
+
+\bibitem{ZLV2024}
+I.~Zadik, M.~Lubin, and J.~P.~Vielma,
+\emph{Shapes and recession cones in mixed-integer convex representability},
+Math.\ Program.\ \textbf{204} (2024), 739--752; arXiv:2103.03379.
+
+\end{thebibliography}
+
+\end{document}

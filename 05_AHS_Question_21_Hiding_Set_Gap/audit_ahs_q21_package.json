@@ -1,0 +1,149 @@
+{
+  "package": "05_AHS_Question_21_Hiding_Set_Gap",
+  "timestamp_utc": "2026-12-19T22:25:03Z",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "self_contained_sources": true,
+  "all_verified": true,
+  "total_lean_modules_verified": 9,
+  "external_3kernels": {
+    "nanoda": {
+      "rc": 0,
+      "sec": 27.11,
+      "output": "Checked 35010 declarations with no errors"
+    },
+    "con-leche": {
+      "rc": 0,
+      "sec": 8.69,
+      "output": "con-leche: accepted 33329 declarations (--verified)"
+    },
+    "con-ron": {
+      "rc": 0,
+      "sec": 5.38,
+      "output": "con-ron: accepted 33329 declarations (--verified)"
+    }
+  },
+  "verify_q21_py": {
+    "rc": 0,
+    "sec": 178.21,
+    "stdout": "(A) edges checked, min margin, lower facets per period: (48, Fraction(2, 1), 32)\n(C) parts per period (16 points): 5\n(B) 4-sets checked, smallest witness value: (6416, (Fraction(1, 1), ((1, 1), (1, 2), (2, 1), (2, 2)), ((1, 1), (2, 2))))"
+  },
+  "modules": [
+    {
+      "module": "Q21Data",
+      "source_rel": "sources/lean/Q21Data.lean",
+      "sha256": "e36c85ff50dcbecf3fec5ee733958adaa2a918b98b3d115e62a85b46bd1d1575",
+      "compile_rc": 0,
+      "compile_sec": 5.4,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 40.37,
+      "audited_decls": 0,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Q21Win",
+      "source_rel": "sources/lean/Q21Win.lean",
+      "sha256": "2d1c55cc30aee7841f0e2ebd1a81359e469a306c609a9dada61a29179c7d2634",
+      "compile_rc": 0,
+      "compile_sec": 1.84,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 47.75,
+      "audited_decls": 0,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Q21Core",
+      "source_rel": "sources/lean/Q21Core.lean",
+      "sha256": "9d791761a4602ea8558e6f0f8eacb8a20fdd48caa9b80643fcc09c2b3cc1b285",
+      "compile_rc": 0,
+      "compile_sec": 57.24,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 168.9,
+      "audited_decls": 0,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Q21Main",
+      "source_rel": "sources/lean/Q21Main.lean",
+      "sha256": "03d81a7c6ec784b5298eeb04f1cef23492f8ec8d6db9dd58660b611193d6f1e0",
+      "compile_rc": 0,
+      "compile_sec": 93.13,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 117.41,
+      "audited_decls": 10,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Q21Ext",
+      "source_rel": "sources/lean/Q21Ext.lean",
+      "sha256": "7998bf847fa99757d144382d9a8b0b2011a28942a0257e93b865100e149c7a41",
+      "compile_rc": 0,
+      "compile_sec": 120.69,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 330.78,
+      "audited_decls": 11,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Q21Band2",
+      "source_rel": "sources/lean/Q21Band2.lean",
+      "sha256": "7ea69bf65644cdb869a40ea01895befa4dd1a28b985200be62a3d65c21edb555",
+      "compile_rc": 0,
+      "compile_sec": 166.78,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 165.09,
+      "audited_decls": 7,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Q21Count2",
+      "source_rel": "sources/lean/Q21Count2.lean",
+      "sha256": "ccccb30aaf09ea2538a4cb23121800db71be495836e105e35df38d6e8104f395",
+      "compile_rc": 0,
+      "compile_sec": 47.89,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 58.16,
+      "audited_decls": 7,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Q21HChi",
+      "source_rel": "sources/lean/Q21HChi.lean",
+      "sha256": "f19fc400b6b2894937feb038050e75333bf886ce1f29ae15bf71bf68a572e9e6",
+      "compile_rc": 0,
+      "compile_sec": 44.73,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 89.56,
+      "audited_decls": 5,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Q21Thm2",
+      "source_rel": "sources/lean/Q21Thm2.lean",
+      "sha256": "c267218fde473485effac99e5185a361fe5135a504677432e09a559280be0d8d",
+      "compile_rc": 0,
+      "compile_sec": 40.41,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 58.21,
+      "audited_decls": 7,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    }
+  ]
+}

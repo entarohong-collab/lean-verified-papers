@@ -1,0 +1,363 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\FDRep}{FDRep}
+\DeclareMathOperator{\rk}{rank}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+
+\newcommand{\AuthorName}{Jae-Hwa Hong}
+\newcommand{\AuthorAddress}{Independent Researcher, Republic of Korea}
+\newcommand{\AuthorEmail}{entarohong@gmail.com}
+
+\begin{document}
+
+\title[Positive Powers of Nongenuine Spin Characters of $\SL_2(\F_5)$]{Positive Powers of Nongenuine Spin Characters of $\SL_2(\F_5)$}
+
+\author{\AuthorName}
+\address{\AuthorAddress}
+\email{\AuthorEmail}
+
+\date{December 20, 2026}
+
+\subjclass[2020]{Primary 20C15; Secondary 19A22, 20G40, 68V20}
+\keywords{Binary icosahedral group, virtual characters, Adams and lambda-ring operations, exterior powers, symmetric powers, formal verification}
+
+\begin{abstract}
+A virtual character of a finite group may restrict to an ordinary (genuine) character on every proper subgroup without being genuine itself. We determine precisely how far standard tensor, symmetric, and exterior power operations detect this failure of global positivity in the faithful spin summand of the binary icosahedral group $G = \SL_2(\F_5) \cong 2.A_5$. Writing $U, U'$ (degree~$2$), $W = \Sym^3 U$ (degree~$4$), and $V = \Sym^5 U$ (degree~$6$) for the four faithful irreducible characters of $G$, every spin virtual character has the form $X = aU + bU' + cW + dV$ of degree $N = 2a + 2b + 4c + 6d$. Among positive-degree nongenuine spin virtual characters that restrict genuinely to every proper subgroup of $G$:
+\begin{enumerate}[label=(\arabic*)]
+\item If both $\Lambda^2 X$ and $\Sym^2 X$ are genuine, the minimum degree is $N = 6$, achieved uniquely by $(1, 1, -1, 1) = U + U' - W + V$, whose exterior cube $\Lambda^3 X = (3, 3, -1, 2)$ fails genuineness at~$W$.
+\item If $X^{\otimes j}$ and $\Sym^j X$ are genuine for all $j \ge 2$ and $\Lambda^j X$ is genuine for all $2 \le j \le N - 2$, the minimum degree is $N = 8$, achieved by exactly six characters on the fixed group~$G$, each generating an infinite family $X + tV$ ($t \in \Z_{\ge 0}$) of degree $8 + 6t$ with the same properties.
+\end{enumerate}
+The classification combines an explicit characterization of the proper-subgroup restriction cone with exact Newton forward-difference certificates modulo~$60$. All three parts of the main theorem---formulated directly over the matrix group $\SL_2(\F_5)$ and Mathlib's finite-dimensional complex representations $\FDRep\,\C\,G$, with $\Lambda^j$ and $\Sym^j$ defined via the standard $\lambda$-ring Adams--Newton recurrences---are formally verified in Lean~4.35.0 across $29$ modules, alongside a companion minimal $3$-vector integer orthogonal frame note (\texttt{TraceFrameOptimal.lean}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Theorem}\label{sec:intro}
+
+Let $G = \SL_2(\F_5) \cong 2.A_5$ be the binary icosahedral group of order~$120$, and let $R(G)$ denote its complex virtual character ring. Call a virtual character $f \in R(G)$ \emph{genuine} if every irreducible constituent of $f$ has a nonnegative integer multiplicity (equivalently, if $f$ is the character of an actual finite-dimensional complex representation of $G$). Call $f$ \emph{locally genuine} if its restriction $f|_H$ to every proper subgroup $H \subsetneq G$ is the character of an actual finite-dimensional complex representation of $H$.
+
+As observed by Booker~\cite[Section~2, following~(2.10)]{Booker2006} in the context of Artin's holomorphy conjecture, Brauer induction from proper subgroups does not preserve positivity on $2.A_5$: the virtual characters $V - U$, $V - U'$, and $V - W$ are locally genuine on every proper subgroup yet fail to be genuine on $G$. A natural structural question in representation rings and $\lambda$-rings is whether nonlinear power operations---tensor powers $X^{\otimes j}$, symmetric powers $\Sym^j X$, and exterior powers $\Lambda^j X$---suffice to detect nongenuineness once local genuineness holds.
+
+Recall that $G$ has nine conjugacy classes and nine complex irreducible characters: five even characters factoring through $G/\{\pm I\} \cong A_5$ (degrees $1, 3, 3, 4, 5$) and four faithful (\emph{spin}) irreducible characters:
+\begin{align*}
+U \ (\deg 2), &\qquad
+U' \ (\deg 2,\ \text{Galois conjugate of } U \text{ over } \Z[\tfrac{1+\sqrt{5}}{2}]), \\
+W = \Sym^3 U \ (\deg 4), &\qquad
+V = \Sym^5 U \ (\deg 6).
+\end{align*}
+Their exact values on all nine conjugacy classes of $G$ are recorded in Table~\ref{tab:spin-chars}.
+
+\begin{table}[ht]
+\centering
+\caption{Character table of the four faithful spin irreducibles of $G = \SL_2(\F_5)$ (with $\varphi = \frac{1+\sqrt{5}}{2}$ and $\bar{\varphi} = \frac{1-\sqrt{5}}{2}$).}\label{tab:spin-chars}
+\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Class (order) & $1$ & $-1$ & $4$ & $3$ & $6$ & $10A$ & $10B$ & $5A$ & $5B$ \\
+Class size & $1$ & $1$ & $30$ & $20$ & $20$ & $12$ & $12$ & $12$ & $12$ \\
+\midrule
+$U$ & $2$ & $-2$ & $0$ & $-1$ & $1$ & $\varphi$ & $\bar{\varphi}$ & $-\varphi$ & $-\bar{\varphi}$ \\
+$U'$ & $2$ & $-2$ & $0$ & $-1$ & $1$ & $\bar{\varphi}$ & $\varphi$ & $-\bar{\varphi}$ & $-\varphi$ \\
+$W$ & $4$ & $-4$ & $0$ & $1$ & $-1$ & $1$ & $1$ & $-1$ & $-1$ \\
+$V$ & $6$ & $-6$ & $0$ & $0$ & $0$ & $-1$ & $-1$ & $1$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Notice directly from Table~\ref{tab:spin-chars} that on the five classes of orders $\{1, 2, 3, 4, 6\}$, we have $U = U'$ and $V = U + W$---the elementary reason behind the Sylow-$5$-free branch of Proposition~\ref{prop:cone}.
+Any virtual character supported on the spin summand has integer coordinates
+\begin{equation}\label{eq:spin-coords}
+X = aU + bU' + cW + dV \qquad (a, b, c, d \in \Z), \qquad
+N = X(1) = 2a + 2b + 4c + 6d.
+\end{equation}
+We equip $R(G)$ with its standard $\lambda$-ring structure~\cite{AtiyahTall1969} defined by the Adams operations $\psi^k X(g) = X(g^k)$ ($k \ge 1$) and the Newton generating series
+\begin{equation}\label{eq:lambda-sigma}
+\lambda_t(X) = \sum_{j \ge 0} (\Lambda^j X)\, t^j = \exp\Bigl(\sum_{k \ge 1} (-1)^{k-1} \frac{\psi^k(X)}{k} t^k\Bigr),
+\qquad
+\sigma_t(X) = \sum_{j \ge 0} (\Sym^j X)\, t^j = \frac{1}{\lambda_{-t}(X)},
+\end{equation}
+so that $\lambda_t(A - B) = \lambda_t(A)/\lambda_t(B)$ and $(X^{\otimes j})(g) = X(g)^j$. Throughout, we work on the fixed group $G = \SL_2(\F_5)$, counting characters related by the outer automorphism ($U \leftrightarrow U'$) separately.
+
+\begin{theorem}\label{thm:main}
+Let $X = aU + bU' + cW + dV$ be a spin virtual character of $G = \SL_2(\F_5)$ of positive degree $N = X(1) > 0$ that is nongenuine on $G$ and locally genuine on every proper subgroup $H \subsetneq G$.
+\begin{enumerate}[label=(\arabic*)]
+\item If $\Lambda^2 X$ and $\Sym^2 X$ are both genuine, then $N \ge 6$. At degree $N = 6$, the unique such virtual character is
+\[
+(a, b, c, d) = (1, 1, -1, 1) = U + U' - W + V,
+\]
+whose exterior cube $\Lambda^3 X = 3U + 3U' - W + 2V$ is nongenuine (coefficient $-1$ at $W$).
+\item If $X^{\otimes j}$ and $\Sym^j X$ are genuine for every integer $j \ge 2$, and $\Lambda^j X$ is genuine for every integer $2 \le j \le N - 2$, then $N \ge 8$. At degree $N = 8$, the complete set of such virtual characters consists of six seeds:
+\begin{equation}\label{eq:six-seeds}
+(0, 0, -1, 2),\quad
+(-1, -1, 0, 2),\quad
+(-1, 0, 1, 1),\quad
+(0, -1, 1, 1),\quad
+(-1, 1, 2, 0),\quad
+(1, -1, 2, 0).
+\end{equation}
+\item For every seed $X$ listed in~\eqref{eq:six-seeds} and every integer $t \ge 0$, the virtual character $X + tV$ (of degree $8 + 6t$) is nongenuine on $G$, locally genuine on every proper subgroup of $G$, and satisfies genuineness of $Y^{\otimes j}$ ($j \ge 2$), $\Sym^j Y$ ($j \ge 2$), and $\Lambda^j Y$ ($2 \le j \le (8 + 6t) - 2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Why $\Lambda^{N-1} X$ is excluded]\label{rem:N-minus-1}
+Every element $g \in G$ generates a proper cyclic subgroup $\langle g \rangle \subsetneq G$ (since $G$ is non-cyclic), so local genuineness implies that $X|_{\langle g \rangle}$ is an actual representation of degree~$N$ with an honest multiset of $N$ root-of-unity eigenvalues. Because every element of $\SL_2(\F_5)$ is conjugate to its inverse, all characters of $G$ are real-valued and self-dual; moreover, since $G$ is perfect ($[G, G] = G$), $\det(X|_{\langle g \rangle}) = (\Lambda^N X)(g) = 1$ identically on $G$. Self-duality and trivial determinant give the palindrome identity $\Lambda^{N - j} X = \Lambda^j X$ for all $0 \le j \le N$, and in particular $\Lambda^{N - 1} X = X$. Requiring $\Lambda^{N - 1} X$ to be genuine would therefore require $X$ itself to be genuine.
+\end{remark}
+
+\begin{remark}[Scope]
+Theorem~\ref{thm:main} addresses the stated individual tensor, symmetric, and exterior power operations on $G = \SL_2(\F_5)$; it makes no claim regarding arbitrary general Schur functors or optimality across all finite groups. Figure~\ref{fig:spin-hierarchy} summarizes the degree thresholds visually.
+\end{remark}
+
+\begin{remark}[Relation to Heilbronn characters and to recent work]\label{rem:heilbronn}
+Following Heilbronn~\cite{Heilbronn1973} and Foote and Murty~\cite{FooteMurty1989}, a virtual character of a finite group is a \emph{Heilbronn character} if its inner product with every monomial character is nonnegative; it is \emph{minimal} if, in addition, it restricts to a character of every proper subgroup and of every proper quotient without being a character itself~\cite[Section~1]{Ginsberg2013}. Every virtual character $X$ in Theorem~\ref{thm:main} is a minimal Heilbronn character of $G$. Indeed, by Frobenius reciprocity its inner product with a character induced from a linear character of a proper subgroup is nonnegative; the only linear character of the perfect group $G$ is the trivial one, and $\langle X, 1 \rangle = 0$; and its restrictions to the proper quotients $G/\{\pm I\} \cong A_5$ and $G/G$ vanish because all constituents of $X$ are faithful. Minimal Heilbronn characters arise from hypothetical minimal counterexamples to Artin's holomorphy conjecture; see the survey~\cite{FGM2015} and~\cite{Ginsberg2011,Ginsberg2013}. Theorem~\ref{thm:main} therefore measures how far power operations detect minimal Heilbronn characters of positive degree on the spin summand of $\SL_2(\F_5)$.
+
+An analogous phenomenon for $A_5$ appears in a recent preprint of Liu, not yet refereed~\cite[Proposition~40.2]{Liu2026}: a virtual character $Y$ of $A_5$ with a negative coefficient satisfies, for every $n \ge 1$, the formal test $\langle Y^{\boxtimes n}|_J, \varphi \rangle \ge 0$ for all subgroups $J \le A_5^n$ and all linear characters $\varphi$ of $J$. Theorem~\ref{thm:main} concerns instead the operations $X^{\otimes j}$, $\Sym^j X$, and $\Lambda^j X$ on $G$ itself, and determines the minimal degrees exactly.
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  \node[draw,rounded corners=3pt,fill=gray!10,text width=2.9cm,minimum height=1.7cm,font=\scriptsize,align=center] (n24) at (0,0) {\textbf{$N = 2, 4$}\\($1 + 8$ nongenuine)\\[3pt]All caught by\\$\Lambda^2 X$ or $\Sym^2 X$\\(\textbf{0 survivors})};
+  \node[draw,rounded corners=3pt,fill=blue!10,text width=3.1cm,minimum height=1.7cm,font=\scriptsize,align=center] (n6) at (3.95,0) {\textbf{$N = 6$}\\($13$ nongenuine)\\[3pt]Unique survivor:\\$U + U' - W + V$\\Caught at $\Lambda^3 X$ ($-W$)};
+  \node[draw,rounded corners=3pt,fill=green!12,text width=3.2cm,minimum height=1.7cm,font=\scriptsize,align=center] (n8) at (8.05,0) {\textbf{$N = 8$}\\($34$ nongenuine)\\[3pt]\textbf{Exact 6 seeds}\\Pass $X^{\otimes j}, \Sym^j X\ (j \ge 2)$\\and $\Lambda^j X\ (2 \le j \le 6)$};
+  \node[draw,rounded corners=3pt,fill=yellow!18,text width=3.2cm,minimum height=1.7cm,font=\scriptsize,align=center] (nt) at (12.2,0) {\textbf{$N = 8 + 6t$}\\($t \in \Z_{\ge 0}$)\\[3pt]\textbf{6 infinite rays}\\$Y_t = X + tV$\\Pass all powers up to\\$\Lambda^{M_t - 2} Y_t$};
+  \draw[->,>=stealth,thick] (n24) -- (n6);
+  \draw[->,>=stealth,thick] (n6) -- (n8);
+  \draw[->,>=stealth,very thick] (n8) -- (nt) node[midway,above,font=\scriptsize] {$+tV$};
+\end{tikzpicture}
+\caption{Power-detection hierarchy on positive-degree, locally genuine, nongenuine spin virtual characters of $\SL_2(\F_5)$ (Theorem~\ref{thm:main}).}\label{fig:spin-hierarchy}
+\end{figure}
+
+\section{The Proper-Subgroup Restriction Cone and Degree $\le 8$ Enumeration}\label{sec:cone}
+
+\begin{proposition}[Characterization of local genuineness]\label{prop:cone}
+A spin virtual character $X = aU + bU' + cW + dV$ of $G = \SL_2(\F_5)$ restricts genuinely to every proper subgroup $H \subsetneq G$ if and only if
+\begin{equation}\label{eq:loc-cone}
+d \ge 0, \qquad
+c + d \ge 0, \qquad
+a + c + d \ge 0, \qquad
+b + c + d \ge 0, \qquad
+a + b + d \ge 0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+From the viewpoint of maximal subgroups~\cite{ATLAS}, the maximal proper subgroups of $G = 2.A_5$ are the binary tetrahedral group $2.A_4$ (order~$24$, normalizer of $Q_8$), the dicyclic group $2.D_{10}$ (order~$20$, normalizer of a cyclic subgroup of order~$5$), and the dicyclic group $2.S_3$ (order~$12$). Computing inner products on $T = 2.A_4$ and $N_5 = 2.D_{10}$ already yields all five inequalities of~\eqref{eq:loc-cone}:
+\begin{itemize}
+\item On $N_5 \cong 2.D_{10}$, the faithful irreducible spin characters consist of $U|_{N_5}$, $U'|_{N_5}$, and two conjugate $2$-dimensional characters summing to a $4$-dimensional character; evaluating character inner products gives $\langle X|_{N_5}, U|_{N_5} \rangle = a + c + d \ge 0$, $\langle X|_{N_5}, U'|_{N_5} \rangle = b + c + d \ge 0$, and multiplicity $d \ge 0$ on each remaining spin constituent.
+\item On $T \cong 2.A_4$, $U|_T = U'|_T$ is irreducible of degree~$2$ while $W|_T$ splits into two conjugate degree-$2$ characters and $V|_T = U|_T + W|_T$; hence $\langle X|_T, U|_T \rangle = a + b + d \ge 0$ and $\langle X|_T, W|_T \rangle = 2(c + d) \ge 0$.
+\end{itemize}
+(Note that cyclic subgroups alone do \emph{not} enforce $a + b + d \ge 0$: the tuple $(a, b, c, d) = (-1, -1, 0, 1)$ restricts genuinely to every cyclic subgroup of $G$, yet has $\langle X|_T, U|_T \rangle = -1$.)
+
+Conversely, suppose~\eqref{eq:loc-cone} holds and let $H \subsetneq G$ be any proper subgroup. One may conclude either via the maximal-subgroup list $\{2.A_4, 2.D_{10}, 2.S_3\}$ (noting that on $2.S_3$ the spin multiplicities are $(a + b + c + 2d,\, c + d,\, c + d) \ge 0$), or directly without invoking the classification of maximal subgroups (the path formalized in \texttt{LocalGenuine.lean}):
+\begin{itemize}
+\item If $H$ contains no element of order $5$ or $10$, then every element of $H$ has order in $\{1, 2, 3, 4, 6\}$. On those five conjugacy classes of $G$, $U$ and $U'$ take identical trace values and $V = U + W$, so $X|_H = (a + b + d)U|_H + (c + d)W|_H$, which is the restriction of an actual representation of $G$ because $a + b + d \ge 0$ and $c + d \ge 0$.
+\item If $H$ contains an element of order $5$ or $10$, then $H$ contains a Sylow $5$-subgroup of $G$. By Sylow conjugacy in $G$, a conjugate $g H g^{-1}$ contains our fixed order-$5$ element $x_5$. If $g H g^{-1}$ were not contained in $N_5 = N_G(\langle x_5 \rangle)$, it would contain a second Sylow $5$-subgroup $\langle q \rangle \ne \langle x_5 \rangle$; however, every pair $\{x_5, q\}$ of non-commuting order-$5$ elements generates all of $G = \SL_2(\F_5)$, contradicting $H \subsetneq G$. Thus $g H g^{-1} \le N_5$, and on $N_5$ we have $X|_{N_5} = (a + c + d)U|_{N_5} + (b + c + d)U'|_{N_5} + d L_{N_5}$ for an explicit $2$-dimensional integral representation $L_{N_5}$ of $N_5$, which is genuine by~\eqref{eq:loc-cone}. \qedhere
+\end{itemize}
+\end{proof}
+
+Setting $A = a + c + d$, $B = b + c + d$, $C = c + d$, and $D = d$, the cone~\eqref{eq:loc-cone} at even degree $N = 2n$ ($n \ge 1$) is parametrized bijectively by integers satisfying
+\begin{equation}\label{eq:cone-param}
+A + B + D = n, \qquad A, B, D \ge 0, \qquad 0 \le C \le \lfloor n / 2 \rfloor,
+\qquad (a, b, c, d) = (A - C,\, B - C,\, C - D,\, D).
+\end{equation}
+Table~\ref{tab:enum} records the complete enumeration of~\eqref{eq:cone-param} for degrees $N \in \{2, 4, 6, 8\}$. At $N = 6$, $(1, 1, -1, 1)$ is the unique nongenuine character with $\Lambda^2 X$ and $\Sym^2 X$ genuine, and $\Lambda^3(1, 1, -1, 1) = (3, 3, -1, 2)$ is nongenuine, proving Theorem~\ref{thm:main}(1) and the lower bound $N \ge 8$ of Theorem~\ref{thm:main}(2).
+
+\begin{table}[ht]
+\centering
+\caption{Enumeration of locally genuine spin virtual characters of $\SL_2(\F_5)$ up to degree~$8$.}\label{tab:enum}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Degree $N$ & Locally genuine & Nongenuine & Pass $\Lambda^2 X, \Sym^2 X$ & Pass all powers through $\Lambda^{N-2} X$ \\
+\midrule
+$2$ & $3$ & $1$ & $0$ & $0$ \\
+$4$ & $12$ & $8$ & $0$ & $0$ \\
+$6$ & $20$ & $13$ & $1$ & $0$ \\
+$8$ & $45$ & $34$ & $15$ & $6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Finite-Difference Certificates Modulo~$60$ and Propagation to $X + tV$}\label{sec:propagation}
+
+\subsection{All symmetric powers via modulo-$60$ forward differences}
+\emph{Why a finite check governs infinitely many $j$.} Because every element of $\SL_2(\F_5)$ has order dividing~$60$, shifting the symmetric-power index $j$ by $+60$ aligns all root-of-unity phases in the generating series $\sigma_t(X)(g) = 1/\lambda_{-t}(X)(g)$. Along each residue class $j = r + 60k$, the multiplicity of every irreducible constituent therefore becomes an exact polynomial in $k$ of degree at most~$7$. Expanding that polynomial in the nonnegative binomial basis $\binom{k}{i}$ makes genuineness for \emph{all} $k \ge 0$ follow immediately from nonnegativity of the first eight forward differences at $k = 0$.
+
+Every element $g \in G$ satisfies $g^{60} = I$. For each of the six degree-$8$ seeds $X$ in~\eqref{eq:six-seeds}, $\lambda_t(X)(g)$ is a palindrome polynomial of degree~$8$ in~$t$ (with $\Lambda^j X(g) = 0$ for all $j > 8$, verified across all conjugacy classes via the Newton recurrence over a period-$60$ window in \texttt{SeqLemmas.lean}), and $\lambda_t(V)(g)$ is a palindrome polynomial of degree~$6$. Because $\sigma_t(X)(g)\,\lambda_{-t}(X)(g) = 1$ and the roots of $\lambda_{-t}(X)(g)$ are $60$-th roots of unity of multiplicity at most~$8$ (attained at $g = \pm I$), along each residue class $j = r + 60k$ ($k \ge 0$, $r \in \{2, \dots, 61\}$) the sequence $k \mapsto \Sym^{r + 60k} X$ satisfies $\Delta_{60}^8 (\Sym^\bullet X) = 0$, hence is a polynomial in~$k$ of degree at most~$7$. Likewise, $k \mapsto X \otimes \Sym^{r + 60k} V$ ($r \in \{1, \dots, 60\}$) satisfies $\Delta_{60}^6 (X \otimes \Sym^\bullet V) = 0$ and has degree at most~$5$ in~$k$.
+
+By Newton's forward-difference formula
+\[
+f(k) = \sum_{i=0}^{D-1} \binom{k}{i} \Delta^i f(0),
+\]
+if the first $D$ forward differences $\Delta_{60}^i$ ($0 \le i < D$) have nonnegative integer irreducible multiplicities for every residue class modulo~$60$, then every term for all $k \ge 0$ is genuine. Table~\ref{tab:fd} summarizes the exact verification across all six seeds ($540$ sequences per seed, of which $270$ vanish identically by central parity and $270$ have strictly positive leading forward differences).
+
+\begin{table}[ht]
+\centering
+\caption{Exact modulo-$60$ forward-difference certificates across all six degree-$8$ seeds.}\label{tab:fd}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Family & Residue base $r$ & Order $D$ & Minimum positive $\Delta_{60}^1$ ($120 \times \text{mult.}$ checked in Lean) \\
+\midrule
+$\Sym^j X$ ($j \ge 2$) & $r \in \{2, \dots, 61\}$ & $8$ & $17{,}981{,}900$ (all $\Delta_{60}^0, \dots, \Delta_{60}^7 \ge 0$) \\
+$X \otimes \Sym^j V$ ($j \ge 1$) & $r \in \{1, \dots, 60\}$ & $6$ & $1{,}191{,}580$ (all $\Delta_{60}^0, \dots, \Delta_{60}^5 \ge 0$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tensor powers and propagation to $Y_t = X + tV$}
+For every seed $X$ in~\eqref{eq:six-seeds}, direct character decomposition confirms that $X^{\otimes 2}$, $X^{\otimes 3}$, $X \otimes V$, $\Lambda^2 X \dots \Lambda^6 X$, and $X \otimes \Lambda^i V$ ($1 \le i \le 5$) are genuine. Since every integer $j \ge 2$ is a nonnegative integer linear combination of $2$ and $3$, genuineness of $X^{\otimes 2}$ and $X^{\otimes 3}$ implies genuineness of $X^{\otimes j}$ for all $j \ge 2$, completing Theorem~\ref{thm:main}(2).
+
+Now set $Y_t = X + tV$ ($t \in \Z_{\ge 0}$), of degree $M_t = 8 + 6t$. Clearly $Y_t$ remains nongenuine (adding $tV$ alters only the $V$-coordinate $d \mapsto d + t$, leaving whichever of $a, b, c$ was negative unchanged) and satisfies~\eqref{eq:loc-cone}.
+\begin{itemize}
+\item \emph{Tensor powers:} Expanding $Y_t^{\otimes 2} = X^{\otimes 2} + 2t(X \otimes V) + t^2 V^{\otimes 2}$ and $Y_t^{\otimes 3} = X^{\otimes 3} + 3t(X^{\otimes 2} \otimes V) + 3t^2(X \otimes V^{\otimes 2}) + t^3 V^{\otimes 3}$ shows that $Y_t^{\otimes 2}$ and $Y_t^{\otimes 3}$ are genuine for all $t \ge 0$, whence $Y_t^{\otimes j}$ is genuine for all $j \ge 2$.
+\item \emph{Symmetric powers:} By $\sigma_s(Y + V) = \sigma_s(Y)\sigma_s(V)$, we have $\Sym^j(Y_t + V) = \Sym^j Y_t + \sum_{m=1}^{j-1} (\Sym^{j-m} Y_t)(\Sym^m V) + \Sym^j V$. Since $\Sym^1 Y_t \otimes \Sym^{j-1} V = X \otimes \Sym^{j-1} V + t(V \otimes \Sym^{j-1} V)$ is genuine by the second row of Table~\ref{tab:fd}, induction on $t$ shows $\Sym^j Y_t$ is genuine for all $j \ge 2$.
+\item \emph{Exterior powers:} By palindromicity $\Lambda^{M_t - j} Y_t = \Lambda^j Y_t$, it suffices to check $2 \le j \le \lfloor M_{t+1}/2 \rfloor = 7 + 3t$ when advancing from $Y_t$ (degree $M_t = 8 + 6t$) to $Y_{t+1} = Y_t + V$ via $\Lambda^j(Y_t + V) = \sum_{i=0}^6 (\Lambda^{j-i} Y_t)(\Lambda^i V)$:
+  \begin{itemize}
+  \item For $2 \le j \le 6$, the $i = j - 1$ summand is $Y_t \otimes \Lambda^{j-1} V = X \otimes \Lambda^{j-1} V + t(V \otimes \Lambda^{j-1} V)$ (genuine), $i = j$ is $\Lambda^j V$ (genuine), and every remaining summand has $i \in \{0, 6\}$ or $2 \le j - i \le M_t - 2$.
+  \item For $j = 7$, the summands $i \in \{1, 2, 3, 4\}$ satisfy $j - i \in \{3, 4, 5, 6\} \subseteq [2, M_t - 2]$ (genuine). Grouping the remaining indices gives $(\Lambda^2 X)V + 2X$ when $t = 0$ (since $\Lambda^7 X = \Lambda^1 X = X$ and $\Lambda^6 V = 1$) and $\Lambda^7 Y_t + (\Lambda^2 Y_t)V + Y_t$ when $t \ge 1$ (where $\Lambda^7 Y_t$ is genuine because $7 \le 12 \le M_t - 2$). Table~\ref{tab:j7} evaluates $(\Lambda^2 X)V + 2X$ in spin coordinates (omitting nonnegative even-$A_5$ constituents, as spin and even characters are orthogonal): in every case $(\Lambda^2 X)V + 2X$ exceeds $X$ componentwise with nonnegative spin coordinates, so both $(\Lambda^2 X)V + 2X$ and $(\Lambda^2 X)V + X$ are genuine, and expanding $\Lambda^2 Y_t = \Lambda^2 X + t(X \otimes V) + t\Lambda^2 V + \binom{t}{2}V^{\otimes 2}$ shows $(\Lambda^2 Y_t)V + Y_t$ is genuine for all $t \ge 1$.
+  \item For $8 \le j \le 7 + 3t$ (which occurs only when $t \ge 1$), every summand with $0 \le i \le 6$ satisfies $2 \le j - 6 \le j - i \le j \le 7 + 3t \le (8 + 6t) - 2 = M_t - 2$, hence is genuine by the induction hypothesis.
+  \end{itemize}
+\end{itemize}
+This completes the induction and proves Theorem~\ref{thm:main}(3). $\square$
+
+\begin{table}[ht]
+\centering
+\caption{Spin coordinates of $(\Lambda^2 X)V + 2X$ across the six degree-$8$ seeds.}\label{tab:j7}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Seed $X$ & $(0,0,-1,2)$ & $(-1,-1,0,2)$ & $(-1,0,1,1)$ & $(0,-1,1,1)$ & $(-1,1,2,0)$ & $(1,-1,2,0)$ \\
+\midrule
+$(\Lambda^2 X)V + 2X$ (spin part) & $(5,5,8,22)$ & $(3,3,10,22)$ & $(3,6,13,19)$ & $(6,3,13,19)$ & $(4,5,13,19)$ & $(5,4,13,19)$ \\
+$(\Lambda^2 X)V + X$ (spin part) & $(5,5,9,20)$ & $(4,4,10,20)$ & $(4,6,12,18)$ & $(6,4,12,18)$ & $(5,4,11,19)$ & $(4,5,11,19)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Companion Note: Minimal $3$-Vector Integer Orthogonal Frame}\label{sec:frame}
+
+We briefly record an independent arithmetic-lattice optimization lemma archived in the same companion package (\texttt{TraceFrameOptimal.lean}). For the positive-definite $3 \times 3$ totally real Gram matrix
+\[
+G_{\mathrm{tr}} = \begin{pmatrix} 3 & 0 & 6 \\ 0 & 6 & -3 \\ 6 & -3 & 18 \end{pmatrix} \qquad (\det G_{\mathrm{tr}} = 81),
+\]
+taking the $3 \times 3$ integer matrix
+\[
+B = \begin{pmatrix} -3 & -1 & -1 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix} \qquad (\det B = -3)
+\]
+yields $G_{\mathrm{tr}} B B^{\mathsf{T}} = 9 I_3$ and $B^{\mathsf{T}} G_{\mathrm{tr}} B = 9 I_3$ (and scaling $C = 66 B$ recovers $G_{\mathrm{tr}} C C^{\mathsf{T}} = 39{,}204\, I_3$ with $3$ vectors rather than $11$). Because $\rk(m I_3) = 3$ for every $m > 0$, three columns is the minimum possible vector count; moreover, for \emph{any} $k \ge 1$ and any integer matrix $B' \in \Z^{3 \times k}$ satisfying $G_{\mathrm{tr}} B' (B')^{\mathsf{T}} = m I_3$, the first column $(a, b, c)^{\mathsf{T}} \in \Z^3$ of $B' (B')^{\mathsf{T}}$ satisfies $G_{\mathrm{tr}} (a, b, c)^{\mathsf{T}} = (m, 0, 0)^{\mathsf{T}}$, forcing $9 \mid m$ (reflecting $(G_{\mathrm{tr}}^{-1})_{1,1} = 11/9$ with $\gcd(11, 9) = 1$; verified choice-free in \texttt{TraceFrameOptimal.\allowbreak any\_frame\_\allowbreak scale\_\allowbreak divisible\_\allowbreak by\_nine}).
+
+\section{Formal Verification Summary and Declarations}\label{sec:verification}
+
+\subsection*{Formal verification summary}
+Theorem~\ref{thm:main}(1)--(3) and Proposition~\ref{prop:cone} are formally verified in Lean~4.35.0 across $29$ modules ($3$ base character-table modules for $G_{120} = \SL_2(\F_5)$ plus $26$ \texttt{Paper3A.*} modules summarized in Table~\ref{tab:lean}), alongside \texttt{TraceFrameOptimal.lean} and two independent exact-arithmetic Python verifiers (\texttt{spin.py} and \texttt{cyclic\_check.py}). Every Lean module compiles cleanly under \texttt{lean -DwarningAsError=true}, passes \texttt{leanchecker --tstack=400000}, and passes three external independent proof checkers (\texttt{nanoda\_bin}, \texttt{con-leche --verified}, and \texttt{con-ron --verified}), using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}).
+
+\begin{table}[ht]
+\centering
+\caption{Principal Lean~4.35.0 module groups for Theorem~\ref{thm:main}.}\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.63\textwidth}@{}}
+\toprule
+Module group & Principal verified declarations \\
+\midrule
+\texttt{SL2F5* (3 modules)} & $|G_{120}| = 120$, $9$ conjugacy classes, perfection, $9 \times 9$ character table orthogonality \\
+\texttt{Paper3A.NewtonLambda}, \texttt{SeqLemmas} & $\lambda$-ring recurrences (\texttt{lamSeq\_virtual}, \texttt{sym\_mul\_lam\_neg}), \texttt{newton\_vanish}, \texttt{mem\_of\_fwdDiff} \\
+\texttt{Paper3A.RepData..RepBridge} & Quaternion $2I$ matrices, $\Sym^2,\Sym^3,\Sym^4$, Kronecker products, \texttt{isGenuine\_iff\_rep} ($\FDRep\,\C\,G_{120}$) \\
+\texttt{Paper3A.CertV}, \texttt{CertSeed1..6}, \texttt{Enum} & Kernel-checked certificates for $V$, all $6$ seeds, and full degree $\le 8$ cone enumeration \\
+\texttt{Paper3A.Propagate}, \texttt{MainRep} & Infinite-$j$ and infinite-$t$ induction (\texttt{SeedHyp.propagate}), \texttt{paper3A\_theorem1..3\_rep} \\
+\texttt{Paper3A.LocData..MainLocal} & \texttt{locallyGenuine\_\allowbreak iff\_cone} (Prop.~\ref{prop:cone}), \texttt{paper3A\_theorem1\_local}, \texttt{paper3A\_theorem2\_local}, \texttt{paper3A\_\allowbreak theorem2\_\allowbreak exactly\_\allowbreak six\_local}, \texttt{paper3A\_theorem3\_local} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Methodological boundary note: In Lean, genuineness (\texttt{IsRepChar}) and local genuineness (\texttt{LocallyGenuine}) are defined directly via the existence of actual finite-dimensional complex representations (\texttt{FDRep} $\C$ $G_{120}$ and \texttt{FDRep} $\C$ $H$ for every proper subgroup $H \ne \top$). The exterior and symmetric power operations \texttt{extPow} and \texttt{symPow} on class functions are defined by the $\lambda$-ring Adams--Newton formulas~\eqref{eq:lambda-sigma} (which match the manuscript's definition and for which \texttt{NewtonLambda.lean} proves multiplicativity, $\lambda_t(A-B) = \lambda_t(A)/\lambda_t(B)$, $\sigma_t \lambda_{-t} = 1$, and agreement with elementary symmetric polynomials on eigenvalue multisets); the classical multilinear-algebra fact that the trace of the exterior-algebra representation $\bigwedge^j \rho(g)$ equals $e_j$ of the eigenvalues of $\rho(g)$ is standard background not separately formalized in \texttt{Mathlib} v4.35.0.
+
+\subsection*{Data and code availability}
+All $30$ Lean~4.35.0 modules ($29$ for $\SL_2(\F_5)$ plus \texttt{TraceFrameOptimal.lean}), both exact Python scripts (\texttt{spin.py}, \texttt{cyclic\_check.py}), the package audit script, and the SHA-256 manifest are archived in the companion artifact package (\texttt{03\_SL2F5\_\allowbreak Spin\_and\_\allowbreak Legendre\_\allowbreak Stride\_Full\_Lean}).
+
+\subsection*{Competing interests}
+The author declares no competing financial or non-financial interests.
+
+\subsection*{AI usage disclosure}
+During the preparation of this research and manuscript, large language model systems (Anthropic Claude and Google Gemini) were used for mathematical exploration, character-ring certificate design, proof drafting, Lean~4 formalization, verification scripting, adversarial auditing, and LaTeX typesetting. Every Lean~4 declaration in Table~\ref{tab:lean} was independently compiled from scratch and verified by the Lean~4.35.0 kernel, \texttt{leanchecker}, \texttt{nanoda\_bin}, \texttt{con-leche}, and \texttt{con-ron} using standard axioms only. The written exposition, definition alignment, literature comparisons, and priority statements remain the responsibility of the human author and are submitted for standard independent peer review.
+
+\begin{thebibliography}{99}
+
+\bibitem{Booker2006}
+A.~R.~Booker,
+\emph{Artin's conjecture, Turing's method, and the Riemann hypothesis},
+Exp.\ Math.\ \textbf{15} (2006), no.~4, 385--407.
+
+\bibitem{ATLAS}
+J.~H.~Conway, R.~T.~Curtis, S.~P.~Norton, R.~A.~Parker, and R.~A.~Wilson,
+\emph{Atlas of Finite Groups},
+Oxford Univ.\ Press, Eynsham, 1985.
+
+\bibitem{AtiyahTall1969}
+M.~F.~Atiyah and D.~O.~Tall,
+\emph{Group representations, $\lambda$-rings and the $J$-homomorphism},
+Topology \textbf{8} (1969), no.~3, 253--297.
+
+\bibitem{FGM2015}
+R.~Foote, H.~Ginsberg, and V.~K.~Murty,
+\emph{Heilbronn characters},
+Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{52} (2015), no.~3, 465--496.
+
+\bibitem{FooteMurty1989}
+R.~Foote and V.~K.~Murty,
+\emph{Zeros and poles of Artin $L$-series},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{105} (1989), no.~1, 5--11.
+
+\bibitem{Ginsberg2011}
+H.~Ginsberg,
+\emph{Unfaithful minimal Heilbronn characters of finite groups},
+J.\ Algebra \textbf{331} (2011), no.~1, 466--481.
+
+\bibitem{Ginsberg2013}
+H.~Ginsberg,
+\emph{Unfaithful minimal Heilbronn characters of $L_2(q)$},
+Proc.\ Edinb.\ Math.\ Soc.\ (2) \textbf{56} (2013), no.~1, 57--69.
+
+\bibitem{Heilbronn1973}
+H.~Heilbronn,
+\emph{On real zeros of Dedekind $\zeta$-functions},
+Canad.\ J.\ Math.\ \textbf{25} (1973), no.~4, 870--873.
+
+\bibitem{Liu2026}
+B.~Liu,
+\emph{Two alternative proofs of Artin holomorphy and the extended Riemann hypothesis, with applications},
+preprint, hexagon:2612.02665v2 (2026); arXiv:2612.28560.
+
+\end{thebibliography}
+
+\end{document}

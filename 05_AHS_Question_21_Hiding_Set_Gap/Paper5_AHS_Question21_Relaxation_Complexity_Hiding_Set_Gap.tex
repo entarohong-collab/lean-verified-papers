@@ -1,0 +1,509 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\rc}{rc}
+\DeclareMathOperator{\rcQ}{rc_{\mathbb{Q}}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\obs}{obs}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\intr}{int}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+
+\newcommand{\AuthorName}{Jae-Hwa Hong}
+\newcommand{\AuthorAddress}{Independent Researcher, Republic of Korea}
+\newcommand{\AuthorEmail}{entarohong@gmail.com}
+
+\begin{document}
+
+\title[Relaxation Complexity and the Hiding Set Bound]{Relaxation Complexity Is Not Within an Additive Constant\\of the Hiding Set Bound in Dimension Three}
+
+\author{\AuthorName}
+\address{\AuthorAddress}
+\email{\AuthorEmail}
+
+\date{December 20, 2026}
+
+\subjclass[2020]{Primary 90C11, 52B20; Secondary 52C07, 90C57}
+\keywords{Integer linear programming, relaxation complexity, hiding sets, hiding graph, lattice-convex sets, regular triangulations}
+
+\begin{abstract}
+For a finite full-dimensional lattice-convex set $X \subseteq \Z^d$, the relaxation complexity $\rc(X)$ is the smallest number of facets of a polyhedron $P \subseteq \R^d$ satisfying $P \cap \Z^d = X$. The hiding set bound $H(X)$ and the chromatic number $\chi(G(X))$ of the hiding graph satisfy $H(X) \le \chi(G(X)) \le \rc(X)$. Averkov, Hojny, and Schymura (\emph{Math.\ Program.}\ \textbf{197} (2023), 1173--1200) proved $\rc(X) \le H(X) + 1$ in the plane and asked (Question~24 of the journal version; Question~21 of arXiv:2105.12509) whether $\rc(X) \le H(X) + h_d$ holds for a constant $h_d$ depending only on~$d$. We answer this question negatively for every $d \ge 3$. Specifically, for every integer $k \ge 1$ we construct a finite full-dimensional lattice-convex set $X_k \subseteq \Z^3$ satisfying
+\[
+\rc(X_k) \ge \Bigl\lceil \frac{16k^2}{3} \Bigr\rceil
+\qquad\text{and}\qquad
+H(X_k) \le \chi(G(X_k)) \le 5k^2 + 3k + 5.
+\]
+Hence $\rc(X_k) - \chi(G(X_k)) \ge (k^2 - 9k - 15)/3 \to \infty$ as $k \to \infty$, with $\rc(X_{11}) - \chi(G(X_{11})) \ge 646 - 643 = 3$ at $k = 11$, and $\liminf_{k \to \infty} \rc(X_k)/\chi(G(X_k)) \ge 16/15$. An iterated prism construction transfers the unbounded additive gap to all dimensions $d \ge 3$. The construction is a strictly convex quadratic-plus-periodic lifting of a $4\Z^2$-periodic unimodular planar triangulation containing one $K_4$ per $4 \times 4$ period. All main results with these exact constants are formally verified in Lean~4.35.0 and independently re-checked by \texttt{leanchecker} and three external kernel proof checkers.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $X \subseteq \Z^d$ be finite, full-dimensional ($\dim(\conv X) = d$), and \emph{lattice-convex}, that is, $X = \conv(X) \cap \Z^d$. A \emph{relaxation} of $X$ is a polyhedron $P \subseteq \R^d$ satisfying $P \cap \Z^d = X$. Following Kaibel and Weltge~\cite{KW2015} and Averkov, Hojny, and Schymura~\cite{AHS2023}, the \emph{relaxation complexity} $\rc(X)$ is the minimum number of facets (or defining linear inequalities) of a relaxation of $X$. Its rational variant $\rcQ(X)$ restricts $P$ to rational polyhedra and satisfies $\rcQ(X) \ge \rc(X)$, so every lower bound on $\rc(X)$ applies a fortiori to $\rcQ(X)$.
+
+A \emph{hiding set} for $X$ is a subset $\mathcal{H} \subseteq \Z^d \setminus X$ such that the closed line segment $[x, y]$ meets $\conv X$ for all distinct $x, y \in \mathcal{H}$. No single valid linear inequality for $X$ can separate two distinct points of a hiding set simultaneously, whence $\rc(X) \ge |\mathcal{H}|$~\cite{KW2015}. Write $H(X)$ for the maximum cardinality of a hiding set for $X$. Averkov, Hojny, and Schymura~\cite[Section~2]{AHS2023} further define the set $\obs(X)$ of \emph{observers} of $X$---those lattice points $z \in \Z^d \setminus X$ satisfying $\conv(\{z\} \cup X) \cap \Z^d = \{z\} \cup X$---and the \emph{hiding graph} $G(X)$ on vertex set $\obs(X)$, where distinct $x, y \in \obs(X)$ are adjacent if and only if $[x, y] \cap \conv X \ne \varnothing$. Every finite lattice-convex set satisfies
+\[
+H(X) \le \chi(G(X)) \le \rc(X).
+\]
+In dimension $d = 2$, Averkov, Hojny, and Schymura proved the tight bound
+\[
+H(X) \le \rc(X) \le H(X) + 1 \qquad \text{\cite[Theorem~23]{AHS2023}; Theorem~20 of arXiv:2105.12509},
+\]
+and posed the following open problem (\cite[Question~24]{AHS2023}; Question~21 of \texttt{arXiv:2105.12509}):
+
+\begin{quote}
+\emph{Question~24 of~\cite{AHS2023} (Question~21 of \texttt{arXiv:2105.12509}).} ``Is there a constant $h_d$ only depending on the dimension~$d$ such that for every full-dimensional lattice-convex set $X \subseteq \Z^d$ we have $\rc(X) \le H(X) + h_d$?''
+\end{quote}
+
+Throughout~\cite{AHS2023}, lattice-convex sets in this context are assumed finite and full-dimensional, and we maintain both assumptions. Our main theorem resolves this question in the negative for every dimension $d \ge 3$, even when $H(X)$ is replaced by the stronger graph-chromatic lower bound $\chi(G(X))$. That the chromatic bound can be strict was already observed in~\cite[Remark~12]{AHS2023}: for the standard simplex $\Delta_4 \subseteq \Z^4$ one has $\chi(G(\Delta_4)) \le 4 < 5 = \rc(\Delta_4)$. That example is a single instance with a gap of one; Theorem~\ref{thm:main} shows that already in dimension three the gap $\rc(X) - \chi(G(X))$ is unbounded.
+
+\begin{theorem}\label{thm:main}
+For every integer $k \ge 1$, there exists a finite full-dimensional lattice-convex set $X_k \subseteq \Z^3$ satisfying
+\begin{equation}\label{eq:thm1-bounds}
+\rc(X_k) \ge \Bigl\lceil \frac{16k^2}{3} \Bigr\rceil
+\qquad\text{and}\qquad
+H(X_k) \le \chi(G(X_k)) \le 5k^2 + 3k + 5.
+\end{equation}
+Consequently:
+\begin{enumerate}[label=(\roman*)]
+\item $\rc(X_k) - \chi(G(X_k)) \ge \dfrac{k^2 - 9k - 15}{3}$ for every $k \ge 1$;
+\item at $k = 11$, $\rc(X_{11}) \ge 646$ and $\chi(G(X_{11})) \le 643$, so $\rc(X_{11}) - H(X_{11}) \ge \rc(X_{11}) - \chi(G(X_{11})) \ge 3$;
+\item $\liminf_{k \to \infty} \dfrac{\rc(X_k)}{\chi(G(X_k))} \ge \dfrac{16}{15}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:all-d}
+For every dimension $d \ge 3$,
+\[
+\sup_{X} \bigl(\rc(X) - \chi(G(X))\bigr) = \infty,
+\]
+where $X$ ranges over all finite full-dimensional lattice-convex subsets of $\Z^d$. In particular, the answer to Question~24 of~\cite{AHS2023} (Question~21 of \texttt{arXiv:2105.12509}) is negative for every $d \ge 3$.
+\end{corollary}
+
+\subsection*{Geometric mechanism}
+Let $X_k$ be the set of lattice points trapped between a strictly convex lifted integer surface $z = \varphi(w)$ over $D = \{0, \dots, 4k-1\}^2$ and a horizontal lid $z = N$. Any valid linear inequality for $X_k$ that cuts off a point $y_w = (w, \varphi(w) - 1)$ immediately below the surface corresponds to a slope $s \in \R^2$ and separates only those points $w \in D$ lying in a ``height-one band'' $P_D(s)$ above a supporting plane (Lemmas~\ref{lem:band-membership} and~\ref{lem:band-card}). When $\varphi$ is sufficiently curved, every height-one band contains at most three lattice points, forcing $\rc(X_k) \ge \lceil |D|/3 \rceil = \lceil 16k^2/3 \rceil$. Conversely, points below the surface whose projections lie in a single clique of the lower-hull triangulation $T$ can all be separated simultaneously from $\conv X_k$ by one open half-space supporting a face of $T$, so $\chi(G(X_k))$ is bounded above by $5$ outer box walls plus the number of cliques in a partition of $D$ into cliques of $T$. A planar triangulation with a degree-$3$ vertex contains a $4$-clique $K_4$, allowing $D$ to be partitioned into strictly fewer than $|D|/3$ cliques. Although the densest $2 \times 2$-periodic $K_4$ pattern cannot be realized by any convex lifting, placing one $K_4$ per $4 \times 4$ period admits an explicit integer quadratic-plus-periodic lifting.
+
+\section{The Lifting and the Periodic Triangulation}\label{sec:lifting}
+
+Let
+\[
+M = \begin{pmatrix} 20 & -9 \\ -9 & 20 \end{pmatrix},
+\qquad
+q(u) = u^{\mathsf{T}} M u = 20u_1^2 - 18u_1 u_2 + 20u_2^2.
+\]
+The symmetric matrix $M$ has eigenvalues $11$ and $29$, and we write $\langle u, v \rangle_M = u^{\mathsf{T}} M v$. Define $\varphi : \Z^2 \to \Z$ by
+\begin{equation}\label{eq:phi-def}
+\varphi(x, y) = q(x, y) + \psi(x \bmod 4,\, y \bmod 4),
+\end{equation}
+where $\psi(i, j) \in [0, 20]$ on $\{0, 1, 2, 3\}^2$ is given by Table~\ref{tab:psi}.
+
+\begin{table}[ht]
+\centering
+\caption{Values of the $4\Z^2$-periodic perturbation $\psi(i, j)$ for $i, j \in \{0, 1, 2, 3\}$.}\label{tab:psi}
+\begin{tabular}{@{}c|cccc@{}}
+\toprule
+$i \backslash j$ & $0$ & $1$ & $2$ & $3$ \\
+\midrule
+$0$ & $0$ & $15$ & $20$ & $20$ \\
+$1$ & $15$ & $20$ & $10$ & $20$ \\
+$2$ & $20$ & $10$ & $20$ & $20$ \\
+$3$ & $20$ & $20$ & $20$ & $20$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Design intuition for $M$ and $\psi$.}
+In the base triangulation $T_0$, all square diagonals run parallel to $(1, 1)$. Choosing the negative off-diagonal entry $-9$ in $M = \bigl(\begin{smallmatrix} 20 & -9 \\ -9 & 20 \end{smallmatrix}\bigr)$ (eigenvalues $11$ along $(1,1)$ and $29$ along $(1,-1)$) equalizes curvature across diagonal and axis edges while keeping $\lambda_{\min}(M) = 11$ large enough to confine every height-one band inside a ball of radius $< 1.8$ (Lemma~\ref{lem:localization}). Inside the modified hexagon $\mathsf{H}_{(1,1)}$, depressing $\psi$ at the outer $K_4$ vertices $(0,0) \mapsto 0$ and $(1,2), (2,1) \mapsto 10$ relative to the raised center $(1,1) \mapsto 20$ (with ear vertices $(0,1), (1,0) \mapsto 15$) simultaneously yields strict local convexity slack $\ge 2$ on all $48$ edge classes and $4$-point band slack $\ge 1$ on all $6{,}416$ localized $4$-subsets.
+
+\subsection*{Affine periodicity}
+Because $\psi$ is $4\Z^2$-periodic, for every $v \in \Z^2$ and $w \in \Z^2$ we have
+\begin{equation}\label{eq:periodicity}
+\varphi(w + 4v) - \varphi(w) = 8\langle v, w \rangle_M + 16\,q(v),
+\end{equation}
+which is an affine function of $w$.
+
+\subsection*{The triangulation $T$}
+Let $T_0$ be the standard unimodular triangulation of $\R^2$ into the triangles $\conv\{x, x + e_1, x + e_1 + e_2\}$ and $\conv\{x, x + e_1 + e_2, x + e_2\}$ for $x \in \Z^2$. Set $C = (1, 1) + 4\Z^2$. For each center $c \in C$, the six triangles of $T_0$ incident to $c$ form the hexagon
+\[
+\mathsf{H}_c = \conv\bigl\{c + (-1, -1),\, c + (0, -1),\, c + (1, 0),\, c + (1, 1),\, c + (0, 1),\, c + (-1, 0)\bigr\} \subseteq c + [-1, 1]^2.
+\]
+We obtain $T$ from $T_0$ by replacing, for every $c \in C$, those six triangles inside $\mathsf{H}_c$ by six new unimodular triangles:
+\begin{itemize}
+\item the three inner triangles into which $c$ subdivides $B_c = \conv\{c + (-1, -1),\, c + (1, 0),\, c + (0, 1)\}$;
+\item the three ``ears'' $\conv\{c + (-1, -1),\, c + (0, -1),\, c + (1, 0)\}$, $\conv\{c + (1, 0),\, c + (1, 1),\, c + (0, 1)\}$, and $\conv\{c + (0, 1),\, c + (-1, 0),\, c + (-1, -1)\}$.
+\end{itemize}
+
+\begin{lemma}\label{lem:triangulation}
+The collection $T$ is a $4\Z^2$-periodic unimodular triangulation of $\R^2$ with vertex set $\Z^2$ and $32$ triangles per $4 \times 4$ period. Every $c \in C$ has degree~$3$ in the edge graph of $T$, and $\{c,\, c + (-1, -1),\, c + (1, 0),\, c + (0, 1)\}$ induces a $K_4$ in the edge graph of $T$.
+\end{lemma}
+
+\begin{proof}
+The squares $c + [-1, 1]^2$ ($c \in C$) are pairwise disjoint, so the hexagons $\mathsf{H}_c$ have pairwise disjoint interiors and are modified independently. Inside a single hexagon, $\mathsf{H}_c$ is the union of $B_c$ and the three ears, and $c \in \intr B_c$, so the six replacement triangles tile $\mathsf{H}_c$. Each of the six boundary edges of $\mathsf{H}_c$ belongs to a unique ear, leaving $\partial \mathsf{H}_c$ unchanged; thus $T$ is a valid triangulation of $\R^2$. Every replacement triangle has determinant $\pm 1$: for instance, $\det\bigl((-1, -1), (1, 0)\bigr) = 1$ on $B_c$ and $\det\bigl((1, 0), (2, 1)\bigr) = 1$ on the first ear. The vertex degree of $c$ and the $K_4$ clique on $\{c, c + (-1, -1), c + (1, 0), c + (0, 1)\}$ follow immediately by inspection.
+\end{proof}
+
+We record three finite periodic properties of $(\varphi, T)$:
+\begin{itemize}
+\item \textbf{Fact~A (Strict local convexity).} For every edge $uv$ of $T$ with opposite triangle vertices $p$ and $r$, let $\ell$ be the affine function on $\R^2$ interpolating $\varphi$ at $u, v, p$. Then $\varphi(r) - \ell(r) \ge 2$. By~\eqref{eq:periodicity} and $4\Z^2$-periodicity of $T$, this depends only on the $48$ edge classes modulo $4\Z^2$, and the minimum slack over all $48$ classes is exactly~$2$.
+\item \textbf{Fact~B (No four points in a height-one band).} Let $g : \R^2 \to \R$ denote the continuous piecewise-linear interpolation of $\varphi$ on $T$. For every $4$-element lattice subset $S \subset \Z^2$ whose pairwise squared Euclidean distances are at most $12$, there exists a probability vector $\mu$ supported on $S$ such that
+\begin{equation}\label{eq:factB}
+\sum_{w \in S} \mu_w \varphi(w) - g\Bigl(\sum_{w \in S} \mu_w w\Bigr) \ge 1.
+\end{equation}
+By~\eqref{eq:periodicity}, adding an affine function to $\varphi$ shifts $g$ by the same affine function, so the left-hand side of~\eqref{eq:factB} is invariant under $S \mapsto S + 4v$ ($v \in \Z^2$). Exhaustive exact-rational verification over all $6{,}416$ canonical $4$-subsets whose lexicographically smallest point lies in $\{0, 1, 2, 3\}^2$ confirms~\eqref{eq:factB}, with minimum value~$1$ attained at $S = \{(1, 1), (1, 2), (2, 1), (2, 2)\}$ using $\mu_{(1,1)} = \mu_{(2,2)} = 1/2$.
+\item \textbf{Fact~C (Periodic clique partition).} The $4\Z^2$-translates of the five finite sets
+\begin{equation}\label{eq:factC}
+\begin{aligned}
+\Pi_0 &= \{(1, 1), (0, 0), (2, 1), (1, 2)\}, &
+\Pi_1 &= \{(-1, 0), (-1, 1), (0, 1)\}, &
+\Pi_2 &= \{(-1, 2), (0, 2), (0, 3)\}, \\
+\Pi_3 &= \{(1, -1), (1, 0), (2, 0)\}, &
+\Pi_4 &= \{(2, 2), (2, 3), (3, 3)\}
+\end{aligned}
+\end{equation}
+partition $\Z^2$. Here $\Pi_0$ is the $K_4$ of Lemma~\ref{lem:triangulation} at $c = (1, 1)$, while $\Pi_1, \Pi_2, \Pi_3, \Pi_4$ are vertex sets of triangles of $T$; hence every translate $\Pi_\tau + 4v$ is a clique in the edge graph of $T$.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  % Panel (a): Triangulation T on [0,4]^2
+  \begin{scope}[xshift=0cm]
+    \node[font=\small,anchor=south] at (2,4.3) {(a) Triangulation $T$ on $[0,4]^2$};
+    % Shaded hexagon H_(1,1)
+    \fill[blue!8] (0,0) -- (1,0) -- (2,1) -- (2,2) -- (1,2) -- (0,1) -- cycle;
+    % Inner B_c triangle
+    \fill[red!12] (0,0) -- (2,1) -- (1,2) -- cycle;
+    % Outer [0,4]^2 grid and T_0 diagonals
+    \draw[gray!50,thin] (0,0) grid (4,4);
+    \foreach \x in {0,1,2,3} {
+      \foreach \y in {0,1,2,3} {
+        \draw[gray!50,thin] (\x,\y) -- (\x+1,\y+1);
+      }
+    }
+    % Redraw H_(1,1) cleanly (white over old T_0 interior, then new edges)
+    \fill[blue!10] (0,0) -- (1,0) -- (2,1) -- (2,2) -- (1,2) -- (0,1) -- cycle;
+    \fill[red!14] (0,0) -- (2,1) -- (1,2) -- cycle;
+    % Hexagon boundary and 3 ear edges
+    \draw[blue!70!black,thick] (0,0)--(1,0)--(2,1)--(2,2)--(1,2)--(0,1)--(0,0);
+    \draw[blue!70!black,thick] (0,0)--(2,1)--(1,2)--(0,0);
+    % Degree-3 vertex c = (1,1) and its 3 thick K_4 spokes
+    \draw[red!75!black,very thick] (1,1)--(0,0) (1,1)--(2,1) (1,1)--(1,2);
+    % Lattice points
+    \foreach \x in {0,1,2,3,4} {
+      \foreach \y in {0,1,2,3,4} {
+        \fill[gray!65!black] (\x,\y) circle (0.055);
+      }
+    }
+    \foreach \x/\y in {0/0,2/1,1/2,1/1} {
+      \fill[red!75!black] (\x,\y) circle (0.095);
+    }
+    \node[below left,font=\scriptsize,red!75!black] at (0.05,0.05) {$(0,0)$};
+    \node[right,font=\scriptsize,red!75!black] at (2.05,1.0) {$(2,1)$};
+    \node[above,font=\scriptsize,red!75!black] at (1.0,2.05) {$(1,2)$};
+    \node[above right,font=\scriptsize,red!75!black] at (1.02,1.02) {$c$};
+    \node[font=\scriptsize,blue!75!black] at (1.72,1.72) {ear};
+    \node[font=\scriptsize,blue!75!black] at (0.28,1.25) {ear};
+    \node[font=\scriptsize,blue!75!black] at (1.2,0.22) {ear};
+    \node[font=\scriptsize,gray!60!black] at (3.2,2.6) {$T_0$};
+  \end{scope}
+
+  % Panel (b): Fact C 5-clique partition of the 16 period vertices
+  \begin{scope}[xshift=6.8cm]
+    \node[font=\small,anchor=south] at (1.5,4.3) {(b) Fact~C: $5$ cliques cover $16$ vertices};
+    % Dashed reference box [0,3]^2
+    \draw[dashed,gray!70!black,thick] (-0.3,-0.3) rectangle (3.3,3.3);
+    % Light reference grid on [-1,3] x [-1,3]
+    \draw[gray!25,very thin] (-1,-1) grid (3,3);
+    % Pi_0: K_4 = {(0,0),(2,1),(1,2),(1,1)}
+    \fill[red!18] (0,0) -- (2,1) -- (1,2) -- cycle;
+    \draw[red!75!black,very thick] (0,0)--(2,1)--(1,2)--(0,0) (1,1)--(0,0) (1,1)--(2,1) (1,1)--(1,2);
+    % Pi_1: {(-1,0),(-1,1),(0,1)}
+    \fill[blue!18] (-1,0) -- (-1,1) -- (0,1) -- cycle;
+    \draw[blue!75!black,thick] (-1,0)--(-1,1)--(0,1)--cycle;
+    % Pi_2: {(-1,2),(0,2),(0,3)}
+    \fill[green!22] (-1,2) -- (0,2) -- (0,3) -- cycle;
+    \draw[green!50!black,thick] (-1,2)--(0,2)--(0,3)--cycle;
+    % Pi_3: {(1,-1),(1,0),(2,0)}
+    \fill[orange!25] (1,-1) -- (1,0) -- (2,0) -- cycle;
+    \draw[orange!75!black,thick] (1,-1)--(1,0)--(2,0)--cycle;
+    % Pi_4: {(2,2),(2,3),(3,3)}
+    \fill[purple!20] (2,2) -- (2,3) -- (3,3) -- cycle;
+    \draw[purple!70!black,thick] (2,2)--(2,3)--(3,3)--cycle;
+    % Highlight the 16 vertices of the 5 cliques
+    \foreach \x/\y in {0/0,2/1,1/2,1/1} {\fill[red!75!black] (\x,\y) circle (0.09);}
+    \foreach \x/\y in {-1/0,-1/1,0/1} {\fill[blue!75!black] (\x,\y) circle (0.085);}
+    \foreach \x/\y in {-1/2,0/2,0/3} {\fill[green!50!black] (\x,\y) circle (0.085);}
+    \foreach \x/\y in {1/-1,1/0,2/0} {\fill[orange!75!black] (\x,\y) circle (0.085);}
+    \foreach \x/\y in {2/2,2/3,3/3} {\fill[purple!70!black] (\x,\y) circle (0.085);}
+    % Labels
+    \node[font=\scriptsize,red!75!black] at (1.05,0.68) {$\Pi_0\,(K_4)$};
+    \node[font=\scriptsize,blue!75!black] at (-0.65,0.65) {$\Pi_1$};
+    \node[font=\scriptsize,green!45!black] at (-0.32,2.35) {$\Pi_2$};
+    \node[font=\scriptsize,orange!70!black] at (1.35,-0.35) {$\Pi_3$};
+    \node[font=\scriptsize,purple!70!black] at (2.35,2.78) {$\Pi_4$};
+    \node[draw,rounded corners=2pt,fill=white,font=\scriptsize,align=center,anchor=north] at (1.0,-1.18) {$4+3+3+3+3=16$ points: $\chi$ uses $5$ cliques vs.\ $\rc$ needs $\lceil 16/3\rceil = 6$ ($\to 16/15$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{One $4 \times 4$ fundamental period of the triangulation $T$ and the periodic clique partition of Fact~C. (a)~Inside the hexagon $\mathsf{H}_{(1,1)}$, vertex $c = (1,1)$ has degree~$3$ and forms a $4$-clique $K_4$ with $(0,0)$, $(2,1)$, and $(1,2)$, surrounded by three ear triangles. (b)~The five cliques $\Pi_0, \dots, \Pi_4$ of~\eqref{eq:factC} cover all $16$ residue classes modulo $4\Z^2$ using $5$ cliques rather than $\lceil 16/3 \rceil = 6$, directly producing the asymptotic ratio $16/15$.}\label{fig:q21-period}
+\end{figure}
+
+\section{The Lattice-Convex Family $X_k$}\label{sec:Xk}
+
+Fix an integer $k \ge 1$, put $L = 4k$, $D = \{0, \dots, L - 1\}^2$, $Q = \conv D = [0, L - 1]^2$, and $N = 1 + \max_{w \in D} \varphi(w)$, and define
+\begin{equation}\label{eq:Xk-def}
+X_k = \bigl\{(w, z) \in \Z^3 : w \in D,\ \varphi(w) \le z \le N\bigr\}.
+\end{equation}
+
+\begin{lemma}\label{lem:lower-envelope}
+Let $T_Q$ be the set of triangles of $T$ contained in $Q$. Then $T_Q$ triangulates $Q$ with vertex set $D$, and the restriction $g|_Q$ is convex and coincides on $Q$ with the lower convex envelope
+\[
+\hat{\varphi}_D(x) = \min\Bigl\{\sum_{w \in D} \lambda_w \varphi(w) : \lambda_w \ge 0,\ \sum_{w \in D} \lambda_w = 1,\ \sum_{w \in D} \lambda_w w = x\Bigr\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Each hexagon $\mathsf{H}_c$ lies in a $2 \times 2$ square $[4i, 4i + 2] \times [4j, 4j + 2]$. Consequently, every hexagon whose interior meets $\intr Q$ is contained entirely inside $[0, 4k - 2]^2 \subseteq Q$. Outside the hexagons $\mathsf{H}_c$, $T$ coincides with $T_0$, which triangulates every unit lattice square. Hence the triangles of $T$ contained in $Q$ tile $Q$ with vertex set $D$.
+
+By Fact~A, $g$ is strictly convex across every interior edge of $T_Q$. A continuous piecewise-linear function on a convex domain that is convex across every codimension-one interior face is globally convex; thus $g|_Q$ is convex. For any convex combination $x = \sum_{w \in D} \lambda_w w \in Q$, Jensen's inequality gives $g(x) \le \sum_{w \in D} \lambda_w g(w) = \sum_{w \in D} \lambda_w \varphi(w)$, whence $g(x) \le \hat{\varphi}_D(x)$. Conversely, expressing $x$ as a convex combination of the three vertices of a triangle of $T_Q$ containing $x$ yields $\hat{\varphi}_D(x) \le g(x)$.
+\end{proof}
+
+\begin{lemma}\label{lem:Xk-lc}
+For every $k \ge 1$, the set $X_k \subset \Z^3$ is finite, full-dimensional, and lattice-convex.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:lower-envelope}, $\conv X_k = \{(x, z) \in \R^2 \times \R : x \in Q,\ \hat{\varphi}_D(x) \le z \le N\}$. If $(w, z) \in \conv(X_k) \cap \Z^3$, then $w \in Q \cap \Z^2 = D$ and $z \ge \hat{\varphi}_D(w) = g(w) = \varphi(w)$, together with $z \le N$, so $(w, z) \in X_k$. Full-dimensionality follows from $k \ge 1$ (so $(0,0), (1,0), (0,1) \in D$) and $N \ge \varphi(w) + 1$ for every $w \in D$.
+\end{proof}
+
+\section{The Lower Bound $\rc(X_k) \ge \lceil 16k^2 / 3 \rceil$}\label{sec:lower}
+
+For each slope $s \in \R^2$, define the tilted height function and height-one band on $D$:
+\[
+f_s(w) = \varphi(w) - s \cdot w, \qquad
+m_D(s) = \min_{w \in D} f_s(w), \qquad
+P_D(s) = \{w \in D : f_s(w) < m_D(s) + 1\}.
+\]
+For each $w \in D$, consider the witness point $y_w = (w, \varphi(w) - 1) \in \Z^3 \setminus X_k$.
+
+\begin{lemma}\label{lem:band-membership}
+Let $a \cdot \xi \le \beta$ ($a = (a_1, a_2, a_3) \in \R^3$, $\beta \in \R$) be valid on $X_k$ and violated by $y_w$, i.e., $a \cdot y_w > \beta$. Then $a_3 < 0$, and with $s = -(a_1, a_2)/a_3 \in \R^2$ we have $w \in P_D(s)$.
+\end{lemma}
+
+\begin{proof}
+Since $(w, \varphi(w)) \in X_k$, we have $a \cdot y_w > \beta \ge a \cdot (w, \varphi(w))$, which simplifies to $-a_3 > 0$, i.e., $a_3 < 0$. Put $\lambda = -a_3 > 0$. Validity on $(w', \varphi(w')) \in X_k$ for all $w' \in D$ gives $\beta / \lambda \ge \max_{w' \in D} (s \cdot w' - \varphi(w')) = -m_D(s)$, while violation at $y_w$ gives $s \cdot w - \varphi(w) + 1 > \beta / \lambda$. Combining the two inequalities yields $f_s(w) < m_D(s) + 1$, so $w \in P_D(s)$.
+\end{proof}
+
+\begin{lemma}[Localization]\label{lem:localization}
+For every $s \in \R^2$, one has $\diam P_D(s) < 3.6$. Consequently, any two points $u, v \in P_D(s)$ satisfy $\|u - v\|_2^2 \le 12$.
+\end{lemma}
+
+\begin{proof}
+Let $c = \frac{1}{2} M^{-1} s \in \R^2$, so that $f_s(w) = q(w - c) + \psi(w) - q(c)$. Let $c_Q \in Q$ be the $\langle \cdot, \cdot \rangle_M$-orthogonal projection of $c$ onto the compact convex square $Q = [0, L - 1]^2$, and put $\delta^2 = q(c_Q - c)$. The variational inequality $\langle x - c_Q, c - c_Q \rangle_M \le 0$ for all $x \in Q$ implies
+\begin{equation}\label{eq:proj-pythag}
+q(x - c) \ge q(x - c_Q) + \delta^2 \qquad (x \in Q).
+\end{equation}
+We claim that there exists $w' \in D$ satisfying $q(w' - c) \le \delta^2 + 14.5$:
+\begin{itemize}
+\item If $c \in Q$, then $c_Q = c$ and $\delta = 0$. Rounding each coordinate of $c$ to a nearest integer produces $w' \in D$ with $w' - c \in [-1/2, 1/2]^2$, on which $q(w' - c) \le 20(1/4) + 18(1/4) + 20(1/4) = 14.5$.
+\item If $c_Q$ is a vertex of $Q$, then $w' = c_Q \in D$ gives $q(w' - c) = \delta^2$.
+\item If $c_Q$ lies in the relative interior of an edge of $Q$ parallel to $e \in \{e_1, e_2\}$, then $\langle e, c - c_Q \rangle_M = 0$. Rounding the free coordinate along that edge gives $w' \in D$ with $w' - c_Q = \tau e$ ($|\tau| \le 1/2$), so $q(w' - c) = q(\tau e) + \delta^2 = 20\tau^2 + \delta^2 \le \delta^2 + 5$.
+\end{itemize}
+Now let $w \in P_D(s)$. Using $0 \le \psi \le 20$ and the point $w' \in D$ above, we obtain
+\[
+q(w - c) \le f_s(w) + q(c) < m_D(s) + 1 + q(c) \le f_s(w') + 1 + q(c) \le q(w' - c) + 21 \le \delta^2 + 35.5.
+\]
+By~\eqref{eq:proj-pythag}, $q(w - c_Q) < 35.5$. Since the minimum eigenvalue of $M$ is $11$, we have $11\|w - c_Q\|_2^2 \le q(w - c_Q) < 35.5$, so $\|w - c_Q\|_2 < \sqrt{35.5 / 11} < 1.797$. By the triangle inequality, $\diam P_D(s) < 3.594 < 3.6$. Since $3.6^2 = 12.96 < 13$ and $\|u - v\|_2^2 \in \Z$ for $u, v \in \Z^2$, it follows that $\|u - v\|_2^2 \le 12$.
+\end{proof}
+
+\begin{lemma}\label{lem:band-card}
+For every $s \in \R^2$, $|P_D(s)| \le 3$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $P_D(s)$ contains a $4$-element subset $S$. By Lemma~\ref{lem:localization}, Fact~B applies to $S$, yielding a probability vector $\mu$ on $S$ with barycenter $\bar{x} = \sum_{w \in S} \mu_w w \in Q$ satisfying~\eqref{eq:factB}. On the other hand, the affine function $\ell(x) = s \cdot x + m_D(s)$ satisfies $\ell \le \varphi$ on $D$, hence $\ell \le \hat{\varphi}_D = g$ on $Q$ by Lemma~\ref{lem:lower-envelope}. Because $\varphi(w) - \ell(w) = f_s(w) - m_D(s) < 1$ for every $w \in S$, we obtain
+\[
+1 \le \sum_{w \in S} \mu_w \varphi(w) - g(\bar{x}) \le \sum_{w \in S} \mu_w \varphi(w) - \ell(\bar{x}) = \sum_{w \in S} \mu_w \bigl(\varphi(w) - \ell(w)\bigr) < 1,
+\]
+a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:zero-margin}
+Because the lower bound~$1$ in Fact~B is attained with equality, the strict inequality $f_s(w) < m_D(s) + 1$ defining $P_D(s)$ (stemming from strict violation of $a \cdot \xi \le \beta$ at $y_w$) is essential.
+\end{remark}
+
+\begin{proposition}\label{prop:rc-lower}
+For every $k \ge 1$, $\rc(X_k) \ge \lceil 16k^2 / 3 \rceil$.
+\end{proposition}
+
+\begin{proof}
+Let $P = \{\xi \in \R^3 : a_i \cdot \xi \le \beta_i\ (1 \le i \le n)\}$ be a relaxation of $X_k$ with $n = \rc(X_k)$ inequalities. Each of the $|D| = 16k^2$ lattice points $y_w = (w, \varphi(w) - 1)$ ($w \in D$) lies outside $X_k = P \cap \Z^3$, so it violates at least one inequality $a_i \cdot \xi \le \beta_i$. By Lemmas~\ref{lem:band-membership} and~\ref{lem:band-card}, each inequality is violated by at most $3$ points $y_w$. Therefore $16k^2 \le 3n$, i.e., $\rc(X_k) \ge \lceil 16k^2 / 3 \rceil$.
+\end{proof}
+
+\section{The Upper Bound $\chi(G(X_k)) \le 5k^2 + 3k + 5$}\label{sec:upper}
+
+We partition $\Z^3 \setminus X_k$ into groups (breaking overlaps by a fixed priority order):
+\begin{itemize}
+\item \emph{Top ($1$ group):} points $(w, z)$ with $z > N$;
+\item \emph{Outer walls ($4$ groups):} points $(w, z)$ with $w_1 \le -1$, $w_1 \ge L$, $w_2 \le -1$, or $w_2 \ge L$;
+\item \emph{Bottom pieces:} points $(w, z) \notin X_k$ with $w \in D$ and $z \le N$ (which forces $z \le \varphi(w) - 1$), grouped according to the unique Fact~C translate $\Pi_\tau + 4v$ containing $w$.
+\end{itemize}
+
+\begin{lemma}\label{lem:group-sep}
+Any two points of $\Z^3 \setminus X_k$ belonging to the same group can be separated simultaneously from $\conv X_k$ by a single open half-space. Consequently, every group intersects $\obs(X_k)$ in an independent set of $G(X_k)$, and every hiding set meets each group in at most one point.
+\end{lemma}
+
+\begin{proof}
+For the top group and the four wall groups, the open half-spaces $\{z > N\}$, $\{w_1 < 0\}$, $\{w_1 > L - 1\}$, $\{w_2 < 0\}$, and $\{w_2 > L - 1\}$ are disjoint from $\conv X_k \subseteq Q \times (-\infty, N]$.
+
+For a bottom piece group associated with $\Pi = \Pi_\tau + 4v$, let $(w_1, z_1), (w_2, z_2)$ belong to this group, so $w_1, w_2 \in \Pi \cap D$ and $z_i \le \varphi(w_i) - 1$. If $w_1 \ne w_2$, then $[w_1, w_2] \subseteq Q$ is an edge of $T$ by Fact~C; by Lemma~\ref{lem:lower-envelope}, at least one of the two triangles of $T$ sharing the edge $[w_1, w_2]$ lies in $T_Q$ (the inner triangle when $[w_1, w_2] \subseteq \partial Q$, and both when $[w_1, w_2]$ meets $\intr Q$). Choose such a triangle $F \in T_Q$; if $w_1 = w_2$, let $F \in T_Q$ be any triangle containing $w_1$. Let $\ell_F$ be the affine function interpolating $\varphi$ at the vertices of $F$. By convexity of $g|_Q$ (Lemma~\ref{lem:lower-envelope}), $\ell_F(x) \le g(x) \le \hat{\varphi}_D(x)$ for all $x \in Q$, with $\ell_F(w_i) = \varphi(w_i)$ ($i = 1, 2$). Hence the open half-space $U = \{(x, z) \in \R^3 : z < \ell_F(x)\}$ is disjoint from $\conv X_k$ and contains both $(w_1, z_1)$ and $(w_2, z_2)$, since $z_i \le \varphi(w_i) - 1 < \ell_F(w_i)$.
+\end{proof}
+
+\subsection*{Counting active piece translates}
+A translate $\Pi_\tau + 4v$ ($v = (v_1, v_2) \in \Z^2$) meets $D = \{0, \dots, 4k - 1\}^2$ for the exact parameter ranges tabulated in Table~\ref{tab:pieces}. Summing the five counts gives
+\[
+k^2 + (k + 1)k + (k + 1)k + k(k + 1) + k^2 = 5k^2 + 3k
+\]
+active bottom-piece groups.
+
+\begin{table}[ht]
+\centering
+\caption{Translates $\Pi_\tau + 4v$ meeting $D = \{0, \dots, 4k - 1\}^2$.}\label{tab:pieces}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Type $\tau$ & Base clique $\Pi_\tau$ & Active range of $v = (v_1, v_2)$ & Count \\
+\midrule
+$0$ ($K_4$) & $\{(0,0), (2,1), (1,2), (1,1)\}$ & $0 \le v_1 \le k - 1,\ 0 \le v_2 \le k - 1$ & $k^2$ \\
+$1$ & $\{(-1,0), (-1,1), (0,1)\}$ & $0 \le v_1 \le k,\ 0 \le v_2 \le k - 1$ & $(k + 1)k$ \\
+$2$ & $\{(-1,2), (0,2), (0,3)\}$ & $0 \le v_1 \le k,\ 0 \le v_2 \le k - 1$ & $(k + 1)k$ \\
+$3$ & $\{(1,-1), (1,0), (2,0)\}$ & $0 \le v_1 \le k - 1,\ 0 \le v_2 \le k$ & $k(k + 1)$ \\
+$4$ & $\{(2,2), (2,3), (3,3)\}$ & $0 \le v_1 \le k - 1,\ 0 \le v_2 \le k - 1$ & $k^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:chi-upper}
+For every $k \ge 1$, $H(X_k) \le \chi(G(X_k)) \le 5k^2 + 3k + 5$.
+\end{proposition}
+
+\begin{proof}
+Every observer in $\obs(X_k) \subseteq \Z^3 \setminus X_k$ belongs to one of the $1 + 4 + (5k^2 + 3k) = 5k^2 + 3k + 5$ groups, and each group is independent in $G(X_k)$ by Lemma~\ref{lem:group-sep}. Thus $\chi(G(X_k)) \le 5k^2 + 3k + 5$. Moreover, for any hiding set $\mathcal{H}$ of a finite lattice-convex set $X$, choosing for each $h \in \mathcal{H}$ a minimal-hull lattice witness $o(h) \in \obs(X) \cap \conv(\{h\} \cup X)$ transfers segment intersection $[h_1, h_2] \cap \conv X \ne \varnothing$ to $[o(h_1), o(h_2)] \cap \conv X \ne \varnothing$ (and forces $o(h_1) \ne o(h_2)$), injecting $\mathcal{H}$ into a clique of $G(X)$ and giving $H(X) \le \chi(G(X))$~\cite[Section~2]{AHS2023}.
+\end{proof}
+
+\section{Proofs of Theorem~\ref{thm:main} and Corollary~\ref{cor:all-d}}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:Xk-lc}, Proposition~\ref{prop:rc-lower}, and Proposition~\ref{prop:chi-upper} establish~\eqref{eq:thm1-bounds}. Subtracting the bounds gives
+\[
+\rc(X_k) - \chi(G(X_k)) \ge \Bigl\lceil \frac{16k^2}{3} \Bigr\rceil - (5k^2 + 3k + 5) \ge \frac{k^2 - 9k - 15}{3},
+\]
+proving~(i). At $k = 11$, although the continuous lower formula evaluates to $(121 - 99 - 15)/3 = 7/3$, integrality gives $\lceil 16 \cdot 11^2 / 3 \rceil = \lceil 1936 / 3 \rceil = 646$ while $5 \cdot 11^2 + 3 \cdot 11 + 5 = 643$, yielding $\rc(X_{11}) - \chi(G(X_{11})) \ge 646 - 643 = 3$ and proving~(ii). Finally, $\frac{16k^2 / 3}{5k^2 + 3k + 5} \to \frac{16}{15}$ as $k \to \infty$ gives~(iii).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:all-d}]
+Let $d \ge 3$, put $j = d - 3 \ge 0$, and consider the iterated $\{0, 1\}$-prism $X_{k,d} = X_k \times \{0, 1\}^j \subseteq \Z^d$. Because $X_k$ is finite, full-dimensional, and lattice-convex, so is $X_{k,d}$.
+\begin{itemize}
+\item \emph{Lower bound on $\rc$:} If $P \subseteq \R^d$ is a relaxation of $X_{k,d}$ with $n$ inequalities, its coordinate slice $P_0 = \{p \in \R^3 : (p, 0) \in P\}$ is defined by $n$ inequalities and satisfies $P_0 \cap \Z^3 = X_k$, so $\rc(X_{k,d}) \ge \rc(X_k) \ge \lceil 16k^2 / 3 \rceil$.
+\item \emph{Upper bound on $\chi$:} Partition $\Z^d \setminus X_{k,d}$ by placing points $(p, t) \in \Z^3 \times \Z^j$ that violate $0 \le t_r \le 1$ into one of $2j$ open half-space groups $\{t_r < 0\}$ or $\{t_r > 1\}$ ($1 \le r \le j$), and placing points with $t \in \{0, 1\}^j$ and $p \notin X_k$ into the Section~\ref{sec:upper} group of $p$. Any open half-space $\{h \cdot p > \gamma\}$ disjoint from $\conv X_k$ lifts to $\{(p, t) \in \R^d : h \cdot p > \gamma\}$, which is disjoint from $\conv X_{k,d} = \conv X_k \times [0, 1]^j$.
+\end{itemize}
+Therefore $H(X_{k,d}) \le \chi(G(X_{k,d})) \le 5k^2 + 3k + 5 + 2(d - 3)$, and
+\[
+\rc(X_{k,d}) - \chi(G(X_{k,d})) \ge \frac{k^2 - 9k - 15}{3} - 2(d - 3) \xrightarrow{k \to \infty} \infty. \qedhere
+\]
+\end{proof}
+
+\section{Remarks and Open Problems}\label{sec:remarks}
+
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Why dimension two differs from dimension three.} In the plane, Averkov, Hojny, and Schymura~\cite{AHS2023} exploit the cyclic order of rays around $\conv X$ to reduce $\rc(X)$ to a circular-arc cover problem, where covering and packing numbers differ by at most~$1$. In $\Z^3$, facet inequalities cutting immediate sub-surface points behave like triangle covers of a lower-hull triangulation, whereas hiding-graph colorings correspond to clique partitions; once $K_4$ subcomplexes appear, the two quantities diverge quadratically in the grid side length.
+\item \emph{Multiplicative bounds.} Our family gives $\liminf_{k \to \infty} \rc(X_k)/\chi(G(X_k)) \ge 16/15$. Does there exist a dimension-dependent constant $C_d$ such that $\rc(X) \le C_d\, H(X)$ or $\rc(X) \le C_d\, \chi(G(X))$ for all finite full-dimensional lattice-convex $X \subseteq \Z^d$ ($d \ge 3$)? Note that the denser $2 \times 2$-periodic $K_4$ triangulation is provably not realizable by any convex lifting (Fourier--Motzkin elimination of the strict local convexity inequalities yields $0 > 0$).
+\item \emph{Small instances.} The witness $X_{11}$ lies over a $44 \times 44$ planar grid. Finding minimal-cardinality three-dimensional examples with $\rc(X) - H(X) \ge 2$ remains an interesting computational problem (cf.~\cite{AHS2023b}).
+\item \emph{Relation to other open problems of~\cite{AHS2023}.} Because $X_k$ contains interior lattice points, $\obs(X_k)$ is finite~\cite[Theorem~4.5]{AS2022}, so our construction does not address Conjecture~10 of~\cite{AHS2023} on finite certificates in $\Z^3$. Question~20 of the published version of~\cite{AHS2023} (asking whether computing $\rcQ(X)$ is NP-hard for $d = 3$) and Question~19 of \texttt{arXiv:2105.12509} (the same question for every fixed $d \ge 3$) are resolved affirmatively in a companion paper.
+\end{enumerate}
+
+\section{Formal Verification Summary and Declarations}\label{sec:verification}
+
+\subsection*{Formal verification summary}
+All main mathematical results of this paper---with the exact sharp constants $\lceil 16k^2 / 3 \rceil$ and $5k^2 + 3k + 5$ for every $k \ge 1$ and the iterated prism bounds for every $d \ge 3$---are formally verified in Lean~4.35.0 across the nine modules listed in Table~\ref{tab:lean}. Every module compiles cleanly under \texttt{lean -DwarningAsError=true}, passes \texttt{leanchecker --tstack=400000}, and passes three external independent proof checkers (\texttt{nanoda\_bin}, \texttt{con-leche --verified}, and \texttt{con-ron --verified}) via \texttt{lean4export}, using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}.
+
+\begin{table}[ht]
+\centering
+\caption{Lean~4.35.0 formal verification modules for Question~24 of~\cite{AHS2023} (Question~21 of \texttt{arXiv:2105.12509}).}\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
+\toprule
+Module & Principal verified statements \\
+\midrule
+\texttt{Q21Data.lean} & $484$ barycentric band certificates (\texttt{checkAll\_eq\_true}), $7$ supporting planes (\texttt{planesOK\_eq\_true}) \\
+\texttt{Q21Win.lean} & $4$-aligned window containment on all of $D$ (\texttt{winAll\_eq\_true}), Fact~C partition (\texttt{factCOK\_eq\_true}) \\
+\texttt{Q21Core.lean} & Definitions of \texttt{LatticeConvex}, \texttt{FullDim}, \texttt{IsRelaxation}, \texttt{IsHidingSet}, \texttt{IsObserver}, \texttt{rcN}, \texttt{HN}, \texttt{chiN} \\
+\texttt{Q21Main.lean} & Lemma~\ref{lem:Xk-lc} (\texttt{Xk\_latticeConvex}, \texttt{Xk\_fullDim}), $7$-plane affine lower separation (\texttt{bucket\_sep}) \\
+\texttt{Q21Ext.lean} & $\{0,1\}$-prism preservation of lattice convexity, full dimension, relaxation slicing, and coloring \\
+\texttt{Q21Band2.lean} & Lemma~\ref{lem:band-membership} (\texttt{lemma6}), Lemma~\ref{lem:localization} (\texttt{lemma7}), Lemma~\ref{lem:band-card} (\texttt{lemma8}), Prop.~\ref{prop:rc-lower} (\texttt{prop9}, \texttt{prop9\_ceil}) \\
+\texttt{Q21Count2.lean} & Fact~C bijection (\texttt{pieceLabel\_eq\_iff}), Table~\ref{tab:pieces} count $5k^2+3k$ (\texttt{pieces\_count}), Lemma~\ref{lem:group-sep} (\texttt{lemma10}), Prop.~\ref{prop:chi-upper} (\texttt{prop11\_colouring}) \\
+\texttt{Q21HChi.lean} & General observer domination (\texttt{exists\_observer}) and $H(X) \le \chi(G(X))$ (\texttt{HN\_le\_chiN}) in all dimensions \\
+\texttt{Q21Thm2.lean} & Theorem~\ref{thm:main} (\texttt{theorem1\_v2}, \texttt{theorem1\_gap}, \texttt{theorem1\_k11}, \texttt{theorem1\_ratio}), Corollary~\ref{cor:all-d} (\texttt{corollary2\_bounds}, \texttt{corollary2\_unbounded}, \texttt{question21\_negative\_v2}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Methodological notes: (1) In Lean, rather than constructing the continuous piecewise-linear surface $g|_Q$ on the geometric triangulation $T_Q$ (Lemma~\ref{lem:triangulation}, Fact~A, and Lemma~\ref{lem:lower-envelope}), lower-envelope separation is supplied directly by seven kernel-checked integer supporting planes (\texttt{planesOK\_eq\_true}) and $484$ kernel-checked barycentric window certificates (\texttt{checkAll\_eq\_true}, \texttt{winAll\_eq\_true}, fulfilling the exact role of Fact~B on all of $D$). Separately, the standalone exact-rational Python script \texttt{verify\_q21.py} checks Lemma~\ref{lem:triangulation} and Facts~A--C directly using \texttt{fractions.Fraction}. (2) In \texttt{Q21Band2.lean}, Lemma~\ref{lem:localization} is proved via midpoint rounding and the parallelogram identity ($11\|u - v\|_2^2 < 142 < 11 \cdot 3.6^2$), avoiding $M$-orthogonal projection onto $Q$. (3) In \texttt{Q21Thm2.lean}, Theorem~\ref{thm:main}(iii) is stated in explicit $\varepsilon$-$K$ form ($\forall \varepsilon > 0,\ \exists K,\ \forall k \ge K,\ \rc(X_k)/\chi(G(X_k)) \ge 16/15 - \varepsilon$) so that no convention on unbounded real \texttt{liminf} is needed.
+
+\subsection*{Data and code availability}
+All nine Lean~4.35.0 modules, the exact-rational checker \texttt{verify\_q21.py}, the package audit script, and the SHA-256 manifest are archived in the companion artifact package (\texttt{05\_AHS\_\allowbreak Question\_21\_\allowbreak Hiding\_Set\_Gap}).
+
+\subsection*{Competing interests}
+The author declares no competing financial or non-financial interests.
+
+\subsection*{AI usage disclosure}
+During the preparation of this research and manuscript, large language model systems (Anthropic Claude and Google Gemini) were used for mathematical exploration, discovery of the $4 \times 4$-periodic lifting, proof drafting, Lean~4 formalization, exact-rational verification scripting, adversarial auditing, and LaTeX typesetting. Every Lean~4 declaration in Table~\ref{tab:lean} was independently compiled from scratch and verified by the Lean~4.35.0 kernel, \texttt{leanchecker}, \texttt{nanoda\_bin}, \texttt{con-leche}, and \texttt{con-ron} using standard axioms only. The written exposition, definition alignment with~\cite{AHS2023}, literature comparisons, and priority statements remain the responsibility of the human author and are submitted for standard independent peer review.
+
+\begin{thebibliography}{99}
+
+\bibitem{AHS2023}
+G.~Averkov, C.~Hojny, and M.~Schymura,
+\emph{Computational aspects of relaxation complexity: possibilities and limitations},
+Math.\ Program.\ \textbf{197} (2023), no.~2, 1173--1200; arXiv:2105.12509.
+
+\bibitem{AHS2023b}
+G.~Averkov, C.~Hojny, and M.~Schymura,
+\emph{Efficient MIP techniques for computing the relaxation complexity},
+Math.\ Program.\ Comput.\ \textbf{15} (2023), no.~3, 549--580; arXiv:2203.05224.
+
+\bibitem{AS2022}
+G.~Averkov and M.~Schymura,
+\emph{Complexity of linear relaxations in integer programming},
+Math.\ Program.\ \textbf{194} (2022), no.~1--2, 191--227; doi:10.1007/s10107-021-01623-4.
+
+\bibitem{KW2015}
+V.~Kaibel and S.~Weltge,
+\emph{Lower bounds on the sizes of integer programs without additional variables},
+Math.\ Program.\ \textbf{154} (2015), no.~1--2, 407--425.
+
+\end{thebibliography}
+
+\end{document}

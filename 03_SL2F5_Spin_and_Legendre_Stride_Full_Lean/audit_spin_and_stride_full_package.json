@@ -1,0 +1,837 @@
+{
+  "package": "03_SL2F5_Spin_and_Legendre_Stride_Full_Lean",
+  "timestamp_utc": "2026-12-19T22:25:03Z",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "self_contained_sources": true,
+  "all_verified": true,
+  "total_lean_modules_verified": 51,
+  "external_3kernel_bundles": {
+    "A3_Paper3A_AuditLocal_41decls": {
+      "nanoda_bin": {
+        "rc": 0,
+        "checked_decls": 28177,
+        "sec": 583.67
+      },
+      "con_leche_verified": {
+        "rc": 0,
+        "accepted_decls": 26752,
+        "sec": 754.6
+      },
+      "con_ron_verified": {
+        "rc": 0,
+        "accepted_decls": 26752,
+        "sec": 368.22
+      }
+    },
+    "B3_StrideAxioms_29decls": {
+      "nanoda_bin_full_29decls": {
+        "rc": 0,
+        "checked_decls": 34698,
+        "sec": 228.0
+      },
+      "con_leche_verified_25_non_shift_decls": {
+        "rc": 0,
+        "accepted_decls": 33042,
+        "sec": 12.69
+      },
+      "con_ron_verified_25_non_shift_decls": {
+        "rc": 0,
+        "accepted_decls": 33042,
+        "sec": 7.37
+      }
+    },
+    "P3PKG_Companions": {
+      "TraceFrameOptimal": {
+        "nanoda_bin": 1644,
+        "con_leche_verified": 1480,
+        "con_ron_verified": 1480
+      },
+      "TwistFiveVerified": {
+        "nanoda_bin": 4938,
+        "con_leche_verified": 4355,
+        "con_ron_verified": 4355
+      }
+    }
+  },
+  "python_dual_sl2f5_ok": true,
+  "python_stride_110092_sha256": "2166989580c5585deb6af87392ec219269e4ab57713e8643db36e33cd46ee19e",
+  "modules": [
+    {
+      "module": "TraceFrameOptimal",
+      "source_rel": "sources/companion/TraceFrameOptimal.lean",
+      "sha256": "8f871dfb892f199afd8b7f241bf7d3900fc56939ff816b78f5a67b636a6e0033",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "TwistFiveVerified",
+      "source_rel": "sources/companion/TwistFiveVerified.lean",
+      "sha256": "e2886cc7205365e08bd35b2ec940af8c5b125e1a208e9500b6ca604c067d96d6",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Audit",
+      "source_rel": "sources/paper3a/Paper3A/Audit.lean",
+      "sha256": "5615de1c0a9fb6255ac4d7bca205392199d5dd7e1677a3c660f3db7d74aad93c",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "AuditLocal",
+      "source_rel": "sources/paper3a/Paper3A/AuditLocal.lean",
+      "sha256": "04e9972c0e3f98e812459efa0f6efd2df9e0da5dde40e331778178ab6e8cb1fb",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "CertSeed1",
+      "source_rel": "sources/paper3a/Paper3A/CertSeed1.lean",
+      "sha256": "c1205ceff30d7d17863a2d5c731975827ff0fa20340a650ece476205bf7f87a2",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "CertSeed2",
+      "source_rel": "sources/paper3a/Paper3A/CertSeed2.lean",
+      "sha256": "4067839e11b26a620b76a65cbb2ef3bcd39ca40d9c2779f1e29e97b0913c9ace",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "CertSeed3",
+      "source_rel": "sources/paper3a/Paper3A/CertSeed3.lean",
+      "sha256": "b720869e408c118dce694d0629ce2da0d9dc0ed07937f899820c7286f1aa18ab",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "CertSeed4",
+      "source_rel": "sources/paper3a/Paper3A/CertSeed4.lean",
+      "sha256": "1ae09c77a257fef8b73e7c2f3cd17b2bd3392e9480b2da84c9b0ce7fbde6a98b",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "CertSeed5",
+      "source_rel": "sources/paper3a/Paper3A/CertSeed5.lean",
+      "sha256": "a119c7904c1e226724c9e1767eb9d174de97460b39d7cf2347464031ad5661c3",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "CertSeed6",
+      "source_rel": "sources/paper3a/Paper3A/CertSeed6.lean",
+      "sha256": "744adb69d30b83510c9dd9a5db5ddcdf9c74f1d16682d826fa90239c8d58c33c",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "CertV",
+      "source_rel": "sources/paper3a/Paper3A/CertV.lean",
+      "sha256": "52234229d975fca1364c9a82ee32cd96430e3023ef093bf13175dc9c6e981d7c",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "CompLists",
+      "source_rel": "sources/paper3a/Paper3A/CompLists.lean",
+      "sha256": "bcc574cf8cca9e7d81580606e5727b4d13cfcfb70b6b0e1a5950e34bdc58cbf5",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Data",
+      "source_rel": "sources/paper3a/Paper3A/Data.lean",
+      "sha256": "6ca4e9948c525fe452b131861b858f8db5d40c87611bea15ee5eb4b3761a0b2c",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Enum",
+      "source_rel": "sources/paper3a/Paper3A/Enum.lean",
+      "sha256": "33795658007e436d72ea61bd01d9a57e92f32422f88578810aafc710dd0df81a",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "LocalGenuine",
+      "source_rel": "sources/paper3a/Paper3A/LocalGenuine.lean",
+      "sha256": "955242f7e343b7e716e6b419d22f7671a1481aa82903f973fc514c38bd4bc8e6",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "LocCheck",
+      "source_rel": "sources/paper3a/Paper3A/LocCheck.lean",
+      "sha256": "802a41d3f1012a4f687fc09325650bba3497fd37be487fb4fac555290cde8ff5",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "LocData",
+      "source_rel": "sources/paper3a/Paper3A/LocData.lean",
+      "sha256": "806f94ea38560fd8809054a792ad7df9d405bc66df0f2e6439cce8e69ca542f3",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Main",
+      "source_rel": "sources/paper3a/Paper3A/Main.lean",
+      "sha256": "d9f94f75ec82c6d25ecc5e83d688db2667e4f0e70eb82482caacd38c16aed1f5",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "MainLocal",
+      "source_rel": "sources/paper3a/Paper3A/MainLocal.lean",
+      "sha256": "2e1ea15647012dca025ccef82f65a3b7e3637415925a0e0eb34a9ba4e7145f13",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "MainRep",
+      "source_rel": "sources/paper3a/Paper3A/MainRep.lean",
+      "sha256": "312e7ea788d9628f152302b9d5cc31f020c387f00e651d5ccadd2a667cc9ad5f",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "NewtonLambda",
+      "source_rel": "sources/paper3a/Paper3A/NewtonLambda.lean",
+      "sha256": "4b70374309884ee956f4387f97090493b9077f36ea467c07b53d948c6591f166",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Propagate",
+      "source_rel": "sources/paper3a/Paper3A/Propagate.lean",
+      "sha256": "c95e284559905086d5920308188338617d9960773014974c06c263bb68e7bfe4",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "RepBridge",
+      "source_rel": "sources/paper3a/Paper3A/RepBridge.lean",
+      "sha256": "82a9959b9865c93fe472dade6071b8419882699f5bb234f3b267c9971ee185b8",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "RepCheck",
+      "source_rel": "sources/paper3a/Paper3A/RepCheck.lean",
+      "sha256": "c61e800d1d2dc0629a8958a3f88a1aeb04fe62448f7fa35900bea74b886be6d4",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "RepData",
+      "source_rel": "sources/paper3a/Paper3A/RepData.lean",
+      "sha256": "17a7aec6b986fe62bceb5d4145f832373c7ec8ab97e3a749c33dea2dfbcd2676",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "SeqLemmas",
+      "source_rel": "sources/paper3a/Paper3A/SeqLemmas.lean",
+      "sha256": "ebf14e9bd06489a5030421f5698499636dc12c8531b3e09dddbf0c34303d05ef",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "SpinCompute",
+      "source_rel": "sources/paper3a/Paper3A/SpinCompute.lean",
+      "sha256": "19d1687abe6a0ce9d0c8f6b7f14e26b5694d257b1d9d4e411fd421963ea57bff",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "SymCert",
+      "source_rel": "sources/paper3a/Paper3A/SymCert.lean",
+      "sha256": "66e82c8a62366047387d4903f2eb0d2b94588b2bc217b3a2b23b040e3638e24e",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "SL2F5NineConjugacyClassesPerfectionAndNonsimplicity",
+      "source_rel": "sources/paper3a/SpecialLinearTwoF5Order120BinaryIcosahedralPerfectionAndSpinorCharacters/SL2F5NineConjugacyClassesPerfectionAndNonsimplicity.lean",
+      "sha256": "31d00f21c323244bc584bf7d12767e5806a607ea80f17ce5063e07007cbf314f",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "SL2F5NineIrreducibleCharacterTableZPhiOrthogonalityAndSpinorTensor",
+      "source_rel": "sources/paper3a/SpecialLinearTwoF5Order120BinaryIcosahedralPerfectionAndSpinorCharacters/SL2F5NineIrreducibleCharacterTableZPhiOrthogonalityAndSpinorTensor.lean",
+      "sha256": "edc3166f99b03a39983e56858052724ff87bd54fc9f348d6da29d83e40a639ed",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "SL2F5Order120UniqueCentralInvolutionAndQuaternionSubgroup",
+      "source_rel": "sources/paper3a/SpecialLinearTwoF5Order120BinaryIcosahedralPerfectionAndSpinorCharacters/SL2F5Order120UniqueCentralInvolutionAndQuaternionSubgroup.lean",
+      "sha256": "3aa7d13aa0f0483fedd379887084643e17d479967a2989f0d5a980b626a8f563",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideAxioms",
+      "source_rel": "sources/paper3b/StrideAxioms.lean",
+      "sha256": "f99c1df6ba47f4e3fcc20a5ae08ffd7cc8b492c4b236212148a1ea784f491eb2",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified_25_non_swar_shift_decls": 0,
+        "con_ron_verified_25_non_swar_shift_decls": 0,
+        "note": "Full 29/29 StrideAxioms decls checked by lean, leanchecker, and nanoda_bin (34,698 decls, rc=0); 25/29 non-shift-table decls (33,042 decls) also checked by con-leche/con-ron (rc=0)."
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideCerts01",
+      "source_rel": "sources/paper3b/StrideCerts01.lean",
+      "sha256": "7d8c09b0cc0a19d41b1dcecee566ab81b963f64253a318cdfa7a897c0c862b4f",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified_25_non_swar_shift_decls": 0,
+        "con_ron_verified_25_non_swar_shift_decls": 0,
+        "note": "Full 29/29 StrideAxioms decls checked by lean, leanchecker, and nanoda_bin (34,698 decls, rc=0); 25/29 non-shift-table decls (33,042 decls) also checked by con-leche/con-ron (rc=0)."
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideCerts02",
+      "source_rel": "sources/paper3b/StrideCerts02.lean",
+      "sha256": "44801d01d90d70bdbc397bb96c391fe3e435c9c3f904394622f5fe21ecc32ee7",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified_25_non_swar_shift_decls": 0,
+        "con_ron_verified_25_non_swar_shift_decls": 0,
+        "note": "Full 29/29 StrideAxioms decls checked by lean, leanchecker, and nanoda_bin (34,698 decls, rc=0); 25/29 non-shift-table decls (33,042 decls) also checked by con-leche/con-ron (rc=0)."
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideCerts03",
+      "source_rel": "sources/paper3b/StrideCerts03.lean",
+      "sha256": "07a08e22464119da5d71e659a4ba21427d5b39ee77ba72c195cff51cfff75bc0",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified_25_non_swar_shift_decls": 0,
+        "con_ron_verified_25_non_swar_shift_decls": 0,
+        "note": "Full 29/29 StrideAxioms decls checked by lean, leanchecker, and nanoda_bin (34,698 decls, rc=0); 25/29 non-shift-table decls (33,042 decls) also checked by con-leche/con-ron (rc=0)."
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideCerts04",
+      "source_rel": "sources/paper3b/StrideCerts04.lean",
+      "sha256": "e3f781dc7cca790ca165f5ca08b83af4c9091ca891ad024afd2ede9a4c134091",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified_25_non_swar_shift_decls": 0,
+        "con_ron_verified_25_non_swar_shift_decls": 0,
+        "note": "Full 29/29 StrideAxioms decls checked by lean, leanchecker, and nanoda_bin (34,698 decls, rc=0); 25/29 non-shift-table decls (33,042 decls) also checked by con-leche/con-ron (rc=0)."
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideCerts05",
+      "source_rel": "sources/paper3b/StrideCerts05.lean",
+      "sha256": "0de5b9f01f8c1fce643e6c768908cbb85584f9679773bd42b8b02668a0f4d119",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified_25_non_swar_shift_decls": 0,
+        "con_ron_verified_25_non_swar_shift_decls": 0,
+        "note": "Full 29/29 StrideAxioms decls checked by lean, leanchecker, and nanoda_bin (34,698 decls, rc=0); 25/29 non-shift-table decls (33,042 decls) also checked by con-leche/con-ron (rc=0)."
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideCerts06",
+      "source_rel": "sources/paper3b/StrideCerts06.lean",
+      "sha256": "01a2c8812a9fe2dbc44e760076057b3a7becaac7842a596ceb35a76ac59f29c6",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified_25_non_swar_shift_decls": 0,
+        "con_ron_verified_25_non_swar_shift_decls": 0,
+        "note": "Full 29/29 StrideAxioms decls checked by lean, leanchecker, and nanoda_bin (34,698 decls, rc=0); 25/29 non-shift-table decls (33,042 decls) also checked by con-leche/con-ron (rc=0)."
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideCerts07",
+      "source_rel": "sources/paper3b/StrideCerts07.lean",
+      "sha256": "a4d7aa6b218d43201077ad17de279c7bd985dcfb3728ed0764d840543ca37aad",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified_25_non_swar_shift_decls": 0,
+        "con_ron_verified_25_non_swar_shift_decls": 0,
+        "note": "Full 29/29 StrideAxioms decls checked by lean, leanchecker, and nanoda_bin (34,698 decls, rc=0); 25/29 non-shift-table decls (33,042 decls) also checked by con-leche/con-ron (rc=0)."
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideCerts08",
+      "source_rel": "sources/paper3b/StrideCerts08.lean",
+      "sha256": "9aa9828519f78777bcd1a485f31a6ccfa4f09c5fbaf71464d1e5beb23ad62fa1",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified_25_non_swar_shift_decls": 0,
+        "con_ron_verified_25_non_swar_shift_decls": 0,
+        "note": "Full 29/29 StrideAxioms decls checked by lean, leanchecker, and nanoda_bin (34,698 decls, rc=0); 25/29 non-shift-table decls (33,042 decls) also checked by con-leche/con-ron (rc=0)."
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideCerts09",
+      "source_rel": "sources/paper3b/StrideCerts09.lean",
+      "sha256": "26b97883544109e8bdd19d2c4752f8a1af35fa2fedf0b50e7f099b92af4391e9",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified_25_non_swar_shift_decls": 0,
+        "con_ron_verified_25_non_swar_shift_decls": 0,
+        "note": "Full 29/29 StrideAxioms decls checked by lean, leanchecker, and nanoda_bin (34,698 decls, rc=0); 25/29 non-shift-table decls (33,042 decls) also checked by con-leche/con-ron (rc=0)."
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideCerts10",
+      "source_rel": "sources/paper3b/StrideCerts10.lean",
+      "sha256": "f6ac9415e2e80e9f428ae9d432dfbf13a6f580d645bb3cb76c9fc7e9001d4081",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified_25_non_swar_shift_decls": 0,
+        "con_ron_verified_25_non_swar_shift_decls": 0,
+        "note": "Full 29/29 StrideAxioms decls checked by lean, leanchecker, and nanoda_bin (34,698 decls, rc=0); 25/29 non-shift-table decls (33,042 decls) also checked by con-leche/con-ron (rc=0)."
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideDefs",
+      "source_rel": "sources/paper3b/StrideDefs.lean",
+      "sha256": "c4aa60c7585f7ce5633de4194163822da86e9d977dc8de9066bed771494b7f52",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideExample13",
+      "source_rel": "sources/paper3b/StrideExample13.lean",
+      "sha256": "19bb10c378705be4cd6ce6ae25ddd612dfe79d9380890048a1c659e84aca6018",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideFourier",
+      "source_rel": "sources/paper3b/StrideFourier.lean",
+      "sha256": "a086b5925a4c824c76f85ff93ea68c8b0c15ef0a660bd908c5bb30563ceeffe1",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideFourier2",
+      "source_rel": "sources/paper3b/StrideFourier2.lean",
+      "sha256": "e74857a02dd8cec8837aefd6e7e52462cdd11887a466ee661a11c8ca5ea71b5c",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideLiouville",
+      "source_rel": "sources/paper3b/StrideLiouville.lean",
+      "sha256": "ea116e4a40eecddf35cfec7ee2662833bf9358296bdc4ba0a7f7c02ccf37f171",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideLower",
+      "source_rel": "sources/paper3b/StrideLower.lean",
+      "sha256": "f452a44da79f8ce95241f4eda141f8e8b411c9a9b8a043b69c267b0fde4b85ad",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideSwar",
+      "source_rel": "sources/paper3b/StrideSwar.lean",
+      "sha256": "3b18a2fbd467ad2de32ea0832bbf50c1df06cafe4b85228f56e5a8edb21d20ae",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideTheorem1",
+      "source_rel": "sources/paper3b/StrideTheorem1.lean",
+      "sha256": "f92c4d50fde2a9a94ff481b1899b7a7dc95a095a24dd44e14fd9f5c4687d6fa1",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified_25_non_swar_shift_decls": 0,
+        "con_ron_verified_25_non_swar_shift_decls": 0,
+        "note": "Full 29/29 StrideAxioms decls checked by lean, leanchecker, and nanoda_bin (34,698 decls, rc=0); 25/29 non-shift-table decls (33,042 decls) also checked by con-leche/con-ron (rc=0)."
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "StrideUpper",
+      "source_rel": "sources/paper3b/StrideUpper.lean",
+      "sha256": "1245b6e4656ea23fbd28f277826405378a15851ea9d7039b68e7dafd39ee041f",
+      "compile_rc": 0,
+      "leanchecker_rc": 0,
+      "external_3kernels_rc": {
+        "nanoda_bin": 0,
+        "con_leche_verified": 0,
+        "con_ron_verified": 0
+      },
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    }
+  ]
+}

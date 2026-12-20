@@ -1,0 +1,161 @@
+{
+  "package": "04_AHS_Question_19_NP_Hardness",
+  "timestamp_utc": "2026-12-20T05:52:37Z",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "self_contained_sources": true,
+  "external_workspace_paths_used": false,
+  "all_verified": true,
+  "total_lean_modules_verified": 3,
+  "total_lean_lines_verified": 5331,
+  "total_wall_sec": 1594.08,
+  "manuscripts": {
+    "tex_sha256": "8922b9f94dfcecc51a400a44d9838c6cf4d60524b1e70b405b28be83eb638a05",
+    "md_sha256": "86b4e540de8774b9ecebec487e8b7713f4b5faf6b5eeb813de2a9c193d2616ff",
+    "tiles_json_sha256": "bee741803e6aa81eb9078283d429f25b8f72ad6befbec7eda45cc67ce98867fe"
+  },
+  "lean_modules": [
+    {
+      "module": "Tiles",
+      "source_rel": "sources/Tiles.lean",
+      "lines": 786,
+      "sha256": "4d69d7b056a30b739f7c12292585b7728d248bdf315de50d95efffcc91a4df6b",
+      "compile_rc": 0,
+      "compile_sec": 95.44,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 348.04,
+      "inline_audited_decls": 5,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Core",
+      "source_rel": "sources/Core.lean",
+      "lines": 2483,
+      "sha256": "9ef05268a4c82f8319a944a2f2bba9a6125fe1d991a04788fe34c3357b9d75e0",
+      "compile_rc": 0,
+      "compile_sec": 182.51,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 334.53,
+      "inline_audited_decls": 9,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    },
+    {
+      "module": "Bridge",
+      "source_rel": "sources/Bridge.lean",
+      "lines": 2062,
+      "sha256": "d219c490416f4907b335218290dbaf9a26355b057e696295f76034e4ecf20330",
+      "compile_rc": 0,
+      "compile_sec": 109.7,
+      "leanchecker_rc": 0,
+      "leanchecker_sec": 412.76,
+      "inline_audited_decls": 9,
+      "non_standard_axioms": {},
+      "forbidden_tokens": [],
+      "ok": true
+    }
+  ],
+  "crown_15_axioms": {
+    "checked_count": 15,
+    "missing": [],
+    "non_standard": {},
+    "axioms_by_decl": {
+      "AHSQ19.Tiles.all_seven_tiles_certified": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSQ19.Tiles.tile_VARIABLE_A_comb_ok": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSQ19.Tiles.tile_VARIABLE_B_comb_ok": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSQ19.Tiles.tile_CLAUSE_3_comb_ok": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSQ19.band_subset_face": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSQ19.rc_lower_bound_faceCover_sep": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSQ19.rcQ_upper_bound_faceCover": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSQ19.global_tile_assembly_gap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSQ19.pigeonhole_sat_iff_faceCover": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSQ19.prism_lift_lower_sep": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSQ19.rc_lower_bound_all_dims": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSQ19.rcQ_upper_bound_all_dims": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSQ19.Bridge.triangulation_covers_square": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSQ19.Bridge.assembled_tiles_rc_exact_all_dims": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AHSQ19.Tiles.universal_constant_bound": []
+    }
+  },
+  "python_suites": [
+    {
+      "script": "sources/verify_ahs_q19_independent.py",
+      "sha256": "31dacebd73a5bb789d86964c99fab33e661f6cfe07551a9a45fe0abd8701ee00",
+      "rc": 0,
+      "elapsed_sec": 2.28,
+      "ok": true
+    },
+    {
+      "script": "sources/test_e2e_reduction.py",
+      "sha256": "8d419cc4028779749ec9604192b3e880f7cdae50fde8b2ce8f454db75fcee796",
+      "rc": 0,
+      "elapsed_sec": 3.33,
+      "ok": true
+    },
+    {
+      "script": "sources/test_4var_benchmark.py",
+      "sha256": "8c48432ca1be3fbe136db7fa7fd380a82e583f7bbc448917a4e157f10a6ead6d",
+      "rc": 0,
+      "elapsed_sec": 1.79,
+      "ok": true
+    }
+  ]
+}
