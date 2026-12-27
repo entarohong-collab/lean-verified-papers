@@ -19,6 +19,10 @@ Eight revised preprints with Lean 4 proofs. The manuscripts carry the revision d
 | 5 | [Relaxation Complexity Is Not Within an Additive Constant of the Hiding Set Bound in Dimension Three](v2/5/Paper5_AHS_Question21_Relaxation_Complexity_Hiding_Set_Gap.pdf) | [Files](v2/5) | [`question21_negative_v2`](05_AHS_Question_21_Hiding_Set_Gap/sources/lean/Q21Thm2.lean#L209) | [10.5281/zenodo.25688846](https://doi.org/10.5281/zenodo.25688846) | [10.5281/zenodo.25443956](https://doi.org/10.5281/zenodo.25443956) |
 | 6 | [Finite Certificates for Relaxation Complexity in Dimension Three: Resolution of a Conjecture of Averkov, Hojny, and Schymura](v2/6/Paper6.pdf) | [Files](v2/6) | [`conjecture10`](v2/6/lean/AHS10.lean#L1732) | [10.5281/zenodo.25688847](https://doi.org/10.5281/zenodo.25688847) | [10.5281/zenodo.25444062](https://doi.org/10.5281/zenodo.25444062) |
 
+## Related preprint
+
+[Deciding Whether a Lattice-Convex Set Has Finitely Many Observers](https://doi.org/10.5281/zenodo.25690917) answers Question 22 in the journal version of the article by Averkov, Hojny and Schymura. Its Lean 4 proof, statement checks and verification records are in the separate repository [observer-finiteness](https://github.com/entarohong-collab/observer-finiteness).
+
 ## Reading the proofs
 
 Start with the standalone PDF and LaTeX files in the numbered folders under [v2](v2). Papers 1A and 1B share a proof library, as do Papers 3A and 3B. Their original archives and that of Paper 5 retain earlier manuscript sources. Use the accompanying revision supplements for the additional checks.
