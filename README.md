@@ -23,7 +23,7 @@ Eight revised preprints with Lean 4 proofs. The manuscripts carry the revision d
 
 Start with the standalone PDF and LaTeX files in the numbered folders under [v2](v2). Papers 1A and 1B share a proof library, as do Papers 3A and 3B. Their original archives and that of Paper 5 retain earlier manuscript sources. Use the accompanying revision supplements for the additional checks.
 
-- **Paper 2.** The [Lean verifier](v2/2/lean) checks certificates against the problem bytes. A verdict of `UNKNOWN` leaves the question open. The separate [Python release 1.2.3](https://doi.org/10.5281/zenodo.25444313) and its [repository](https://github.com/entarohong-collab/unified-verifier) document the earlier software. See the [correction notes](v2/2/supplement) for its scope.
+- **Paper 2.** The [Lean verifier](v2/2/lean) checks certificates against the problem bytes. A verdict of `UNKNOWN` leaves the question open. The separate Python tool is [unified_verifier 1.2.4](https://doi.org/10.5281/zenodo.25689442) ([repository](https://github.com/entarohong-collab/unified-verifier)). It corrects three problems in [release 1.2.3](https://doi.org/10.5281/zenodo.25444313), the version described in the paper and in the [correction notes](v2/2/supplement).
 - **Paper 4.** The [single-tape reduction](v2/4/lean) treats the NP-hardness question in every fixed dimension at least three. The source paper numbers this Question 19 in the preprint and Question 20 in the journal.
 - **Paper 5.** The hiding-set question is Question 21 in the preprint and Question 24 in the journal.
 - **Paper 6.** The [three-dimensional proof](v2/6/lean) establishes the finite-witness result under full dimension and lattice convexity. The revised proof supplies the geometric steps used by the earlier conditional result.
@@ -38,6 +38,8 @@ sha256sum -c SHA256SUMS.txt
 ```
 
 For the archived build results of Papers 2, 4 and 6, run `python -I -B replay.py --verify-only` from the corresponding `v2/<paper>/lean` directory. For a new Lean build, follow that directory’s README using Lean 4.35.0 and the indicated Mathlib setup. Integrity checks alone do not run the kernel.
+
+The verification scripts in the unpacked proof folders locate Mathlib through `LEAN_PATH`, `LEAN_PATH_FILE` or `lake env`. The ZIP files under `v2` are the files published on Zenodo and contain the earlier copies of these scripts.
 
 The proof packages for [1A and 1B](01_MICP_Questions_1_and_3_Full_Lean), [3A and 3B](03_SL2F5_Spin_and_Legendre_Stride_Full_Lean) and [5](05_AHS_Question_21_Hiding_Set_Gap) contain their own verification instructions. Build packages separately. On Windows, a short checkout path is recommended.
 

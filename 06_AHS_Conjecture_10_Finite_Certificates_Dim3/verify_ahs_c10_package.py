@@ -48,14 +48,8 @@ def _resolve_lean_env(pkg_dir: Path) -> tuple[Path, Path, list[str]]:
         raw = Path(os.environ["LEAN_PATH_FILE"]).read_text(encoding="utf-8").strip()
         entries = [e.strip() for e in re.split(r"[;:]+" if os.name != "nt" else r"[;]+", raw) if e.strip()]
     else:
-        rel_pf = Path("shared_mathlib_v435") / "pure_mathlib_lean_path_v435.txt"
-        pf = next((r / rel_pf for r in pkg_dir.parents if (r / rel_pf).exists()), None)
-        if pf is not None:
-            raw = pf.read_text(encoding="utf-8").strip()
-            entries = [e.strip() for e in raw.split(";") if e.strip()]
-        else:
-            raw = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"], text=True).strip()
-            entries = [e.strip() for e in raw.split(os.pathsep) if e.strip()]
+        raw = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"], text=True).strip()
+        entries = [e.strip() for e in raw.split(os.pathsep) if e.strip()]
     return lean_exe, chk_exe, entries
 
 
