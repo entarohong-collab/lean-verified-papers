@@ -6,4 +6,4 @@ Finite Certificates for Relaxation Complexity in Dimension Three: Resolution of 
 
 The revised Lean proof establishes Conjecture 10 for finite, full-dimensional, lattice-convex sets in dimension three. The main theorem requires no additional geometric classification hypothesis.
 
-[First edition on Zenodo](https://doi.org/10.5281/zenodo.25444063) · [All versions](https://doi.org/10.5281/zenodo.25444062) · [File checksums](../SHA256SUMS.txt)
+[This edition on Zenodo](https://doi.org/10.5281/zenodo.25688847) · [First edition on Zenodo](https://doi.org/10.5281/zenodo.25444063) · [All versions](https://doi.org/10.5281/zenodo.25444062) · [File checksums](../SHA256SUMS.txt)

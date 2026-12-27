@@ -8,16 +8,16 @@ Eight revised preprints with Lean 4 proofs. The manuscripts carry the revision d
 
 ## Second edition
 
-| Paper | Revised manuscript | Proof files | Example declaration | Zenodo (all versions) |
-|---|---|---|---|---|
-| 1A | [The Midpoint Condition, Exact Chromatic Thresholds, and Residue Tests in Mixed-Integer Convex Representability](v2/1A/Paper1A_LVZ_Question1_Midpoint_and_Residue_Tests.pdf) | [Files](v2/1A) | [`question_one_negative`](01_MICP_Questions_1_and_3_Full_Lean/sources/Q1/PellMidpoint.lean#L293) | [10.5281/zenodo.25443144](https://doi.org/10.5281/zenodo.25443144) |
-| 1B | [An Exact Diameter-Growth Criterion for Periodic Decomposition in Rational Mixed-Integer Convex Representability](v2/1B/Paper1B_LVZ_Question3_Sublinear_Diameter_Criterion.pdf) | [Files](v2/1B) | [`theorem_1_3`](01_MICP_Questions_1_and_3_Full_Lean/sources/Q3/Paper1BClaims.lean#L157) | [10.5281/zenodo.25443368](https://doi.org/10.5281/zenodo.25443368) |
-| 2 | [Unified Exact-Rational Positivity Verification with Kernel-Checked Lean 4 Certificates](v2/2/Paper2.pdf) | [Files](v2/2) | [`file_to_stdout`](v2/2/lean/VerifiedProgram.lean#L909) | [10.5281/zenodo.25444150](https://doi.org/10.5281/zenodo.25444150) |
-| 3A | [Positive Powers of Nongenuine Spin Characters of SL₂(F₅)](v2/3A/Paper3A_SL2F5_Nongenuine_Spin_Positive_Powers.pdf) | [Files](v2/3A) | [`paper3A_theorem1_local`](03_SL2F5_Spin_and_Legendre_Stride_Full_Lean/sources/paper3a/Paper3A/MainLocal.lean#L18) | [10.5281/zenodo.25443507](https://doi.org/10.5281/zenodo.25443507) |
-| 3B | [Maximum Stride Amplitude in Double Cumulative Sums of the Legendre Symbol](v2/3B/Paper3B_Legendre_Double_Sum_Maximum_Stride.pdf) | [Files](v2/3B) | [`theorem1`](03_SL2F5_Spin_and_Legendre_Stride_Full_Lean/sources/paper3b/StrideTheorem1.lean#L93) | [10.5281/zenodo.25443642](https://doi.org/10.5281/zenodo.25443642) |
-| 4 | [Computing the Relaxation Complexity is Strongly NP-Hard in Every Fixed Dimension d ≥ 3](v2/4/Paper4.pdf) | [Files](v2/4) | [`journal_hardness`](v2/4/lean/SingleTape.lean#L2104) | [10.5281/zenodo.25443852](https://doi.org/10.5281/zenodo.25443852) |
-| 5 | [Relaxation Complexity Is Not Within an Additive Constant of the Hiding Set Bound in Dimension Three](v2/5/Paper5_AHS_Question21_Relaxation_Complexity_Hiding_Set_Gap.pdf) | [Files](v2/5) | [`question21_negative_v2`](05_AHS_Question_21_Hiding_Set_Gap/sources/lean/Q21Thm2.lean#L209) | [10.5281/zenodo.25443956](https://doi.org/10.5281/zenodo.25443956) |
-| 6 | [Finite Certificates for Relaxation Complexity in Dimension Three: Resolution of a Conjecture of Averkov, Hojny, and Schymura](v2/6/Paper6.pdf) | [Files](v2/6) | [`conjecture10`](v2/6/lean/AHS10.lean#L1732) | [10.5281/zenodo.25444062](https://doi.org/10.5281/zenodo.25444062) |
+| Paper | Revised manuscript | Proof files | Example declaration | Zenodo (version 2) | Zenodo (all versions) |
+|---|---|---|---|---|---|
+| 1A | [The Midpoint Condition, Exact Chromatic Thresholds, and Residue Tests in Mixed-Integer Convex Representability](v2/1A/Paper1A_LVZ_Question1_Midpoint_and_Residue_Tests.pdf) | [Files](v2/1A) | [`question_one_negative`](01_MICP_Questions_1_and_3_Full_Lean/sources/Q1/PellMidpoint.lean#L293) | [10.5281/zenodo.25688356](https://doi.org/10.5281/zenodo.25688356) | [10.5281/zenodo.25443144](https://doi.org/10.5281/zenodo.25443144) |
+| 1B | [An Exact Diameter-Growth Criterion for Periodic Decomposition in Rational Mixed-Integer Convex Representability](v2/1B/Paper1B_LVZ_Question3_Sublinear_Diameter_Criterion.pdf) | [Files](v2/1B) | [`theorem_1_3`](01_MICP_Questions_1_and_3_Full_Lean/sources/Q3/Paper1BClaims.lean#L157) | [10.5281/zenodo.25688804](https://doi.org/10.5281/zenodo.25688804) | [10.5281/zenodo.25443368](https://doi.org/10.5281/zenodo.25443368) |
+| 2 | [Unified Exact-Rational Positivity Verification with Kernel-Checked Lean 4 Certificates](v2/2/Paper2.pdf) | [Files](v2/2) | [`file_to_stdout`](v2/2/lean/VerifiedProgram.lean#L909) | [10.5281/zenodo.25688843](https://doi.org/10.5281/zenodo.25688843) | [10.5281/zenodo.25444150](https://doi.org/10.5281/zenodo.25444150) |
+| 3A | [Positive Powers of Nongenuine Spin Characters of SL₂(F₅)](v2/3A/Paper3A_SL2F5_Nongenuine_Spin_Positive_Powers.pdf) | [Files](v2/3A) | [`paper3A_theorem1_local`](03_SL2F5_Spin_and_Legendre_Stride_Full_Lean/sources/paper3a/Paper3A/MainLocal.lean#L18) | [10.5281/zenodo.25688849](https://doi.org/10.5281/zenodo.25688849) | [10.5281/zenodo.25443507](https://doi.org/10.5281/zenodo.25443507) |
+| 3B | [Maximum Stride Amplitude in Double Cumulative Sums of the Legendre Symbol](v2/3B/Paper3B_Legendre_Double_Sum_Maximum_Stride.pdf) | [Files](v2/3B) | [`theorem1`](03_SL2F5_Spin_and_Legendre_Stride_Full_Lean/sources/paper3b/StrideTheorem1.lean#L93) | [10.5281/zenodo.25688844](https://doi.org/10.5281/zenodo.25688844) | [10.5281/zenodo.25443642](https://doi.org/10.5281/zenodo.25443642) |
+| 4 | [Computing the Relaxation Complexity is Strongly NP-Hard in Every Fixed Dimension d ≥ 3](v2/4/Paper4.pdf) | [Files](v2/4) | [`journal_hardness`](v2/4/lean/SingleTape.lean#L2104) | [10.5281/zenodo.25688845](https://doi.org/10.5281/zenodo.25688845) | [10.5281/zenodo.25443852](https://doi.org/10.5281/zenodo.25443852) |
+| 5 | [Relaxation Complexity Is Not Within an Additive Constant of the Hiding Set Bound in Dimension Three](v2/5/Paper5_AHS_Question21_Relaxation_Complexity_Hiding_Set_Gap.pdf) | [Files](v2/5) | [`question21_negative_v2`](05_AHS_Question_21_Hiding_Set_Gap/sources/lean/Q21Thm2.lean#L209) | [10.5281/zenodo.25688846](https://doi.org/10.5281/zenodo.25688846) | [10.5281/zenodo.25443956](https://doi.org/10.5281/zenodo.25443956) |
+| 6 | [Finite Certificates for Relaxation Complexity in Dimension Three: Resolution of a Conjecture of Averkov, Hojny, and Schymura](v2/6/Paper6.pdf) | [Files](v2/6) | [`conjecture10`](v2/6/lean/AHS10.lean#L1732) | [10.5281/zenodo.25688847](https://doi.org/10.5281/zenodo.25688847) | [10.5281/zenodo.25444062](https://doi.org/10.5281/zenodo.25444062) |
 
 ## Reading the proofs
 
@@ -45,6 +45,6 @@ Only results for the exact sources tested are attributed to earlier external che
 
 ## Citation and licensing
 
-For a version-specific citation use the DOI for the edition you consulted. Each paper folder links to its original Zenodo record. The table uses the DOI for all versions.
+For a version-specific citation use the DOI for the edition you consulted. The table lists the DOI of version 2 and the DOI for all versions, which always resolves to the latest one. Each paper folder also links to the first edition.
 
 Manuscripts are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). Lean sources, scripts and verification records are licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE).

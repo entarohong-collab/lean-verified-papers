@@ -8,4 +8,4 @@ The revised paper distinguishes the hiding set from the observer graph and spell
 
 [Supplement ZIP](Paper5_Revision_Supplement.zip) · [Additional Lean checks](supplement/RevisionChecks.lean) · [Supplement notes](supplement/README.md)
 
-[First edition on Zenodo](https://doi.org/10.5281/zenodo.25443957) · [All versions](https://doi.org/10.5281/zenodo.25443956) · [File checksums](../SHA256SUMS.txt)
+[This edition on Zenodo](https://doi.org/10.5281/zenodo.25688846) · [First edition on Zenodo](https://doi.org/10.5281/zenodo.25443957) · [All versions](https://doi.org/10.5281/zenodo.25443956) · [File checksums](../SHA256SUMS.txt)

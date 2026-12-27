@@ -8,4 +8,4 @@ This revision specifies the ranges of the power tests and corrects the descripti
 
 [Supplement ZIP](Paper3A_Revision_Supplement.zip) · [Additional Lean checks](supplement/RevisionChecks.lean) · [Supplement notes](supplement/README.md)
 
-[First edition on Zenodo](https://doi.org/10.5281/zenodo.25443508) · [All versions](https://doi.org/10.5281/zenodo.25443507) · [File checksums](../SHA256SUMS.txt)
+[This edition on Zenodo](https://doi.org/10.5281/zenodo.25688849) · [First edition on Zenodo](https://doi.org/10.5281/zenodo.25443508) · [All versions](https://doi.org/10.5281/zenodo.25443507) · [File checksums](../SHA256SUMS.txt)
