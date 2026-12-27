@@ -52,7 +52,7 @@
       "group": "slowcolors",
       "module": "SlowColors",
       "source_rel": "sources/SlowColors/SlowColors.lean",
-      "sha256": "7ec8cfa42ee1148cf2f75b3b74d008ee2d15a16d8bf163d12694c3d7aeb2ed7f",
+      "sha256": "32a08b5dc05f8d69aebc5b2960c76cefd5c5834fa928be86ccbdd3c84946e42d",
       "compile_rc": 0,
       "compile_sec": 58.02,
       "leanchecker_rc": 0,

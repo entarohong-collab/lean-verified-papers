@@ -10,7 +10,7 @@
   "total_wall_sec": 1594.08,
   "manuscripts": {
     "tex_sha256": "8922b9f94dfcecc51a400a44d9838c6cf4d60524b1e70b405b28be83eb638a05",
-    "md_sha256": "86b4e540de8774b9ecebec487e8b7713f4b5faf6b5eeb813de2a9c193d2616ff",
+    "md_sha256": "68c9a594d0ec3b3d03b13ebe5896cab4532e67043d372baf1b6bb9c22df6c3a3",
     "tiles_json_sha256": "bee741803e6aa81eb9078283d429f25b8f72ad6befbec7eda45cc67ce98867fe"
   },
   "lean_modules": [

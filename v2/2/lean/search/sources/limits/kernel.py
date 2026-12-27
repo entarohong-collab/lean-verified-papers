@@ -1,20 +1,19 @@
-"""Compile each Lean file of this job in a fresh work folder, then re-check the module with leanchecker.
-Same PC, same toolchain and prebuilt Mathlib as job 20261218T214928Z. Usage: kernel.py [--record]"""
+"""Compile each Lean file of this package in a fresh work folder, then re-check the module with leanchecker.
+Same machine, toolchain and prebuilt Mathlib as the earlier replay. Usage: kernel.py [--record]"""
 from pathlib import Path
 from datetime import datetime, timezone
 import tempfile, os, hashlib, subprocess, json, re, sys, time
-JOB = Path(__file__).resolve().parent.name
 MATH = Path(__file__).resolve().parents[3]
-A = MATH/'03_Proofs/finite-criteria'/JOB
-V = MATH/'09_Verification/finite-criteria'/JOB
-base = MATH/'95_LocalOnly/Lean/l435_923546b8'
+A = MATH/'proofs'
+V = MATH/'verification'
+base = MATH/'lean'
 bin_dir = base/'t/bin'
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def run(name):
     src0 = A/(name+'.lean')
     text = src0.read_text(encoding='utf8')
     assert not re.search(r'\b(sorry|admit|axiom|native_decide|unsafe|ofReduceBool|run_tac|implemented_by)\b', text), name
-    w = Path(tempfile.mkdtemp(prefix='kernel-', dir=MATH/'80_Work'))
+    w = Path(tempfile.mkdtemp(prefix='kernel-', dir=MATH/'work'))
     src = w/src0.name; src.write_bytes(src0.read_bytes())
     libs = sorted((base/'p/.lake/packages').glob('*/.lake/build/lib/lean'))
     env = dict(os.environ, LEAN_NUM_THREADS='2', LEAN_PATH=os.pathsep.join(map(str, [w, *libs])),
@@ -40,7 +39,7 @@ def run(name):
 if __name__ == '__main__':
     ver = subprocess.run([str(bin_dir/'lean.exe'), '--version'], capture_output=True).stdout.decode().strip()
     out = dict(at=datetime.now(timezone.utc).isoformat(), lean=ver,
-               scope='Same PC, same toolchain and prebuilt Mathlib. leanchecker re-checks only the named module. Not an independent implementation.',
+               scope='Same machine, toolchain and prebuilt Mathlib. leanchecker re-checks only the named module. Not an independent implementation.',
                files=[run('LimitRows'), run('SlowColors')])
     if '--record' in sys.argv:
         (V/'kernel.json').write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf8')

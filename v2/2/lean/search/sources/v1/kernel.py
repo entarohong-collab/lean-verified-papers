@@ -3,8 +3,8 @@ from pathlib import Path
 from datetime import datetime, timezone
 from tests import area,A,V,validate
 import tempfile,os,hashlib,subprocess,json,re,sys,time
-root=area("80_Work")
-base=A.parents[2]/'95_LocalOnly/Lean/l435_923546b8'
+root=area("work")
+base=A.parents[2]/'lean'
 bin_dir=base/'t/bin'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def build():
@@ -41,7 +41,7 @@ def build():
     for name in re.findall(r'(?m)^#print axioms (\S+)',text):
         assert any("'"+name+"'" in l and ('depends on axioms:' in l or 'does not depend on any axioms' in l) for l in a['log'].splitlines()),name
     b=call('leanchecker',['FiniteCriteria'])
-    data=dict(at=datetime.now(timezone.utc).isoformat(),sources=files,merged=sha(src),olean=sha(w/'FiniteCriteria.olean'),versions=ver,runs=[a,b],scope='Same PC, toolchain and prebuilt Mathlib. Only FiniteCriteria replayed.')
+    data=dict(at=datetime.now(timezone.utc).isoformat(),sources=files,merged=sha(src),olean=sha(w/'FiniteCriteria.olean'),versions=ver,runs=[a,b],scope='Same machine, toolchain and prebuilt Mathlib. Only FiniteCriteria replayed.')
     if '--record' in sys.argv:
         (A/src.name).write_bytes(src.read_bytes())
         (V/'kernel.json').write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf8')

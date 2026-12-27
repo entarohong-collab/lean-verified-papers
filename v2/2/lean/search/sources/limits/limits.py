@@ -4,7 +4,7 @@ A row r is admitted when it is a real row g A_w, the image of an admitted row un
 or the top coefficient of a family of real rows u M^n whose exact closed form is
   u M^n = rho^n * sum_i n^i d_i + sum_j mu_j^n * sum_i n^i s_{j,i},  |mu_j| < rho.
 Only rational spectra are certified. Everything is exact Fraction arithmetic.
-Conventions follow 20261218T214928Z replay.py: pull(w) = g A_{w[-1]} ... A_{w[0]}.
+Conventions follow v1/replay.py: pull(w) = g A_{w[-1]} ... A_{w[0]}.
 """
 import json, sys
 from fractions import Fraction as F

@@ -12,7 +12,7 @@ The staircase `T` below has losses `2^{-(i+3)}`. It is compact and star-shaped, 
 residue test `R(T,d)` for every `d ≥ 1`, and in fact every band `[1/m, 1-1/m]` needs only
 `⌊log₂ m⌋ + 2` colors. Yet no convex set represents it with one integer variable, and it is not a
 finite union of convex sets. The scale, the cap and several basic lemmas are copied from
-`Standalone.lean` of job 20261216T182015Z (namespaces PellLoss, Lift, PellMid, PellWide); only the
+`Standalone.lean` in the Question 1 sources (namespaces PellLoss, Lift, PellMid, PellWide); only the
 losses and the obstruction are new.
 -/
 

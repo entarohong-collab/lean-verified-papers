@@ -1,7 +1,7 @@
 # Computing the Relaxation Complexity is Strongly NP-Hard in Every Fixed Dimension $d \ge 3$
 
 **Complete Manuscript (Averkov–Hojny–Schymura Question 20 / arXiv Question 19) · 20 December 2026**  
-*Status: Ready for independent mathematical review. Priority remains subject to external literature review. Evidence grades follow our research constitution: `[Lean 4 verified]` = kernel-checked in Lean 4.35.0 (`leanchecker`, standard axioms `{propext, Classical.choice, Quot.sound}` only, zero `sorry`, zero `native_decide`); `[Written proof]` = written proof invoking cited literature outside Lean; `[Exact computation]` = exact finite rational / integer-programming verification.*
+*Status: Ready for independent mathematical review. Priority remains subject to external literature review. Evidence grades follow these conventions: `[Lean 4 verified]` = kernel-checked in Lean 4.35.0 (`leanchecker`, standard axioms `{propext, Classical.choice, Quot.sound}` only, zero `sorry`, zero `native_decide`); `[Written proof]` = written proof invoking cited literature outside Lean; `[Exact computation]` = exact finite rational / integer-programming verification.*
 
 ---
 
