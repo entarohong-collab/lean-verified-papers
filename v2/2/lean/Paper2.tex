@@ -1,0 +1,479 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\SO}{SO}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\newcommand{\AuthorName}{Jae-Hwa Hong}
+\newcommand{\AuthorAddress}{Independent Researcher, Republic of Korea}
+\newcommand{\AuthorEmail}{entarohong@gmail.com}
+
+\setlength{\emergencystretch}{4em}
+\tolerance=1500
+\begin{document}
+
+\title[Unified Exact-Rational Positivity Verification]{Unified Exact-Rational Positivity Verification\\with Kernel-Checked Lean~4 Certificates}
+
+\author{\AuthorName}
+\address{\AuthorAddress}
+\email{\AuthorEmail}
+
+\date{First version December 20, 2026\quad Revised December 21, 2026}
+
+\subjclass[2020]{Primary 68V20, 93D30; Secondary 11B37, 90C22}
+\keywords{Positivity verification, linear recurrences, switched linear systems, Sum-of-Squares certificates, trusted computing base, Lean 4 formal verification}
+
+\begin{abstract}
+We present an exact-rational verifier for positivity and safety of switched linear and affine systems, quadratic invariance, and polynomial ODE certificates. A search program proposes one of thirteen certificate types. A Lean~4.35.0 program reads the original problem and the proposal as byte arrays and checks the resulting verdict. A positive safety verdict implies nonnegativity along every finite word. A negative verdict implies a finite violation. For ODEs the checker distinguishes a nonpositive Lie derivative from the additional positive-definiteness test. The proof places no correctness requirement on the candidate generator. Failure to certify leaves the question open. In a separate archived benchmark, spectral limit-row closure and the unified pipeline each solved $63$ of the $79$ instances left open by the baseline in a $500$-system suite, compared with $13$ for finite real-row closure alone. We give explicit examples delimiting affine sharpness, zero outputs and refutations without a returned witness word.
+\end{abstract}
+
+\maketitle
+\enlargethispage{4pt}
+
+\section{Introduction and Motivation}\label{sec:intro}
+
+Many verification problems in discrete-time dynamical systems, switched linear control, combinatorial optimization, and linear recurrence sequences reduce to \emph{positivity} or \emph{inductive safety}: given rational matrices $A_1, \dots, A_r \in \Q^{n \times n}$, an initial vector $x_0 \in \Q^n$ (or invariant set), and a linear output $g \in \Q^n$ (or quadratic form $Q \in \Q^{n \times n}$, or polynomial vector field $f \in \Q[x, y, z]^3$), decide whether
+\begin{equation}\label{eq:word-pos}
+g^{\mathsf{T}} A_{i_t} \cdots A_{i_1} x_0 \ge 0
+\end{equation}
+holds for all finite words $w = i_1 \cdots i_t$ over $\{1,\dots,r\}$, including the empty word. The implementation searches for sufficient certificates of safety or of a violation. A finite search can also be inconclusive. For a single output with no prescribed initial state, a criterion describes the admissible initial states.
+
+\paragraph{Reading refutations.}
+Word indices in the software start at zero. In a \texttt{limit\_witness} certificate write $b,u,c,a$ for the fields \texttt{base}, \texttt{power}, \texttt{count}, \texttt{after}, respectively. The chronological word for~\eqref{eq:word-pos} is $\operatorname{reverse}(a)\,u^c b$, since the replayer appends the \texttt{after} matrices on the right of a row. For example, with
+\[
+ A_0=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad A_1=\operatorname{diag}(1,-1),
+ \qquad g=(1,0)^{\mathsf T},\quad x_0=(0,1)^{\mathsf T},
+\]
+empty $b,u$, $c=0$ and $a=(0,1)$, the chronological word $(1,0)$ gives $-1$, whereas $(0,1)$ gives $+1$.
+
+A \texttt{hybrid\_complex\_refutation} certifies a negative dominant component. The replayer can return this verdict without an explicit negative index. To recover one, write the output as $\lambda^n r+v_n$ with $r<0$, $\lambda>0$, $v_{n+2}=s v_{n+1}-p v_n$, and $s^2<4p<4\lambda^2$. Put
+\[
+ E=v_1^2-sv_1v_0+p v_0^2,\quad R=\frac{4E}{(4p-s^2)r^2},\quad q=\lambda^2/p.
+\]
+The energy of $(v_n,v_{n+1})$ equals $p^n E$. Completing the square gives $v_n^2\le 4 p^n E/(4p-s^2)$. Thus $N=1+\lfloor\max(0,R-1)/(q-1)\rfloor$ works, since $q^N\ge 1+N(q-1)>R$. This bound need not give the first negative index.
+
+Even for a single matrix ($r = 1$), the general Positivity Problem is closely tied to the Skolem problem and exhibits deep number-theoretic barriers: decidability is known up to order~$5$ in general and up to order~$9$ for simple linear recurrences~\cite{OW2014a,OW2014b}, and ultimate positivity is decidable for simple linear recurrences~\cite{OW2014c}. Recent preprints, not yet refereed, claim decidability of the Skolem problem for integer linear recurrences~\cite{JianHe2026} (and, conditionally on Vojta's conjecture,~\cite{Kravatskiy2026}) and new positivity results for simple linear recurrences~\cite{HeJian2026}; nothing in this paper depends on these claims. For switched linear systems ($r \ge 2$) and constrained control, polyhedral output-admissible sets~\cite{GT1991}, contracted cones~\cite{IS2024,IS2026,Ibrahim2025}, and extremal polytope norms~\cite{GP2013} provide effective polyhedral invariants, while nonlinear and curved invariants are routinely synthesized via Sum-of-Squares (SOS) relaxations~\cite{Parrilo2003,PP2008,Harrison2007,MDR2017}. Exact rational SOS certificates can be recovered from numerical solutions by rationalization~\cite{KLYZ2008,KLYZ2012,RealCertify2018}; SOS, conic, and path-complete Lyapunov methods approximate the joint spectral radius of switched systems~\cite{PJ2008,PJB2010,AJPR2014}; and nonnegativity problems for matrix semigroups are studied in~\cite{DOW2023}. Closest to our setting are recent pipelines that pair untrusted certificate synthesis with formal checking: SOS Lyapunov certificates checked by constructive analysis~\cite{DMS2025}, exact invariant-polytope certificates for joint spectral radii with a Lean~4 soundness theorem~\cite{Pullagurla2026}, and LLM-synthesized certificates verified by SMT solvers or Lean~\cite{LLM2Cert2026}. In practice, however, proof-producing tools face two recurring obstacles:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Floating-point trust gaps:} numerical LP and SDP solvers return approximate multipliers that can violate exact algebraic identities on boundary or neutral-spectrum systems such as rational rotations $\SO(3, \Q)$, Lorentz transformations $\SO(2, 1, \Q)$, or Jordan-block drifts.
+\item \emph{Engine fragmentation:} polyhedral dual cones, asymptotic spectral limit rows, curved quadratic cones, and continuous-time ODE Lie derivatives typically live in separate tools with incompatible certificate formats and unverified proof obligations.
+\end{enumerate}
+
+We address both challenges as a \emph{proof-carrying verification system and formalization} (making no claim of a new decidability theorem beyond rational-spectrum semi-decision templates). Our tool \texttt{unified\_verifier} separates \emph{untrusted synthesis} (\texttt{unified\_verifier.py}), \emph{zero-search exact-rational replay} (\texttt{unified\_replay.py} v1.2.3), and \emph{kernel-checked Lean~4 soundness} (\texttt{Unified\allowbreak Positivity\allowbreak Kernel.lean} and auto-emitted \texttt{Auto*.lean} proof modules). This revision adds a separate executable Lean checker for all thirteen kinds. Section~\ref{sec:bytes} states the precise contract from bytes to the final verdict.
+
+\section{Staged Exact-Rational Architecture}\label{sec:arch}
+
+The Python certificate checks use \texttt{fractions.Fraction}. The new Lean program computes with rational numbers and proves implications over $\R$. Input JSON problems are routed through a four-stage waterfall summarized in Table~\ref{tab:stages} and illustrated in Figure~\ref{fig:architecture}. (Note on word order: the Python helper \texttt{limits.pull} evaluates word lists right-to-left, whereas \texttt{LimitRows.walk} in Lean~4 uses \texttt{List.foldl}; \texttt{emit\_limit\_closed\_lean} reverses pure-word certificates accordingly.)
+
+\begin{table}[ht]
+\centering
+\caption{Staged certificate architecture of \texttt{unified\_verifier} v1.2.3.}\label{tab:stages}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\toprule
+Stage & Mathematical mechanism & Certificate kind(s) & Target systems \\
+\midrule
+0 & Direct evaluation \& polynomial Jordan finite differences ($\Delta^m u = r$, $m \le 6$) & \texttt{witness}, \texttt{poly\_\allowbreak jordan\_\allowbreak refutation} & Large-offset polynomial drifts \\
+1a & Phase-I Bland simplex real-row cone closure + order-$2$ rays + Farkas witnesses & \texttt{closed}, \texttt{closed\_\allowbreak with\_\allowbreak rays}, \texttt{ray\_\allowbreak refutation}, \texttt{witness} & Polyhedral dual cones \& short refutations \\
+1b & Dominant rational spectral limit-row chains ($\rho^n n^k$) + remainder bounds & \texttt{limit\_\allowbreak closed}, \texttt{limit\_\allowbreak witness} & Cones requiring asymptotic limit rows \\
+2a & 3D dominant real root + complex-conjugate residual quadratic cone & \texttt{hybrid\_\allowbreak complex\_\allowbreak proved}, \texttt{hybrid\_\allowbreak complex\_\allowbreak cone}, \texttt{hybrid\_\allowbreak complex\_\allowbreak refutation} & Spiral-cone invariants ($\lambda^2 > p > s^2/4$) \\
+2b & Homogeneous quadratic cone S-procedure ($A_j^{\mathsf{T}} Q A_j - \alpha_j Q \succeq 0$) & \texttt{sos\_\allowbreak quadratic\_\allowbreak cone} & Double cones \& indefinite forms \\
+2c & 3D polynomial ODE Lie-derivative SOS ($-\nabla V \cdot f = \mathrm{SOS}_2 + \mathrm{SOS}_4 + c$) & \texttt{ode\_\allowbreak sos\_\allowbreak lyapunov\_3d} & \texttt{PROVED\_\allowbreak ODE\_\allowbreak LIE\_\allowbreak NONPOS} / \texttt{LYAPUNOV\_PD} \\
+2d & Pivoted rational $LDL^{\mathsf{T}}$ ellipsoidal Lyapunov / switched CQLF + Schur slack & \texttt{sos\_\allowbreak ellipsoid} & Dense rational rotations $\SO(3,\Q)$ \& CQLF \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  box/.style={draw=black!65,rounded corners=2pt,inner sep=5pt,font=\footnotesize,align=center},
+  link/.style={->,thick,draw=black!75}]
+  \node[box,minimum width=5.1cm,fill=black!4] (p) at (0,0)
+    {\textbf{Problem file}\\original bytes $P$};
+  \node[box,minimum width=5.1cm,fill=black!4] (c) at (7.6,0)
+    {\textbf{Optional certificate file}\\candidate bytes $C$};
+  \node[box,minimum width=5.1cm,fill=blue!5] (s) at (0,-2.15)
+    {\textbf{Untrusted search}\\Jordan differences and row cones\\spectral limit rows and SOS\\preliminary Python checks};
+  \node[box,minimum width=5.1cm,fill=teal!7] (v) at (7.6,-2.15)
+    {\textbf{Lean checker}\\decode the original problem\\validate the candidate\\construct a proof of the verdict};
+  \node[box,minimum width=5.1cm,fill=teal!7] (o) at (7.6,-4.04)
+    {\textbf{Command-line result}\\certified status or \texttt{UNKNOWN}};
+  \draw[link] (p) -- (s);
+  \draw[link] (c) -- (v);
+  \draw[link] (p.east) -- (3.8,0) -- (3.8,-1.68) -- (5.05,-1.68);
+  \node[font=\footnotesize,anchor=west] at (3.84,-1.43) {$P$};
+  \draw[link] (s.east) -- (5.05,-2.15) node[midway,below,font=\footnotesize] {$C$};
+  \draw[link] (v) -- (o);
+  \node[font=\footnotesize,align=center] at (0,-4.04)
+    {\texttt{Solve.lean} uses search.\\\texttt{Main.lean} reads both files.};
+\end{tikzpicture}
+\caption{Two routes to the same verified function. The problem bytes reach the checker independently of the search. A supplied certificate bypasses search.}\label{fig:architecture}
+\end{figure}
+
+\subsection{Spectral limit-row chains (\texttt{LimitRows})}
+Let $M \in \End_{\R}(V)$ be a linear operator, let $\rho > 0$ be a dominant rate (rational in synthesis), and let $k \in \N$. A vector chain $s_0, \dots, s_k \in V$ satisfying
+\begin{equation}\label{eq:jordan-chain}
+M s_\ell = \rho \sum_{i=0}^k \binom{i}{\ell} s_i \qquad (0 \le \ell \le k)
+\end{equation}
+admits the exact closed form (\texttt{LimitRows.closed\_form})
+\[
+M^n s_0 = \rho^n \sum_{i=0}^k n^i s_i \qquad (n \ge 0).
+\]
+When an observable row $r$ decomposes into a dominant chain of rate $\rho$ and degree~$k$ plus finitely many subdominant chains of rates $|\mu_j| < \rho$, the normalized remainder vanishes as $n \to \infty$ (\texttt{LimitRows.\allowbreak remainder\_small}, \texttt{LimitRows.\allowbreak chain\_certified}). Consequently, any state functional $\varphi$ that is nonnegative along \emph{all} words over $\{A_1, \dots, A_r\}$ must satisfy $\varphi(s_k) \ge 0$ (\texttt{LimitRows.\allowbreak certified\_nonneg}), and images of certified limit rows under every generator remain certified (\texttt{LimitRows.\allowbreak certified\_step}), yielding a sound and exact finite cone-closure criterion (\texttt{LimitRows.\allowbreak exact\_criterion}) when finite real-row cones fail to close.
+
+\subsection{Pivoted $LDL^{\mathsf T}$ and ODE derivatives}
+Stages~2b--2d factor positive semidefinite rational Gram matrices $M \in \Q^{m \times m}$ via exact pivoted $LDL^{\mathsf{T}}$ elimination, producing positive rational weights $w_\ell \in \Q_{>0}$ and rational linear forms $\ell_\ell \in \Q^m$ such that $x^{\mathsf{T}} M x = \sum_\ell w_\ell (\ell_\ell^{\mathsf{T}} x)^2$ holds identically over $\Q$. For a positive definite $P$ and affine output safety $g^{\mathsf{T}} x + b \ge 0$ on an invariant ellipsoid $x^{\mathsf{T}} P x \le R^2$ ($b > 0, R^2 > 0$), when the computed slack is nonnegative, Stage~2d can use the exact Schur-complement identity with multiplier $\lambda = b/(2R^2) > 0$, center shift $v = \frac{1}{2\lambda} P^{-1} g$, and slack $s = \frac{b}{2} - \frac{R^2}{2b} g^{\mathsf{T}} P^{-1} g \ge 0$. In this case
+\[
+ g^{\mathsf T}x+b
+ =\lambda(R^2-x^{\mathsf T}Px)+\lambda(x+v)^{\mathsf T}P(x+v)+s .
+\]
+The replayer checks a broader sufficient condition. Its SOS test gives $P\succeq0$, so the invariant sublevel set need not be bounded. For example, take $A=\operatorname{diag}(1,2)$, $P=\operatorname{diag}(1,0)$, $R^2=b=1$, $g=(1,0)^{\mathsf T}$. Then $A^{\mathsf T}PA=P$ and
+\[
+ 1+x_1=\tfrac12(1-x_1^2)+\tfrac12(x_1+1)^2.
+\]
+The replayer accepts this certificate. From $(0,1)$ the output stays equal to one while the second coordinate doubles. The verdict certifies output safety on the invariant set. A bounded ellipsoid requires positive definiteness, and asymptotic stability needs additional hypotheses.
+
+For 3D continuous-time polynomial vector fields $\dot{x} = f(x, y, z) \in \Q[x, y, z]^3$ and nonconstant polynomial $V \in \Q[x, y, z]$ (Stage~2c), the tool distinguishes two verdicts:
+\begin{itemize}
+\item \texttt{PROVED\_ODE\_LIE\_NONPOS}: certifies $-\nabla V \cdot f = \mathrm{SOS}_2 + \mathrm{SOS}_4 + c$ ($c \ge 0$, $V$ nonconstant), proving $dV/dt \le 0$ along trajectories;
+\item \texttt{PROVED\_ODE\_LYAPUNOV\_PD}: returned only when $V(0, 0, 0) = 0$ and an exact rational SOS certificate for $V - \varepsilon(x^2 + y^2 + z^2)$ ($\varepsilon > 0$) are also verified.
+\end{itemize}
+Moreover, the Lean~4 emitter (\texttt{emit\_ode\_3d\_lean\_safe}) synthesizes explicit \texttt{HasDerivAt} theorems (\texttt{hasDeriv\_dVdx}, \texttt{hasDeriv\_dVdy}, \texttt{hasDeriv\_dVdz}) connecting the polynomial definition of $V$ directly to its partial derivatives and Lie derivative inside the Lean~4 kernel, eliminating any unverified symbolic-differentiation step.
+
+\section{Trusted Computing Base and Resource-Metered Replayer}\label{sec:tcb}
+
+In the archived Python workflow, the standalone certificate checker \texttt{unified\_replay.py} (v1.2.3) is the verification component. Its controls include the following.
+\begin{itemize}
+\item \emph{Zero external imports:} an automated AST audit verifies that \texttt{unified\_replay.py} imports only six Python standard-library modules (\texttt{\_\_future\_\_}, \texttt{fractions}, \texttt{json}, \texttt{math}, \texttt{pathlib}, \texttt{sys}), never mutates \texttt{sys.path}, and never imports solver modules.
+\item \emph{Strict JSON parsing:} both CLI entry points parse untrusted JSON through \texttt{load\_\allowbreak json\_\allowbreak strict}, rejecting duplicate JSON keys at every nesting depth via \texttt{object\_\allowbreak pairs\_\allowbreak hook} (including Unicode-escaped duplicate keys), enforcing \texttt{MAX\_\allowbreak JSON\_\allowbreak BYTES = 2,000,000} and \texttt{MAX\_\allowbreak PARSED\_\allowbreak NUMS = 100,000}, and formatting large exact-rational counterexample values safely without triggering Python's $4{,}300$-digit decimal conversion exception.
+\item \emph{Structural limits and estimated work.} Version 1.2.3 enforces structural caps (\texttt{MAX\_DIM = 32}, \texttt{MAX\_\allowbreak WORD\_LEN = 1024}, \texttt{MAX\_ROWS = 512}, \texttt{MAX\_\allowbreak HYBRID\_\allowbreak ENTRY = 10,000}, \texttt{MAX\_\allowbreak LIMIT\_\allowbreak COUNT = 100,000}, \texttt{MAX\_\allowbreak INPUT\_\allowbreak NUM\_BITS = 1,024}, \texttt{MAX\_\allowbreak TOTAL\_\allowbreak WORK = 250,000}, \texttt{MAX\_\allowbreak LIMIT\_\allowbreak WORK = 1,000,000}, \texttt{MAX\_\allowbreak SOS\_\allowbreak TERMS = 256}, \texttt{MAX\_\allowbreak POLY\_\allowbreak TERMS = 128}, \texttt{MAX\_\allowbreak POLY\_\allowbreak DEG = 32}, and Jordan difference order $\le \min(n, 16)$), an $\operatorname{lcm}$-aware common-denominator bit-growth estimator with \texttt{MAX\_\allowbreak RESULT\_\allowbreak BITS = 131,072} and per-call \texttt{MAX\_\allowbreak BIT\_\allowbreak WORK = 8,000,000}, and an accumulated cost limit \texttt{MAX\_\allowbreak GLOBAL\_\allowbreak BIT\_OPS = 12,000,000} for instrumented operations. The charges estimate work on selected arithmetic paths. They do not bound every primitive operation, elapsed time or peak memory.
+\end{itemize}
+
+\section{A verified verdict from the input bytes}\label{sec:bytes}
+
+The new program has two entry points. With a problem file alone,
+\texttt{Solve.lean} first reads the bytes $P$ and asks the bundled search
+program for candidate bytes $C$. With two files, \texttt{Main.lean} reads
+$P,C$ directly. In both modes Lean computes the verdict on the original $P$.
+In particular, a search that accidentally read a different file, suggested a
+wrong coefficient, or used a different convention for matrix products has
+no authority to set that verdict.
+
+\begin{theorem}[Soundness of the executable decision]\label{thm:bytes}
+For every pair of byte arrays $P,C$, the output is \texttt{UNKNOWN} or the
+program decodes $P$ as a problem $a$, checks a typed answer $v$ against $a$,
+and prints its status. The following statements hold for every choice of
+candidate generator, including one that returns no candidate.
+\begin{enumerate}[label=(\roman*)]
+\item A \texttt{PROVED} result implies the specified output inequalities on
+every finite word from the given initial point, including the empty word.
+\item A \texttt{REFUTED} result implies the existence of a finite word and an
+output with strictly negative value from that point.
+\item A finite exact criterion supplies rows whose simultaneous nonnegativity
+is equivalent to safety for every initial point. A reported sufficient depth
+works on the whole stated domain. Whenever the sharpness bit is set, the
+preceding depth fails on that domain.
+\item A curved-cone or ellipsoid criterion supplies a sufficient invariant
+test. A quadratic-cone criterion proves invariance of the specified quadratic
+inequality. In Lorentz signature the inequality describes the full double cone, with no choice of time orientation.
+\item Either ODE success label certifies a nonconstant $V$ and
+$\frac{d}{dt}V(x(t))\leq 0$ at each time at which the three coordinate
+derivatives satisfy the input vector field. The positive-definite label also
+certifies $V(0)=0$ and $V(x)\geq e\|x\|_2^2$ for a rational $e>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The statements are formalized in the namespace \texttt{UV}.
+The problem decoder is independent of the certificate. Its accepted grammar
+uses integer tokens and quoted exact rational numbers for the mathematical
+data. Object keys must be unique after unescaping. Dimensions, lengths and
+indices are checked before they are used. The decoder distinguishes an absent
+initial point from a supplied point. It rejects a mismatch between
+\texttt{output} and the first row of \texttt{outputs}. For an affine system
+with biases $b_j$ it forms
+\[
+ \widetilde A_j=\begin{pmatrix}A_j&b_j\\0&1\end{pmatrix},\qquad
+ \widetilde x=(x,1),\qquad \widetilde g_i=(g_i,\beta_i).
+\]
+The identity $\widetilde A_j\widetilde x=(A_jx+b_j,1)$ extends to every
+word by induction. Lemma \texttt{toAffine} transports both directions of the
+test. Its sharpness witness must lie on the last-coordinate-one slice.
+
+For row certificates the checker attaches a proof to each accepted row.
+Word rows are evaluated in chronological order. The Jordan and spectral
+rules propagate necessary inequalities, and the chain rule for limit rows
+checks the initial decomposition, binomial recurrence and strict spectral
+gap. A closure certificate must reproduce every output and every one-step row
+image as a nonnegative combination of the accepted rows. Induction on word
+length gives sufficiency. For a finite depth $D$ the converse uses only words
+of length at most $D$. A counterexample at depth $D-1$ also excludes every
+smaller depth. The executable retains the rows, depth option and sharpness
+bit in \texttt{decideBytes}. The command line prints the status alone.
+
+For the complex pair, the energy in Section~\ref{sec:intro} bounds the
+squared oscillating term and evolves by a factor $p<\lambda^2$.
+The dominant component is therefore necessary. The cone test checks all
+outputs before entry and then proves invariance. For quadratic tests the
+checker verifies the full Gram matrices, linear terms and constants over
+$\Q$. Evaluating the resulting identities at any real point gives sums of
+nonnegative weighted squares. For the ODE it multiplies and collects the
+sparse polynomial terms and checks the Lie identity coefficient by
+coefficient. A rational pair of evaluations with different values proves
+nonconstancy. The differentiation rule follows from the sum, product and
+power rules for \texttt{HasDerivAt}.
+
+The checked answer carries a proof of \texttt{Meaning} for the decoded
+problem. Projecting this proof gives \texttt{file\_to\_stdout}.
+The two safety implications are \texttt{printed\_positive} and
+\texttt{printed\_negative}. The two ODE implications are
+\texttt{ode\_lie\_output} and \texttt{ode\_pd\_output}.
+Finally \texttt{proposal\_sound} and \texttt{solver\_end\_to\_end}
+quantify over arbitrary proposals and arbitrary generators.
+\end{proof}
+
+\paragraph{Scope of the guarantee.}
+The verified functions start at finite byte arrays and end at the status
+string. File access, process execution, memory availability, the Lean runtime
+and the terminal remain part of the execution environment. The search and
+its preliminary Python replay may fail or decline a proposal. The grammar
+and work limits can also reject a valid certificate. A missing proposal or
+a failed Lean check yields \texttt{UNKNOWN}. An I/O failure or interruption
+can leave the process without a verdict. The theorem gives no completeness,
+run-time or global ODE existence guarantee. Its statements apply to the new
+Lean entry points. The audit of the original Python implementation remains
+a separate experimental result.
+
+\section{Experimental and Formal Evaluation}\label{sec:eval}
+
+The figures below are taken from two archived audit runs. The first used \texttt{verify\_unified\_tool.py} and wrote \texttt{audit\_unified\_verifier.json} on 19 December 2026 at 13:09:15 UTC. The second used \texttt{redteam\_second\_audit.py} and wrote \texttt{audit\_independent\_\allowbreak peer\_review.json} at 13:15:26 UTC that day.
+
+\subsection{Lean~4.35.0 kernel and three external independent proof checkers}
+The soundness library \texttt{Unified\allowbreak Positivity\allowbreak Kernel.lean} ($16$ audited declarations: \texttt{Paths.\allowbreak exact\_\allowbreak test\_\allowbreak with\_rays} with zero axioms \texttt{[]}, plus $7$ \texttt{LimitRows} meta-theorems, $2$ worked examples \texttt{drift} and \texttt{two\_steps}, $4$ nonlinear/ray \texttt{Paths} meta-theorems, and $2$ re-exported \texttt{Stair} theorems using only \texttt{[propext, Classical.choice, Quot.sound]}) and the four main auto-emitted proof modules and the additional sample (\texttt{Auto\allowbreak Unified\_\allowbreak SO3.lean}, \texttt{Auto\allowbreak Unified\_\allowbreak Lorentz.lean}, \texttt{Auto\allowbreak RedTeam\_\allowbreak ODE\_\allowbreak NonDiag.lean}, and \texttt{Auto\allowbreak RedTeam\_\allowbreak Closed.lean}, plus \texttt{Auto\allowbreak So3\allowbreak Sample.lean}) pass \texttt{lean -DwarningAsError=true}, \texttt{leanchecker --tstack=400000}, and \texttt{lean4export} replay through \texttt{nanoda\_bin} ($16{,}142$ declarations for \texttt{Unified\allowbreak Positivity\allowbreak Kernel}), \texttt{con-leche --verified} ($15{,}008$ declarations), and \texttt{con-ron --verified} ($15{,}008$ declarations) with zero errors.
+
+\paragraph{Checks of the new executable.}
+We compiled the new Lean modules with warnings treated as errors and replayed them with \texttt{leanchecker}. The end-to-end statements depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The two-file command was run on $65$ pairs of files. The $27$ positive controls cover all $13$ certificate kinds, including instances with a certified violation. They include the archived rotation example and the two red-team problems for which the search supplied fresh certificates. The $38$ rejection controls include an escaped duplicate key, a wrong finite-difference chain, an affine witness off the unit slice, and false Gram or derivative identities. We also ran the single-input entry point on $8$ problem files, including a rejection case. Every output matched the expected status. These tests exercise the interface separately from Theorem~\ref{thm:bytes}.
+
+\subsection{Same-budget $500$-system ablation and canonical multi-stage benchmarks}
+Following fixed PRNG seeds ($300$ random $2 \times 2$ pairs at \texttt{seed=1} and $200$ random $3 \times 3$ pairs at \texttt{seed=7}, entries in $\{0, 0, 1, 1, 2, -1\}$, $g \in \{0, 1, 1, 2\}$), $79$ hard instances remain \texttt{unknown} under real-row closure (\texttt{v1}) at \texttt{max\_rows = 20}. Table~\ref{tab:ablation} compares all four linear-stage configurations at the identical budget \texttt{max\_rows = 40}. Every emitted certificate on the $63$ solved hard instances passes standalone \texttt{unified\_replay.py} verification. (Note honestly that on this random linear suite, \texttt{LimitRows} alone already closes the same $63 / 79$ instances; the role of \texttt{Unified} is combining \texttt{v2} ray certificates with Stages~2a--2d under a single isolated replayer.)
+
+\begin{table}[ht]
+\centering
+\caption{Same-budget ablation (\texttt{max\_rows = 40}) on the $79$ instances left open by \texttt{v1} at budget~$20$.}\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+\toprule
+Suite & Hard open & \texttt{v1} ($\le 40$) & \texttt{v2} ($\le 40$) & \texttt{LimitRows} ($\le 40$) & \texttt{Unified} ($\le 40$) \& certificate mix \\
+\midrule
+$2 \times 2$ ($300$) & $35$ & $0$ ($0.0\%$) & $12$ ($34.3\%$) & $31$ ($88.6\%$) & $31$ ($88.6\%$): $19$ \texttt{limit\_\allowbreak closed}, $12$ \texttt{closed\_\allowbreak with\_\allowbreak rays} \\
+$3 \times 3$ ($200$) & $44$ & $13$ ($29.5\%$) & $17$ ($38.6\%$) & $32$ ($72.7\%$) & $32$ ($72.7\%$): $15$ \texttt{limit\_\allowbreak closed}, $15$ \texttt{closed}, $2$ \texttt{rays} \\
+\midrule
+Combined ($500$) & $79$ & $13$ ($16.5\%$) & $29$ ($36.7\%$) & $63$ ($79.7\%$) & $63$ ($79.7\%$): $34$ \texttt{limit}, $15$ \texttt{closed}, $14$ \texttt{rays}, $16$ \texttt{unk} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:canonical} summarizes the $8$ canonical multi-layer benchmarks spanning Stages~0--2d, while adversarial red-team testing confirms positive replay of all $13 / 13$ supported certificate kinds, $36 / 36$ baseline mutated-certificate rejections, and $60 / 60$ adversarial soundness-bypass and resource-exhaustion rejections (with worst-case in-envelope SOS stress execution bounded under $10\,\mathrm{s}$ by \texttt{MAX\_GLOBAL\_\allowbreak BIT\_OPS}).
+
+\begin{table}[ht]
+\centering
+\caption{Canonical $8$-benchmark multi-stage evaluation.}\label{tab:canonical}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}l>{\raggedright\arraybackslash}p{0.24\textwidth}r@{}}
+\toprule
+Benchmark & Certificate kind & Active stage & Verdict & Time (ms) \\
+\midrule
+\texttt{Drift\_\allowbreak refute\_1e6} & \texttt{poly\_\allowbreak jordan\_\allowbreak refutation} & Stage 0 & \texttt{REFUTED} & $0.0$ \\
+\texttt{ExpDrift\_\allowbreak refute\_1e9} & \texttt{witness} & Stage 1a & \texttt{REFUTED} & $31.0$ \\
+\texttt{TwoSteps\_\allowbreak limit\_cone} & \texttt{limit\_\allowbreak closed} & Stage 1b & \texttt{CRITERION} & $141.0$ \\
+\texttt{SO3\_rational\_\allowbreak rotations} & \texttt{sos\_\allowbreak ellipsoid} & Stage 2d & \texttt{PROVED\_\allowbreak SOS\_\allowbreak ELLIPSOID} & $0.0$ \\
+\texttt{Lorentz\_SO21\_\allowbreak lightcone} & \texttt{sos\_\allowbreak quadratic\_\allowbreak cone} & Stage 2b & \texttt{PROVED\_\allowbreak SOS\_\allowbreak CONE} & $0.0$ \\
+\texttt{Switched\_\allowbreak CQLF\_2D} & \texttt{sos\_\allowbreak ellipsoid} & Stage 2d & \texttt{PROVED\_\allowbreak SOS\_\allowbreak ELLIPSOID} & $0.0$ \\
+\texttt{ODE\_3D\_cubic} & \texttt{ode\_\allowbreak sos\_\allowbreak lyapunov\_3d} & Stage 2c & \texttt{PROVED\_\allowbreak ODE\_\allowbreak LIE\_\allowbreak NONPOS} & $0.0$ \\
+\texttt{Hybrid\_\allowbreak Complex\_3D} & \texttt{closed} & Stage 1a & \texttt{PROVED} & $47.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations, Artifact Availability, and Declarations}\label{sec:limitations}
+
+\subsection*{Scope and limitations}
+The search can return \texttt{unknown} when no supported certificate is found within its budgets. An irrational dominant eigenvalue need not prevent closure. For instance, with $A=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$ and row $g=(1,0)$, one has $gA^2=g+gA$. The rational row cone closes despite the irrational spectral radius. The archived Python replayer implements all $13$ certificate kinds. Its original Lean library proves implications for specified data. In this revision, Section~\ref{sec:bytes} covers the new Lean decoder and all $13$ kinds. Equivalence to the archived Python parser is neither assumed nor claimed. The four original examples cover pure-word \texttt{closed} cones, \texttt{sos\_ellipsoid}, \texttt{sos\_quadratic\_cone}, and \texttt{ode\_sos\_lyapunov\_3d}. A restricted emitter for limit closures is also present.
+
+\paragraph{Scope of sharpness and nondegeneracy.}
+For affine transitions, the lift $(x,u)\mapsto(A_jx+b_j u,u)$ represents the original dynamics on $u=1$. A sufficient test on the entire lifted space restricts to this slice. In version 1.2.3 an optional sharpness witness may lie outside it. For the scalar transition $x\mapsto1$ and output $x$, the input is safe exactly when $x\ge0$, so depth zero suffices. The lifted state $(0,-1)$ passes at depth zero and fails at depth one. This proves sharpness only for the lifted space. A claim of minimal depth for the original affine problem requires a witness on $u=1$. Similarly the matrix test $Q\ne0$ in that release permits skew-symmetric matrices whose quadratic form vanishes identically. Nontriviality of the form requires $Q+Q^{\mathsf T}\ne0$. These qualifications leave the sufficient invariance implications unchanged.
+
+\paragraph{Zero output.} With $g=0$, every initial state passes at every depth. The pure word search in version 1.2.3 can discard all rows and take the maximum of an empty list. Retaining the zero row with its empty word yields a depth-zero certificate.
+
+The supplementary \texttt{check\_fix.py} builds an isolated revision of the affected routines from the specified archive. To test affine sharpness, write $u$ for the last coordinate, $B$ for the earlier rows, and $r$ for the row to be violated. Work in the cone $Bx\ge0$, $u\ge0$, $rx\le0$. Find a vector in this cone with $rx<0$. If its last coordinate vanishes, seek another vector in the same cone with $u>0$. Their sum satisfies both strict inequalities. Division by its last coordinate preserves all signs and gives a point on the required slice. Conversely, any witness on the slice meets both strict tests. This justifies the normalization in the patch. The tests also retain a zero output row and reject a quadratic output with identically zero symmetric part. Results for the original release above are unchanged.
+
+\subsection*{Artifact availability}
+The original software and its recorded audits are archived at \url{https://doi.org/10.5281/zenodo.25444313}. The companion package for this revision contains \texttt{VerifiedCore.lean}, \texttt{VerifiedProgram.lean}, \texttt{Main.lean} and \texttt{Solve.lean}, the corrected candidate generator, regression inputs and a reproduction script. The older software and the new program have separate manifests.
+
+\subsection*{Competing interests}
+The author declares no competing financial or non-financial interests.
+
+\subsection*{AI usage disclosure}
+During the development of this software artifact and manuscript, large language model systems (Anthropic Claude and Google Gemini) were used for solver/replayer engineering, Lean~4 formalization, red-team adversarial testing (7 iterative audit rounds closing soundness, duplicate-key, ODE-derivative, and complexity-meter gaps), and LaTeX typesetting. The release records the Lean and external checks for its formal declarations. The Python tests exercise the separate certificate replayer. The human author assumes full responsibility for the artifact and manuscript.
+
+\smallskip
+\noindent\emph{Revision note.} OpenAI Codex assisted with the corrections, implementation, formalization and regression checks. The earlier external checker results apply to the archived files. The new Lean entry points have separate build and kernel logs.
+
+\begin{thebibliography}{99}
+
+\bibitem{AJPR2014}
+A.~A.~Ahmadi, R.~M.~Jungers, P.~A.~Parrilo, and M.~Roozbehani,
+\emph{Joint spectral radius and path-complete graph Lyapunov functions},
+SIAM J.\ Control Optim.\ \textbf{52} (2014), no.~1, 687--717.
+
+\bibitem{DOW2023}
+J.~D'Costa, J.~Ouaknine, and J.~Worrell,
+\emph{Nonnegativity problems for matrix semigroups},
+arXiv:2311.06241 (2023).
+
+\bibitem{DMS2025}
+G.~Devadze, V.~Magron, and S.~Streif,
+\emph{Computer-assisted proofs for Lyapunov stability via sums of squares certificates and constructive analysis},
+J.\ Automat.\ Reason.\ \textbf{69} (2025), no.~1; doi:10.1007/s10817-024-09717-2.
+
+\bibitem{GT1991}
+E.~G.~Gilbert and K.~T.~Tan,
+\emph{Linear systems with state and control constraints: the theory and application of maximal output admissible sets},
+IEEE Trans.\ Automat.\ Control \textbf{36} (1991), no.~9, 1008--1020.
+
+\bibitem{GP2013}
+N.~Guglielmi and V.~Protasov,
+\emph{Exact computation of joint spectral characteristics of linear operators},
+Found.\ Comput.\ Math.\ \textbf{13} (2013), 37--97.
+
+\bibitem{Harrison2007}
+J.~Harrison,
+\emph{Verifying nonlinear real formulas via sums of squares},
+Theorem Proving in Higher Order Logics (TPHOLs 2007), Lecture Notes in Comput.\ Sci., vol.~4732, Springer, 2007, pp.~102--118.
+
+\bibitem{HeJian2026}
+K.~He and W.~Jian,
+\emph{Effective noncancellation and positivity for simple linear recurrences},
+arXiv:2612.20630 (2026).
+
+\bibitem{Ibrahim2025}
+A.~Ibrahim,
+\emph{Positivity proofs for linear recurrences with several dominant eigenvalues},
+Proc.\ 2025 International Symposium on Symbolic and Algebraic Computation (ISSAC 2025), ACM, 2025, pp.~224--232.
+
+\bibitem{IS2024}
+A.~Ibrahim and B.~Salvy,
+\emph{Positivity certificates for linear recurrences},
+Proc.\ 2024 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2024), SIAM, 2024, pp.~982--994.
+
+\bibitem{IS2026}
+A.~Ibrahim and B.~Salvy,
+\emph{Positivity proofs for linear recurrences through contracted cones},
+J.\ Symbolic Comput.\ \textbf{132} (2026), Art.~102463; arXiv:2412.08576.
+
+\bibitem{JianHe2026}
+W.~Jian and K.~He,
+\emph{Decidability of the Skolem problem for integer linear recurrence sequences},
+arXiv:2612.20482 (2026).
+
+\bibitem{KLYZ2008}
+E.~Kaltofen, B.~Li, Z.~Yang, and L.~Zhi,
+\emph{Exact certification of global optimality of approximate factorizations via rationalizing sums-of-squares with floating point scalars},
+Proc.\ 2008 International Symposium on Symbolic and Algebraic Computation (ISSAC 2008), ACM, 2008, pp.~155--164.
+
+\bibitem{KLYZ2012}
+E.~L.~Kaltofen, B.~Li, Z.~Yang, and L.~Zhi,
+\emph{Exact certification in global polynomial optimization via sums-of-squares of rational functions with rational coefficients},
+J.\ Symbolic Comput.\ \textbf{47} (2012), no.~1, 1--15.
+
+\bibitem{Kravatskiy2026}
+A.~Kravatskiy,
+\emph{Decidability of the Skolem problem from Vojta's conjecture},
+arXiv:2612.25347 (2026).
+
+\bibitem{LLM2Cert2026}
+Z.~Cao, P.~Song, N.~Vertovec, W.~Cui, Z.~Yang, M.~Liu, L.~Lin, B.~Xue, and A.~Abate,
+\emph{LLM2Cert: LLM synthesis of certificates with SMT/Lean verification},
+arXiv:2610.30524 (2026).
+
+\bibitem{RealCertify2018}
+V.~Magron and M.~Safey El Din,
+\emph{RealCertify: a Maple package for certifying non-negativity},
+ACM Commun.\ Comput.\ Algebra \textbf{52} (2018), no.~2, 34--37.
+
+\bibitem{MDR2017}
+\'E.~Martin-Dorel and P.~Roux,
+\emph{A reflexive tactic for polynomial positivity using numerical solvers and floating-point computations},
+Proc.\ 6th ACM SIGPLAN Conference on Certified Programs and Proofs (CPP 2017), ACM, 2017, pp.~90--99.
+
+\bibitem{OW2014a}
+J.~Ouaknine and J.~Worrell,
+\emph{Positivity problems for low-order linear recurrence sequences},
+Proc.\ 2014 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2014), SIAM, 2014, pp.~366--379.
+
+\bibitem{OW2014b}
+J.~Ouaknine and J.~Worrell,
+\emph{On the positivity problem for simple linear recurrence sequences},
+Automata, Languages, and Programming (ICALP 2014), Lecture Notes in Comput.\ Sci., vol.~8573, Springer, 2014, pp.~318--329.
+
+\bibitem{OW2014c}
+J.~Ouaknine and J.~Worrell,
+\emph{Ultimate positivity is decidable for simple linear recurrence sequences},
+Automata, Languages, and Programming (ICALP 2014), Lecture Notes in Comput.\ Sci., vol.~8573, Springer, 2014, pp.~330--341.
+
+\bibitem{PJ2008}
+P.~A.~Parrilo and A.~Jadbabaie,
+\emph{Approximation of the joint spectral radius using sum of squares},
+Linear Algebra Appl.\ \textbf{428} (2008), no.~10, 2385--2402.
+
+\bibitem{Parrilo2003}
+P.~A.~Parrilo,
+\emph{Semidefinite programming relaxations for semialgebraic problems},
+Math.\ Program.\ \textbf{96} (2003), no.~2, 293--320.
+
+\bibitem{PP2008}
+H.~Peyrl and P.~A.~Parrilo,
+\emph{Computing sum of squares decompositions with rational coefficients},
+Theoret.\ Comput.\ Sci.\ \textbf{409} (2008), no.~2, 269--281.
+
+\bibitem{PJB2010}
+V.~Y.~Protasov, R.~M.~Jungers, and V.~D.~Blondel,
+\emph{Joint spectral characteristics of matrices: a conic programming approach},
+SIAM J.\ Matrix Anal.\ Appl.\ \textbf{31} (2010), no.~4, 2146--2162.
+
+\bibitem{Pullagurla2026}
+A.~R.~Pullagurla,
+\emph{Exact invariant-polytope certificates for irrational joint spectral radii, with a Lean~4 soundness theorem},
+Zenodo (2026), doi:10.5281/zenodo.24586862.
+
+\end{thebibliography}
+
+\end{document}

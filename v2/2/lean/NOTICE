@@ -1,0 +1,23 @@
+unified_verifier
+Copyright 2026 Jae-Hwa Hong
+
+The accompanying paper (paper/Paper2_Unified_Exact_Positivity_Verifier.pdf
+and Paper2_Unified_Exact_Positivity_Verifier.tex) is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0);
+see LICENSE-CC-BY-4.0.txt.
+
+All other files are licensed under the Apache License, Version 2.0;
+see LICENSE.
+
+The Lean sources build on Mathlib, which is licensed separately under
+the Apache License, Version 2.0, and is not included in this repository.
+
+Companion repository with the mathematics papers that use this tool:
+https://github.com/entarohong-collab/lean-verified-papers
+Revision of 21 December 2026. The paper in this package is Paper2.pdf and
+Paper2.tex (CC BY 4.0). The new Lean checker, command-line programs, checks
+and supporting code are covered by the code license. The search sources
+incorporate the corrections for the affine slice, zero rows and degenerate
+quadratic forms. VerifiedCore.lean incorporates material from the original
+FiniteCriteriaV2, FiniteCriteriaV3 and UnifiedPositivityKernel Lean modules.
+The 1.2.3 software distribution is archived at doi.org/10.5281/zenodo.25444313.

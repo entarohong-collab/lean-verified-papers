@@ -1,0 +1,1512 @@
+--- previous/Paper4_AHS_Question19_Relaxation_Complexity_NP_Hardness.tex
++++ next/Paper4.tex
+@@ -4,8 +4,7 @@
+ \usepackage{booktabs}
+ \usepackage{array}
+ \usepackage{enumitem}
+-\usepackage{tikz}
+-\usepackage{hyperref}
++\usepackage[hidelinks]{hyperref}
+ 
+ \newtheorem{theorem}{Theorem}[section]
+ \newtheorem{lemma}[theorem]{Lemma}
+@@ -40,65 +39,61 @@
+ \begin{document}
+ 
+ \begin{abstract}
+-The \emph{relaxation complexity} $\rc(X)$ (respectively, \emph{rational relaxation complexity} $\rcQ(X)$) of a finite full-dimensional lattice-convex set $X \subseteq \Z^d$ is the minimum number of facets of a real (respectively, rational) polyhedron $Q \subseteq \R^d$ satisfying $Q \cap \Z^d = X$. Averkov, Hojny, and Schymura (\emph{Mathematical Programming}, 197(2):1173--1200, 2023) proved that $\rc(X) = \rcQ(X)$ is computable for $d = 2$, in polynomial time when the input points are encoded in unary, and asked whether computing $\rcQ(X)$ is NP-hard (Question~20 of the published journal version, for $d = 3$; Question~19 of \texttt{arXiv:2105.12509}, for every fixed $d \ge 3$).
+-
+-For every fixed $d\ge3$, computing either $\rc(X)$ or $\rcQ(X)$ is strongly NP-hard even for finite full-dimensional lattice-convex $X\subseteq\Z^d$ with an interior lattice point. The proof works for point lists and for vertex or facet descriptions of $\conv(X)$. The constructed instances satisfy $\rc(X)=\rcQ(X)$ and admit explicit polynomial-size sets of exterior test points.
+-
+-Our proof introduces a modular regular-subdivision tile architecture on a uniform $12 \times 12$ integer grid:
+-\begin{enumerate}[label=(\roman*)]
+-  \item a height-$1$ band lemma using centroids of at most four points. For the constructed grids, every face cover of the interior also covers the boundary. This gives
+-    \[
+-       \rc(X_\varphi)=\rcQ(X_\varphi)=5+\FaceCover(\mathcal{P},D^\circ).
+-    \]
+-  \item a size-independent constant-crease assembly theorem ($C = 128{,}280$) over a finite library of seven explicit $12 \times 12$ integer tiles ($395$ faces total, uniform strict-convexity gap $g = 240$) preserving exact face tightness on arbitrarily large $W \times H$ tile grids;
+-  \item an exact disjoint-pigeonhole reduction from simple Planar $2P1N$-SAT with $|X_\varphi| = O((n+m)^4)$; and
+-  \item a prism construction for these instances, with a height chosen from the exterior test set. Each step raises both complexities by exactly two and gives $|X^{(d)}|=O((n+m)^{2d-2})$ for fixed $d\ge3$.
+-\end{enumerate}
+-Lean~4.35 verifies the geometric and combinatorial implications, the seven tiles, continuous coverage, and the dimension lift using only standard axioms. We prove the reduction from satisfiability, including the routing and size bounds, on paper.
++For every fixed $d\ge3$ we reduce every language in NP in polynomial
++time to deciding whether a lattice set has a relaxation with at most
++a specified number of inequalities. The
++reduction works for real and rational inequalities, gives identical optima
++on its images, and uses only polynomially bounded integers. It produces
++three encodings of the same set, by lattice points, vertices, and
++irredundant halfspaces. This proves strong NP-hardness and answers
++Question~20 of Averkov, Hojny, and Schymura in dimension three.
++The main step turns covers of a lifted grid into local conditions on
++shared side midpoints. We implement NAND and wire exchange with these
++conditions and prove correctness even when a transmitted bit can decrease.
++The Lean proof starts from polynomially clocked nondeterministic
++Turing machines. It verifies the layout, the binary encodings and the
++polynomial number of single-tape transitions for each reduction.
+ \end{abstract}
+-
+ \maketitle
+ 
+-% ==============================================================================
+-\section{Introduction}\label{sec:intro}
+-% ==============================================================================
+-
+-A fundamental problem in integer linear programming is to understand the minimum size of a linear formulation without auxiliary variables for a given finite set of integer points $X \subseteq \Z^d$. Let $X \subseteq \Z^d$ be finite. We say that $X$ is \emph{lattice-convex} if $X = \conv(X) \cap \Z^d$, and \emph{full-dimensional} if $\dim(\conv(X)) = d$. A real (respectively, rational) polyhedron $Q \subseteq \R^d$ is a \emph{relaxation} of $X$ if $Q \cap \Z^d = X$. Following Kaibel and Weltge~\cite{KaibelWeltge2015} and Averkov, Hojny, and Schymura~\cite{AHS2023}, the \emph{relaxation complexity} $\rc(X)$ (respectively, \emph{rational relaxation complexity} $\rcQ(X)$) is the minimum number of linear inequalities defining a real (respectively, rational) relaxation of $X$.
+-
+-Substantial progress has clarified the structural behavior of $\rc(X)$ and $\rcQ(X)$:
+-\begin{itemize}
+-  \item For $d \le 4$, $\rc(X) = \rcQ(X)$ always holds~\cite{AverkovSchymura2022}, whereas for $d \ge 5$, irrational relaxations can be strictly smaller~\cite{AADH2024}, with the standard simplex $\Delta_d$ achieving $\rc(\Delta_d) = \Theta(\log d)$~\cite{AKW2026} versus $\rcQ(\Delta_d) = d + 1$.
+-  \item For $d = 2$, $\rc(X) = \rcQ(X)$ is computable~\cite[Theorem~18]{AHS2023}; by~\cite[Remark~19]{AHS2023}, the algorithm of Averkov, Hojny, and Schymura runs in polynomial time when the input points are encoded in unary, whereas the number of observers it inspects can be exponential in the binary encoding size.
+-  \item For $d = 3$, $\rc(X) = \rcQ(X)$ is algorithmically computable~\cite[Section~6]{AverkovSchymura2022}, while computability for fixed $d \ge 4$ is open~\cite[Question~21]{AHS2023}. The computational complexity for $d \ge 3$ was left explicitly open:
+-\end{itemize}
+-
+-\begin{quote}
+-\textbf{Open Question} (\cite[Question~20]{AHS2023}).
+-\emph{For $d = 3$, is it NP-hard to compute $\rcQ(X)$?}
+-
+-\noindent Question~19 of \texttt{arXiv:2105.12509} asks the same for every fixed $d \ge 3$.
+-\end{quote}
+-
+-In this paper, we answer both versions of this question affirmatively. Together with~\cite[Remark~19]{AHS2023}, this separates $d = 2$ (polynomial time for unary-encoded inputs) from every fixed $d \ge 3$ (strongly NP-hard, that is, NP-hard even for unary-encoded inputs). We do not address the computability question for fixed $d \ge 4$~\cite[Question~21]{AHS2023}. Related but different hardness results concern separating two arbitrary finite point sets by few hyperplanes: Megiddo~\cite{Megiddo1988} showed that this $k$-separation problem is NP-complete when $d$ is arbitrary (already for $k = 2$) and when $d = 2$ with $k$ arbitrary, and polynomial when $d$ and $k$ are both fixed; see~\cite{Guo2026} for a recent three-dimensional variant on the unit sphere. In contrast, a relaxation must separate a lattice-convex set $X$ from all of $\Z^d \setminus X$, and for $d = 2$ the relaxation complexity is polynomial for unary-encoded inputs; so these results do not imply ours.
+-
+-\begin{theorem}[Main Result]\label{thm:main}
+-For every fixed integer $d \ge 3$, deciding whether $\rc(X) \le \tau$ (equivalently, whether $\rcQ(X) \le \tau$) for a finite full-dimensional lattice-convex set $X \subseteq \Z^d$ containing an interior integer point is \textbf{strongly NP-hard}. This holds under all three standard input representations:
+-\begin{enumerate}[label=(\alph*)]
+-  \item explicit enumeration of all integer points of $X$;
+-  \item vertex representation ($V$-representation) of $\conv(X)$;
+-  \item facet inequality representation ($H$-representation) of $\conv(X)$.
+-\end{enumerate}
++\section{Question and result}
++For a finite set $X\subseteq\Z^d$, put $P=\conv X$.
++We require $\dim P=d$ and $P\cap\Z^d=X$. A relaxation of $X$ is a
++polyhedron in $\R^d$ whose integer points are exactly $X$. Write $\rc(X)$
++for the least number of inequalities defining a relaxation, and $\rcQ(X)$
++for the minimum with rational coefficients. The minima exist since $P$
++is a rational polytope. Full dimension identifies these minima with the
++corresponding minima of facet counts. We use no auxiliary variables.
++
++Averkov, Hojny, and Schymura ask whether computing $\rcQ(X)$ is NP-hard
++in dimension three~\cite[Question~20]{AHS2023}. In the preprint the corresponding Question~19 covers each fixed $d\ge3$.
++The decision version below implies the corresponding computation result
++by one evaluation and comparison.
++
++\begin{theorem}\label{thm:main}
++Fix $d\ge3$. Each of the decisions $\rc(X)\le b$ and $\rcQ(X)\le b$
++is NP-hard even when $\operatorname{int}P$ contains an integer point
++and all integers, including $b$, are written in unary. This holds for
++the full point list $X$, the vertex list of $P$, and an irredundant
++list of facet inequalities of $P$. The same reduction yields all
++three descriptions and satisfies $\rc(X)=\rcQ(X)$ on every output.
+ \end{theorem}
+ 
+-Here the interior-point promise means $\operatorname{int}(\conv X)\cap\Z^d\ne\varnothing$. It ensures the stated equivalence on the promised inputs. Indeed, an unbounded relaxation would contain the translate of a ball about an interior lattice point along a nonzero recession ray. Simultaneous approximation of the ray direction by integer multiples modulo $\Z^d$ puts infinitely many lattice points in that tube. Every relaxation is therefore bounded. Normalize its inequalities and enlarge their right sides slightly to make every point of $X$ strictly feasible. Ignore any zero normals, which give redundant inequalities. A positive lower bound for the maximum scalar product of the normals with a unit vector persists under small perturbations, so all nearby systems lie in one fixed ball. There are only finitely many exterior lattice points in the ball, each strictly violating some original inequality. We can preserve these violations and strict feasibility by a sufficiently small enlargement followed by rational approximation. This gives a rational relaxation with at most the same number of inequalities.
+-
+-\begin{remark}[Formal Verification Scope]
+-The geometric implications used in Sections~\ref{sec:3d}, \ref{sec:tiles}, and~\ref{sec:prism}, the combinatorial \texttt{TiledSATModel} pigeonhole equivalence of Section~\ref{sec:sat} (Theorem~\ref{thm:pigeonhole}), all seven concrete $12 \times 12$ integer tiles (all $395$ faces across $169$ grid points each), their continuous $[0,12]^2$ covering certificates, and the arbitrary-dimension \texttt{TileGrid} assembly bridge ($d = 3 + k \ge 3$) are covered by the archived Lean~4.35.0 verification and its external checker reports (Section~\ref{sec:formal}). The outer complexity-theoretic reduction in Section~\ref{sec:sat}---reducing Planar $3$-SAT~\cite{Lichtenstein1982} to Simple Planar $2P1N$-SAT (Lemma~\ref{lem:2p1n}), embedding $G_\Phi$ via linear-time orthogonal grid drawing~\cite{Valiant1981,BiedlKant1998} onto a concrete \texttt{TileGrid} and constructing the local incidence data for \texttt{TiledSATModel} (Proposition~\ref{prop:embed}), and bounding the three input encodings---is proved in the text.
+-
+-The formal predicate \texttt{ModelComplete} provides an injective choice of cycle edges per variable with the prescribed parity. It allows four positive arms at one variable, for example the edges $0,2,4,6$, even with a single clause. The occurrence counts, distinct variables in a clause and planar drawing come from the construction. For a fixed drawing, the upper-bound construction promotes only the chosen edge for each literal. The lower-bound argument tolerates the larger family of admissible faces. The assembled geometric theorem takes a full-grid cover for its upper bound and produces an interior cover for its lower bound. In the reduction the private interior witnesses of the outer frame force the boundary to be covered as well.
+-\end{remark}
+-
+-% ==============================================================================
++We give the geometric part first. A separator of a small exterior test set
++must pay for five walls and a cover of the interior of a rectangle. A
++blank frame forces coverage of its perimeter as well. At the prescribed
++budget, every tile then pays exactly its own minimum. A list of allowed
++omissions at side midpoints describes the remaining choices completely.
++
++We next realize a verifier by rectangular arrays of tiles. An individual
++wire permits a loss of a true bit. Monotonicity permits correction of
++intermediate states from below, while complementary pairs allow exact
++nonmonotone operations in the resulting relation. The compiler produces
++all rows directly from the gate list, including the rows that exchange two
++adjacent encoded bits. This replaces the drawing argument in the first
++version. The last sections prove uniformity and construct the two
++polytope descriptions without an optimization oracle.
++
+ \section{Elementary Height-1 Band Lemma and Exact 3D Decomposition}\label{sec:3d}
+ % ==============================================================================
+ 
+@@ -113,7 +108,7 @@
+ \end{equation}
+ 
+ \begin{definition}[Regular Subdivision with Strict Gap $g$]\label{def:subdiv}
+-A finite nonempty collection $\mathcal{P}$ of pairs $(F, \ell_F)$, where $F \subseteq D$ and $\ell_F(x,y) = s_x^F x + s_y^F y + c^F$ is a rational affine function, is a \emph{regular subdivision of $(D, \varphi)$ with strict gap $g > 0$} if:
++A finite nonempty collection $\mathcal{P}$ of pairs $(F, \ell_F)$, where $F \subseteq D$ and $\ell_F(x,y) = s_x^F x + s_y^F y + c^F$ is a rational affine function, is a \emph{regular subdivision of $(D, \varphi)$ with strict gap $g > 0$} if the following conditions hold.
+ \begin{enumerate}[label=(R\arabic*)]
+   \item \emph{(Exactness and strict gap)} For every $F \in \mathcal{P}$ and $w \in D$, $\ell_F(w) = \varphi(w)$ if $w \in F$, and $\ell_F(w) + g \le \varphi(w)$ if $w \in D \setminus F$.
+   \item \emph{(Continuous centroid cover)} Every nonempty subset of $D$ has its centroid in $\conv(F)$ for some $F\in\mathcal P$.
+@@ -122,7 +117,7 @@
+ For $U \subseteq D$, let $\FaceCover(\mathcal{P}, U) := \min \{|\mathcal{C}| : \mathcal{C} \subseteq \mathcal{P},\ U \subseteq \bigcup_{F \in \mathcal{C}} F\}$.
+ \end{definition}
+ 
+-Point coverage is a separate requirement. For instance, take $D=\{0,1,2\}^2$, a single face $F=D\setminus\{(1,1)\}$, the zero supporting plane and heights zero on $F$ and four at $(1,1)$, with $N=12$. Then (R1) holds with $g=4$ and (R2) holds since $\conv(F)=[0,2]^2$. Yet the center is missing from $F$, and $(1,1,0)$ is a missing lattice point in $\conv(X_\varphi)$. In the formal proof, (R3) is the separate hypothesis \texttt{hcover\_pt} of \texttt{band\_subset\_face}. For a matching grid it follows from \texttt{TileGrid.assembled\_covers\_grid}, which checks the actual grid points of the tiles. The supplementary file \texttt{CounterGrid.lean} proves the failure of point coverage for this example directly with the archived \texttt{RegularSubdiv} structure.
++Point coverage is a separate requirement. For instance, take $D=\{0,1,2\}^2$, a single face $F=D\setminus\{(1,1)\}$, the zero supporting plane and heights zero on $F$ and four at $(1,1)$, with $N=12$. Then (R1) holds with $g=4$ and (R2) holds since $\conv(F)=[0,2]^2$. Yet the center is missing from $F$, and $(1,1,0)$ is a missing lattice point in $\conv(X_\varphi)$. In the formal proof, (R3) is the separate hypothesis \texttt{hcover\_pt} of \texttt{band\_subset\_face}. For a matching grid it follows from \texttt{TileGrid.assembled\_covers\_grid}, which checks the actual grid points of the tiles.
+ 
+ Condition~(R3) gives $D = \bigcup_{F \in \mathcal{P}} F$, and~(R1) implies $\varphi(w) = \max_{F \in \mathcal{P}} \ell_F(w)$ on $D$, so $X_\varphi$ is automatically finite, full-dimensional, and lattice-convex, with interior integer point $x_0 = (1, 1, N - 2)$ whose unit $L_\infty$-box $x_0 + [-1,1]^3 = [0,2] \times [0,2] \times [N-3, N-1]$ lies in $[0,L_1] \times [0,L_2] \times [\varphi_{\max}, N] \subseteq \conv(X_\varphi)$.
+ 
+@@ -146,10 +141,10 @@
+ \]
+ Every summand on the left is nonnegative by~(R1), and any point $w_0 \in S' \setminus F$ would contribute at least $g$. Hence $S' \subseteq F$.
+ 
+-If $S = \emptyset$, any $F \in \mathcal{P}$ suffices. Now consider two cases:
++If $S = \emptyset$, any $F \in \mathcal{P}$ suffices. We distinguish two cases.
+ \begin{itemize}
+-  \item \emph{Case 1: $S$ contains three non-collinear points $w_1, w_2, w_3$.} Applying the $4$-point property to $\{w_1, w_2, w_3\}$ gives $F^* \in \mathcal{P}$ with $\{w_1, w_2, w_3\} \subseteq F^*$. For any $w_4 \in S$, applying the $4$-point property to $\{w_1, w_2, w_3, w_4\}$ gives $F' \in \mathcal{P}$ with $\{w_1, w_2, w_3, w_4\} \subseteq F'$. Because the affine functions $\ell_{F^*}$ and $\ell_{F'}$ agree at the three non-collinear points $w_1, w_2, w_3$, they are identical everywhere on $\R^2$. Thus $\ell_{F^*}(w_4) = \ell_{F'}(w_4) = \varphi(w_4)$, which by~(R1) forces $w_4 \in F^*$. Hence $S \subseteq F^*$.
+-  \item \emph{Case 2: All points of $S$ are collinear.} If $|S| = 1$, we are done. Otherwise, some coordinate (say $x$, or $y$ if $x$ is constant on $S$) attains a strict minimum and maximum on $S$ at two extreme points $w_{\min}, w_{\max} \in S$. By the $2$-point property, there is $F^* \in \mathcal{P}$ containing both $w_{\min}$ and $w_{\max}$. Every $w \in S$ lies on the line segment $[w_{\min}, w_{\max}]$, so $w = (1-t)w_{\min} + t w_{\max}$ for some $t \in [0, 1]$. Choosing any $F_w \in \mathcal{P}$ with $w \in F_w$, we have
++  \item \emph{Suppose $S$ contains three non-collinear points $w_1, w_2, w_3$.} Applying the $4$-point property to $\{w_1, w_2, w_3\}$ gives $F^* \in \mathcal{P}$ with $\{w_1, w_2, w_3\} \subseteq F^*$. For any $w_4 \in S$, applying the $4$-point property to $\{w_1, w_2, w_3, w_4\}$ gives $F' \in \mathcal{P}$ with $\{w_1, w_2, w_3, w_4\} \subseteq F'$. Because the affine functions $\ell_{F^*}$ and $\ell_{F'}$ agree at the three non-collinear points $w_1, w_2, w_3$, they are identical everywhere on $\R^2$. Thus $\ell_{F^*}(w_4) = \ell_{F'}(w_4) = \varphi(w_4)$, which by~(R1) forces $w_4 \in F^*$. Hence $S \subseteq F^*$.
++  \item \emph{Suppose all points of $S$ are collinear.} If $|S| = 1$, we are done. Otherwise, some coordinate (say $x$, or $y$ if $x$ is constant on $S$) attains its minimum and maximum on $S$ at two extreme points $w_{\min}, w_{\max} \in S$. By the $2$-point property, there is $F^* \in \mathcal{P}$ containing both $w_{\min}$ and $w_{\max}$. Every $w \in S$ lies on the line segment $[w_{\min}, w_{\max}]$, so $w = (1-t)w_{\min} + t w_{\max}$ for some $t \in [0, 1]$. Choosing any $F_w \in \mathcal{P}$ with $w \in F_w$, we have
+   \[
+     \varphi(w) = \ell_{F_w}(w) = (1-t)\ell_{F_w}(w_{\min}) + t \ell_{F_w}(w_{\max})
+     \le (1-t)\varphi(w_{\min}) + t \varphi(w_{\max}) = \ell_{F^*}(w) \le \varphi(w).
+@@ -162,7 +157,7 @@
+ \begin{equation}\label{eq:Y3}
+   Y_3 := \{p_1, p_2, p_3, p_4, p_5\} \cup \{y_w : w \in D^\circ\} \subseteq \Z^3 \setminus X_\varphi,
+ \end{equation}
+-where $y_w := (w_1, w_2, \varphi(w) - 1)$ and the five box observers are
++where $y_w := (w_1, w_2, \varphi(w) - 1)$ and the five exterior test points are
+ \[
+   \begin{gathered}
+   p_1=(-1,1,N-1),\quad p_2=(L_1+1,1,N-1),\quad p_3=(1,-1,N-1),\\
+@@ -183,27 +178,31 @@
+ \end{theorem}
+ 
+ \begin{proof}
+-Let $B := [0, L_1] \times [0, L_2] \times [\varphi_{\max}, N] \subseteq \conv(X_\varphi)$; all eight corners of $B$ belong to $X_\varphi$, so every halfspace valid on $X_\varphi$ is valid on $B$.
+-
+-\emph{Part (a).} We verify that the open segment between any two distinct box observers $p_i, p_j$, and between any $p_i$ and any $y_w$ ($w \in D^\circ$), intersects $B$:
+-\begin{itemize}
+-  \item Pairs $(p_i, p_j)$ (via $(1-t)p_i + t p_j \in B$, since $L_1, L_2 \ge 2$): for $(p_1, p_2)$ take $t = \frac{1}{L_1+2}$ (giving $(0,1,N-1) \in B$); for $(p_3, p_4)$ take $t = \frac{1}{L_2+2}$ (giving $(1,0,N-1) \in B$); for $(p_1, p_3)$, $(p_1, p_4)$, $(p_2, p_3)$, $(p_1, p_5)$, and $(p_3, p_5)$ take $t = \frac{1}{2}$ (giving midpoints $(0,0,N-1)$, $(0,\frac{L_2+2}{2},N-1)$, $(\frac{L_1+2}{2},0,N-1)$, $(0,1,N)$, and $(1,0,N)$ in $B$); for $(p_2, p_4)$ and $(p_2, p_5)$ take $t = \frac{1}{L_1}$ (giving $(L_1, 1 + \frac{L_2}{L_1}, N-1) \in B$, since $1 + \frac{L_2}{L_1} \le 1 + \frac{L_2}{2} \le L_2$, and $(L_1, 1, N - 1 + \frac{2}{L_1}) \in B$); and for $(p_4, p_5)$ take $t = \frac{1}{L_2}$ (giving $(1, L_2, N - 1 + \frac{2}{L_2}) \in B$).
+-  \item Pairs $(p_i, y_w)$ for $w = (w_1, w_2) \in D^\circ$: for $p_1$ take $t = \frac{1}{w_1+1} \le \frac{1}{2}$, giving $x = 0$, $y \in [1, L_2-1]$, and $z = (1-t)(N-1) + t(\varphi(w)-1) \ge \frac{1}{2}(N-1) + \frac{1}{2}(\varphi_{\min}-1) \ge \varphi_{\max}$; symmetrically, take $t = \frac{1}{L_1+1-w_1}$ for $p_2$, $t = \frac{1}{w_2+1}$ for $p_3$, and $t = \frac{1}{L_2+1-w_2}$ for $p_4$. For $p_5$, take $t = \frac{2}{N + 2 - \varphi(w)} \in (0, 1)$, giving $(x,y) \in [1, L_1-1]\times[1, L_2-1]$ and $z = N - 1 \in [\varphi_{\max}, N]$.
+-\end{itemize}
++Let $B := [0, L_1] \times [0, L_2] \times [\varphi_{\max}, N] \subseteq \conv(X_\varphi)$. All eight corners of $B$ belong to $X_\varphi$, so every halfspace valid on $X_\varphi$ is valid on $B$.
++
++\emph{Part (a).} The midpoint of any two distinct $p_i,p_j$ lies
++in $B$. Indeed the two exceptional horizontal coordinates $-1$ and
++$L_s+1$ each occur just once per direction $s$, and the other values
++are $1$ or the opposite extreme. Also $1\le (L_s+2)/2\le L_s$.
++The height is $N-1$ or $N$. The midpoint of $p_i$ and $y_w$ for
++$i\le4$ has horizontal coordinates in the rectangle by interiority of
++$w$, and height at least $(N+\varphi_{\min}-2)/2\ge\varphi_{\max}$.
++For $p_5$ use $(1-t)p_5+t y_w$ with
++$t=2/(N+2-\varphi(w))\in(0,1)$, of height $N-1$.
+ Since no halfspace valid on $B$ can strictly separate two points whose convex segment meets $B$, five distinct halfspaces $h_1, \dots, h_5 \in H$ must separate $p_1, \dots, p_5$ respectively, and none of $h_1, \dots, h_5$ can separate any $y_w$ ($w \in D^\circ$).
+ 
+ Now let $h \in H \setminus \{h_1,\dots,h_5\}$ be any remaining halfspace $a_1 x + a_2 y + a_3 z \le \beta$ that separates at least one $y_{w_0}$ ($w_0 \in D^\circ$). Since $(w_0, \varphi(w_0)) \in X_\varphi$ satisfies $h$ while $(w_0, \varphi(w_0)-1)$ violates $h$, subtracting yields $a_3 < 0$. Setting $\lambda = -a_3 > 0$ and $\ell(x,y) := (a_1/\lambda)x + (a_2/\lambda)y - \beta/\lambda$, validity on $\{(w, \varphi(w)) : w \in D\} \subseteq X_\varphi$ gives $\ell \le \varphi$ on $D$, and every $w \in D^\circ$ whose $y_w$ is separated by $h$ satisfies $\varphi(w) - \ell(w) < 1$. By Lemma~\ref{lem:band}, all interior points $w \in D^\circ$ separated by $h$ lie in a single face $F_h \in \mathcal{P}$. Let $H_0$ consist of the remaining halfspaces that separate at least one such $y_w$. Collecting $\mathcal{C} := \{F_h : h \in H_0\}$ gives a face cover of $D^\circ$ with $5 + |\mathcal{C}| \le |H|$.
+ 
+-\emph{Part (b).} Given a face cover $\mathcal{C} \subseteq \mathcal{P}$ of $D$, the five box inequalities $x \ge 0$, $x \le L_1$, $y \ge 0$, $y \le L_2$, $z \le N$ together with the $|\mathcal{C}|$ exact rational inequalities $s_x^F x + s_y^F y - z \le -c^F$ ($F \in \mathcal{C}$) form a rational relaxation of $X_\varphi$ of size $5 + |\mathcal{C}|$: every point of $X_\varphi$ satisfies all $5 + |\mathcal{C}|$ inequalities by~(R1), and any integer point $(x,y,z)$ satisfying them has $(x,y) \in D$, $z \le N$, and $z \ge \ell_F(x,y) = \varphi(x,y)$ for a face $F \in \mathcal{C}$ containing $(x,y)$.
++\emph{Part (b).} Given a face cover $\mathcal{C} \subseteq \mathcal{P}$ of $D$, the five box inequalities $x \ge 0$, $x \le L_1$, $y \ge 0$, $y \le L_2$, $z \le N$ together with the $|\mathcal{C}|$ exact rational inequalities $s_x^F x + s_y^F y - z \le -c^F$ ($F \in \mathcal{C}$) form a rational relaxation of $X_\varphi$ of size $5 + |\mathcal{C}|$. Every point of $X_\varphi$ satisfies all $5 + |\mathcal{C}|$ inequalities by~(R1), and any integer point $(x,y,z)$ satisfying them has $(x,y) \in D$, $z \le N$, and $z \ge \ell_F(x,y) = \varphi(x,y)$ for a face $F \in \mathcal{C}$ containing $(x,y)$.
+ \end{proof}
+ 
+ % ==============================================================================
+-\section{Constant-Crease Tile Assembly and the 7 Universal $12 \times 12$ Tiles}\label{sec:tiles}
++\section{Constant-Crease Tile Assembly and the 7 Universal \texorpdfstring{$12 \times 12$}{12 by 12} Tiles}\label{sec:tiles}
+ % ==============================================================================
+ 
+ For $K = 12$, define the $1$-dimensional piecewise-linear convex function
+ \begin{equation}\label{eq:coarse1d}
+-  f_{12}(t) := 6\, i(i-1) + i\, r, \qquad i := \lfloor t/12 \rfloor,\quad r := t - 12i \in \{0,\dots,11\}.
++  f_{12}(t) := 6\, i(i-1) + i\, r, \qquad i := \lfloor t/12 \rfloor,\quad r := t - 12i \in [0,12).
+ \end{equation}
+ On each tile interval $[12i, 12(i+1)]$, $f_{12}(t)$ coincides exactly with the affine function $a_i(t) := i\, t - 6\, i(i+1)$, while outside $[12i, 12(i+1)]$ a direct calculation gives
+ \begin{equation}\label{eq:coarse-gap}
+@@ -213,9 +212,9 @@
+ \begin{theorem}[Global Constant-Crease Assembly]\label{thm:assembly}
+ Consider any $W \times H$ grid ($W, H \ge 1$) of $12 \times 12$ tiles with matching boundary values, forming $\delta : D \to \Z$ on $D = \{0,\dots,12W\} \times \{0,\dots,12H\}$. Suppose $\delta(p) - \delta(q) \le \Delta_{\max}$ for all $p, q \in D$, and suppose every local face $F$ of every tile $T_{gx, gy}$ has supporting plane $\ell_{\mathrm{loc}}(u,v) = s_x u + s_y v + c_0$ with $|s_x| + |s_y| \le S_{\max}$, exact on $F$ and strict gap $\ge g > 0$ on $T_{gx, gy} \setminus F$. Then for any integer constant
+ \[
+-  C \ge \Delta_{\max} + S_{\max} + g \qquad (\text{independent of } W \text{ and } H!),
+-\]
+-the global lifting $\varphi(x, y) := C\bigl(f_{12}(x) + f_{12}(y)\bigr) + \delta(x, y)$ satisfies: every lifted local tile face $F$ has global supporting plane
++  C \ge \Delta_{\max} + S_{\max} + g \qquad (\text{independent of } W \text{ and } H),
++\]
++the global lifting $\varphi(x, y) := C\bigl(f_{12}(x) + f_{12}(y)\bigr) + \delta(x, y)$ has the following property. Every lifted local tile face $F$ has global supporting plane
+ \[
+   \ell_{\mathrm{glob}}(x, y) := C\bigl(a_{gx}(x) + a_{gy}(y)\bigr) + \ell_{\mathrm{loc}}(x - 12 gx,\ y - 12 gy)
+ \]
+@@ -233,227 +232,335 @@
+ \end{align*}
+ \end{proof}
+ 
+-We now instantiate Theorem~\ref{thm:assembly} with a finite universal library of \emph{seven $12 \times 12$ integer tiles} at common integer scale $S_{\mathrm{all}} = 240$. Every tile side is either:
++We now instantiate Theorem~\ref{thm:assembly} with a finite universal library of \emph{seven $12 \times 12$ integer tiles} at common integer scale $S_{\mathrm{all}} = 240$. There are two side profiles.
+ \begin{itemize}
+-  \item \textbf{Closed}: constant height $48{,}000$ along the entire side $t \in \{0,\dots,12\}$; or
+-  \item \textbf{Open} (wire port at $t = 6$): symmetric height profile
++  \item A closed side has constant height $48{,}000$ along the entire side $t \in \{0,\dots,12\}$.
++  \item An open side has a wire port at $t = 6$ and the symmetric height profile
+   \[
+     [48000,\, 38400,\, 28800,\, 19200,\, 9600,\, 0,\, -240,\, 0,\, 9600,\, 19200,\, 28800,\, 38400,\, 48000].
+   \]
+ \end{itemize}
+-Each tile may be placed in any of the $8$ dihedral symmetries ($\mathrm{Sym}_8$: rotations and reflections of $[0,12]^2$), which preserve $\Delta_{\max}$, $S_{\max}$, $g$, and the open/closed boundary profiles. Table~\ref{tab:tiles} summarizes all seven verified tiles.
+-
++Each tile may be placed in any of the $8$ dihedral symmetries of $[0,12]^2$, which preserve $\Delta_{\max}$, $S_{\max}$, $g$, and the open/closed boundary profiles.
++
++\subsection{Finite data and verification}
++The integer heights, lists of planes and triangles in the companion
++files \texttt{Tiles.lean} and \texttt{Bridge.lean} are part of the
++construction. We specify the tests on those data to make the finite
++steps reproducible. Use local coordinates $0\le u,v\le12$.
++A plane is stored as $(s_x,s_y,c,e)$, with value
++$(s_xu+s_yv+c)/e$. Require
++\[
++ e>0,\qquad |s_x|+|s_y|\le21840e,\qquad
++ e\delta(u,v)-s_xu-s_yv-c\in\{0\}\cup[240e,\infty)
++\]
++at all $169$ grid points. The zeros define its face. Require every
++point to be a zero for some plane, check the four profiles, and check
++$-58200\le\delta\le48000$. These are the tests
++\texttt{checkOneFace} and \texttt{checkTileGrid}. Consequently
++\[
++ C=106200+21840+240=128280
++\]
++suffices in Theorem~\ref{thm:assembly} at every grid size.
++
++For the continuous cover, each oriented triangle names one plane
++on which its three vertices are tight. Check the vertices, orientation
++and incidences, and cancel opposite directed edges, with multiplicity.
++The residual right edges form the prescribed upward chain from bottom
++to top. Every other residual edge is horizontal or lies on the left
++side. A horizontal ray to the right from a generic interior point
++has total signed crossing number one. Each triangle missing the point
++contributes zero, and cancelled edges have opposite contributions.
++Thus the triangles cover all generic interior points. Their finite
++union is closed, so it covers the entire square. These are
++\texttt{checkTriCover4} and \texttt{triangulation\_covers\_square}.
++After symmetry and translation, the squares cover the rectangle.
++This supplies (R2), while the separate grid test supplies (R3).
++Since the profiles are symmetric and differ at their midpoint, agreement
++of adjacent midpoints is equivalent to agreement along the full side.
++
++\subsection{Exact local costs}
++Write $L,R,B,T$ for the left, right, bottom and top midpoints of a
++cell. In Table~\ref{tab:tiles} a string denotes a set, and commas
++separate alternative sets. A choice $D_0$ in the fourth column means
++that the cell can cover everything except possibly $D_0$. An entry $E$
++in the last column forbids covering all of $E$ in addition to the
++cell's strict interior at the given cost.
+ \begin{table}[ht]
+ \centering
+-\caption{The seven universal $12 \times 12$ integer tiles certified in Lean~4.35 ($S_{\mathrm{all}} = 240$, $C = 128{,}280$).}
+-\label{tab:tiles}
+-\footnotesize
+-\setlength{\tabcolsep}{3.5pt}
+-\begin{tabular}{@{}llccccc@{}}
++\caption{Costs and certificates in the original orientation.}\label{tab:tiles}
++\begin{tabular}{@{}lrrll@{}}
+ \toprule
+-Tile & Open Ports & Faces & Forced Moats & $\delta$-Range & Max $|s_x|+|s_y|$ & Min Gap $g$ \\
++Cell & Planes & Cost & Allowed omissions & Forbidden sets\\
+ \midrule
+-\texttt{BLANK} & none & $1$ & $1$ & $[48000, 48000]$ & $0$ & --- \\
+-\texttt{STRAIGHT} & L, R & $50$ & $14$ & $[-14520, 48000]$ & $13200$ & $240$ \\
+-\texttt{TURN} ($=$ \texttt{CLAUSE\_2\_ADJ}) & L, T & $50$ & $13$ & $[-58200, 48000]$ & $21840$ & $240$ \\
+-\texttt{CLAUSE\_3} & L, B, R & $62$ & $13$ & $[-56520, 48000]$ & $21360$ & $240$ \\
+-\texttt{CLAUSE\_2\_OPP} & L, R & $44$ & $10$ & $[-7560, 48000]$ & $11520$ & $240$ \\
+-\texttt{VARIABLE\_A} (wing neg.) & L($+$), T($+$), B($-$) & $94$ & $20$ & $[-43680, 48000]$ & $21120$ & $240$ \\
+-\texttt{VARIABLE\_B} (middle neg.) & L($-$), T($+$), B($+$) & $94$ & $20$ & $[-43680, 48000]$ & $21120$ & $240$ \\
++\texttt{BLANK} &1&1&$\varnothing$&none\\
++\texttt{STRAIGHT} &50&20&$L,R$&$LR$\\
++\texttt{TURN} &50&19&$L,T$&$LT$\\
++\texttt{CLAUSE\_2\_OPP} &44&16&$L,R$&$LR$\\
++\texttt{CLAUSE\_3} &62&22&$L,R,B$&$LRB$\\
++\texttt{VARIABLE\_A} &94&30&$B,LT$&$BL,BT$\\
++\texttt{VARIABLE\_B} &94&30&$L,TB$&$LT,LB$\\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+ 
+-Across all $395$ faces of the seven tiles, $\Delta_{\max} = 48{,}000 - (-58{,}200) = 106{,}200$, $S_{\max} = 21{,}840$, and $g = 240 \ge 4$, yielding the universal size-independent crease constant
+-\[
+-  C = 106{,}200 + 21{,}840 + 240 = 128{,}280.
+-\]
+-
+-\paragraph{Origin of the integer scale $S_{\mathrm{all}} = 240$ and crease constant $C = 128{,}280$.}
+-In the unscaled rational design of the seven $12 \times 12$ tiles, supporting-plane slopes of the convex polygonal faces are rational numbers whose triangle-determinant denominators divide $240$. Scaling all local heights uniformly by $S_{\mathrm{all}} = 240$ clears every denominator simultaneously---yielding pure integers $\delta(x,y) \in [-58{,}200, 48{,}000]$ with zero rounding---and scales the unit strict-convexity margin directly to the uniform gap $g = 240 \ge 4$ (exceeding the threshold $4$ of Lemma~\ref{lem:band}). Substituting the resulting global height span $\Delta_{\max} = 106{,}200$ and maximum $L_1$ slope $S_{\max} = 21{,}840$ into Theorem~\ref{thm:assembly} produces the exact crease constant $C = \Delta_{\max} + S_{\max} + g = 128{,}280$.
+-
+-\paragraph{Combinatorial face structure of each tile.}
+-In every tile $T$, every \emph{forced moat face} contains a private interior lattice point in $\{1,\dots,11\}^2$ belonging to no other face of $T$; hence every forced moat face must appear in every face cover of $D^\circ$. Deleting all points covered by forced moat faces leaves the exact \emph{uncovered set} $U(T)$ of each tile, and every non-moat face covers only admissible subsets of $U(T)$:
+-\begin{itemize}
+-  \item \texttt{BLANK}: $1$ forced moat face covering all $169$ points of $[0,12]^2$, with $U = \emptyset$. Surrounding any $W \times H$ drawing by a $1$-tile frame of \texttt{BLANK} tiles guarantees that every face cover of $D^\circ$ includes all border \texttt{BLANK} tiles and therefore automatically covers $\partial D$.
+-  \item \texttt{STRAIGHT} / \texttt{TURN}: $13$ uncovered wire vertices (including both boundary ports), with the nonempty traces of non-moat faces restricted to singletons or consecutive pairs along the wire path of length $12$.
+-  \item \texttt{CLAUSE\_3} / \texttt{CLAUSE\_2\_OPP} / \texttt{TURN} (reused as \texttt{CLAUSE\_2\_ADJ}): one clause center vertex $c_\ell$ plus $6$ uncovered vertices along each incoming arm (including its boundary port), with nonempty traces of non-moat faces restricted to arm singletons, consecutive arm pairs, the clause singleton $\{c_\ell\}$, or a clause-tip pair $\{w_{\mathrm{last}}, c_\ell\}$.
+-  \item \texttt{VARIABLE\_A} / \texttt{VARIABLE\_B}: an $8$-cycle $v_0,\dots,v_7$ enclosing a forced central diamond moat, plus three $5$-vertex arm stubs (each including its boundary port). The nonempty traces of non-moat faces consist of singletons, consecutive cycle edges $\{v_k, v_{k+1}\}$, consecutive arm pairs, buffer pairs of at most one cycle vertex and one arm-start vertex, and exactly three literal triples $\{v_k, v_{k+1}, w_{r,1}\}$: two on EVEN cycle edges ($k \in \{0, 2, 4, 6\}$, encoding positive literals) and one on an ODD cycle edge ($k \in \{1, 3, 5, 7\}$, encoding the negative literal). \texttt{VARIABLE\_A} places the negative port on a wing side (B), while \texttt{VARIABLE\_B} places it on the middle side (L); together with $\mathrm{Sym}_8$, every cyclic ordering of two positive and one negative port at a degree-$3$ vertex is realized.
+-\end{itemize}
+-
+-\paragraph{Reading the attachment data from the planes.}
+-For a face with coefficients $(a,b,c,d)$ in \texttt{Tiles.lean}, retain the points of $U$ satisfying $d\,\delta(x,y)=ax+by+c$. Ignore empty sets and singletons for this count and identify equal intersections. The wire and opposite two-clause tiles give the twelve consecutive pairs on the path through $(6,6)$, and the three-clause tile gives eighteen pairs. For either variable tile, number the cycle as in Figure~\ref{fig:tile-architecture}(b), starting at $v_0=(5,6)$. The arm starts for $(L,T,B)$ are $(4,6),(7,9),(7,3)$. The three triples use cycle-edge indices $(0,2,5)$ for \texttt{VARIABLE\_A} and $(7,2,6)$ for \texttt{VARIABLE\_B}, respectively, with edge $i$ joining $v_i$ to $v_{i+1\bmod8}$. The remaining intersections are the eight cycle edges, twelve consecutive arm pairs and the six pairs joining each arm start to one endpoint of its indicated edge. Thus there are $29$ distinct intersections of size at least two on each variable tile. For a fixed unused side there are three possible negative ports: the middle one is furnished by the second tile, and the two wings by reflecting the first. Rotations give all four choices of unused side.
+-
+-\paragraph{Continuous $[0,12]^2$ covering.}
+-Every face $F$ of each tile is a convex lattice polygon whose union over the tile partitions $[0,12]^2$ with exact total area $144$. In our Lean~4 bridge (Section~\ref{sec:formal}), we formalize this continuously without measure theory via an algebraic directed-edge winding-cancellation theorem: fan-triangulating each face produces a list of counter-clockwise integer triangles whose interior directed edges cancel in opposite pairs $(u,v) + (v,u) = 0$, leaving only the counter-clockwise boundary of $[0,12]^2$. A perturbation-density argument then certifies condition~(R2) for every real point in $[0,12]^2$, and hence for every real centroid on any $W \times H$ tile grid. Figure~\ref{fig:tile-architecture} visualizes both the height-$1$ band trap and the exact Lean-certified geometry of \texttt{VARIABLE\_A}.
+-
+-\begin{figure}[ht]
+-\centering
+-\begin{tikzpicture}[scale=0.92]
+-  % Panel (a): 1D schematic of Lemma 2.2 height-1 band trap
+-  \begin{scope}[xshift=0cm,yshift=0.3cm]
+-    \node[font=\small,anchor=south] at (2.7,4.95) {(a) Height-$1$ band trap (Lemma~\ref{lem:band})};
+-    % Axes
+-    \draw[->,>=stealth,thick] (0,0) -- (5.5,0) node[right,font=\scriptsize] {$w$};
+-    \draw[->,>=stealth,thick] (0,0) -- (0,4.6) node[above,font=\scriptsize] {$z$};
+-    % Lower convex surface phi: face F on [0.6, 2.8], face F' on [2.8, 5.0]
+-    \fill[blue!10] (0.6,1.6) -- (2.8,1.0) -- (5.0,3.8) -- (5.0,4.4) -- (0.6,4.4) -- cycle;
+-    \draw[blue!75!black,very thick] (0.6,1.6) -- (2.8,1.0) -- (5.0,3.8);
+-    % Supporting line l_F extended past F (dashed)
+-    \draw[blue!55!black,dashed,thick] (0.2,1.709) -- (4.7,0.482);
+-    % Candidate inequality line l (slightly tilted below phi)
+-    \draw[red!75!black,thick] (0.2,1.25) -- (4.9,0.22);
+-    % Lattice points on F and outside F
+-    \foreach \x/\y in {0.8/1.545, 1.8/1.273, 2.8/1.0} {
+-      \fill[blue!75!black] (\x,\y) circle (0.08);
+-      \draw[red!65!black,thin] (\x,\y) -- (\x,\y-0.55);
+-      \filldraw[fill=white,draw=red!75!black,thick] (\x,\y-0.55) circle (0.07);
+-    }
+-    % Outside point w_0 in F' \ F
+-    \fill[black] (3.8,2.273) circle (0.08);
+-    % Strict gap arrow at w_0
+-    \draw[<->,>=stealth,very thick,orange!85!black] (3.8,0.727) -- (3.8,2.273);
+-    \node[right,font=\scriptsize,orange!70!black,align=left] at (3.88,1.5) {gap $\ge g$\\($240 \ge 4$)};
+-    \node[font=\scriptsize,blue!75!black] at (1.75,3.2) {$X_\varphi$ ($\varphi\le z\le N$)};
+-    \node[font=\scriptsize,blue!75!black] at (1.5,1.68) {$F$};
+-    \node[font=\scriptsize,blue!75!black] at (4.4,3.45) {$F'$};
+-    \node[below,font=\scriptsize,red!75!black] at (1.9,0.52) {$\ell$ (band $< 1$)};
+-    \node[below,font=\scriptsize,blue!55!black] at (4.6,0.45) {$\ell_F$};
+-    \node[above left,font=\scriptsize] at (3.75,2.25) {$w_0$};
+-  \end{scope}
+-
+-  % Panel (b): Exact [0,12]^2 VARIABLE_A tile from Tiles.lean
+-  \begin{scope}[xshift=7.3cm,scale=0.45]
+-    \node[font=\small,anchor=south] at (6,13.1) {(b) \texttt{VARIABLE\_A} tile ($12 \times 12$)};
+-    % Tile background (forced moats)
+-    \fill[gray!14] (0,0) rectangle (12,12);
+-    \draw[thick] (0,0) rectangle (12,12);
+-    % Central forced diamond moat inside 8-cycle
+-    \fill[gray!42] (5,6) -- (6,7) -- (7,8) -- (8,7) -- (9,6) -- (8,5) -- (7,4) -- (6,5) -- cycle;
+-    \node[font=\tiny,align=center] at (7,6) {moat};
+-    % Three shaded literal-triple triangles
+-    \fill[blue!22] (5,6) -- (6,7) -- (4,6) -- cycle;
+-    \fill[blue!22] (7,8) -- (8,7) -- (7,9) -- cycle;
+-    \fill[red!22] (8,5) -- (7,4) -- (7,3) -- cycle;
+-    % Arm paths (L, T, B)
+-    \draw[blue!75!black,thick] (0,6) -- (5,6);
+-    \draw[blue!75!black,thick] (7,9) -- (6,9) -- (6,12);
+-    \draw[red!75!black,thick] (7,3) -- (6,3) -- (6,0);
+-    % 8-cycle: EVEN (+) solid blue, ODD (-) dashed red
+-    \draw[blue!75!black,very thick] (5,6)--(6,7) (7,8)--(8,7) (9,6)--(8,5) (7,4)--(6,5);
+-    \draw[red!75!black,very thick,dashed] (6,7)--(7,8) (8,7)--(9,6) (8,5)--(7,4) (6,5)--(5,6);
+-    % Uncovered vertices: 8-cycle
+-    \foreach \x/\y in {5/6,6/7,7/8,8/7,9/6,8/5,7/4,6/5} {
+-      \fill[black] (\x,\y) circle (0.20);
+-    }
+-    % Uncovered arm vertices
+-    \foreach \x/\y in {0/6,1/6,2/6,3/6,4/6, 7/9,6/9,6/10,6/11,6/12, 7/3,6/3,6/2,6/1,6/0} {
+-      \fill[white] (\x,\y) circle (0.19);
+-      \draw[black,thick] (\x,\y) circle (0.19);
+-    }
+-    % Port labels
+-    \node[left,font=\scriptsize,blue!75!black] at (-0.15,6) {L($+$)};
+-    \node[above,font=\scriptsize,blue!75!black] at (6,12.15) {T($+$)};
+-    \node[below,font=\scriptsize,red!75!black] at (6,-0.15) {B($-$)};
+-    \node[right,font=\scriptsize,gray!60!black] at (12.15,6) {R (closed)};
+-    % Legend under tile
+-    \node[font=\tiny,anchor=north] at (6,-1.15) {solid blue: EVEN ($+$) \quad dashed red: ODD ($-$) \quad shaded: 3 literal triples};
+-  \end{scope}
+-\end{tikzpicture}
+-\caption{(a)~Illustration of Lemma~\ref{lem:band}, with heights drawn schematically. For a set of one to four band points, choose $F$ whose convex hull contains their centroid. A point outside that $F$ would contribute at least $g\ge4$ to a sum strictly below the number of points. (b)~Cycle, arms and literal triples of \texttt{VARIABLE\_A} on $[0,12]^2$ (\texttt{Tiles.lean}). The $8$-cycle $(5,6),(6,7),(7,8),(8,7),(9,6),(8,5),(7,4),(6,5)$ surrounds the central region and is flanked by three $5$-vertex arm stubs to open ports L($+$), T($+$), B($-$) and the three literal-triple faces $\{(5,6),(6,7),(4,6)\}$, $\{(7,8),(8,7),(7,9)\}$, and $\{(8,5),(7,4),(7,3)\}$.}\label{fig:tile-architecture}
+-\end{figure}
+-
++Here is the verification of this interpretation. The lists
++\texttt{interiorPack}, \texttt{excludedPacks} and \texttt{options}
++in \texttt{AHS20.lean} give three certificates for each row of cost $c$.
++\begin{enumerate}[label=(\roman*)]
++\item A list of $c$ strict interior points on which each listed face
++is tight at most once, counting occurrences, forces at least $c$ faces.
++\item For each forbidden set $E$, a list of $c+1$ points from the
++strict interior and $E$ passes the same test. Covering the interior
++and all of $E$ therefore requires more than $c$ faces.
++\item For each $D_0$, a list of $c$ planes from the tile covers all
++grid points outside $D_0$ by tightness. Membership is checked on all
++four entries of the plane description.
++\end{enumerate}
++The theorem \texttt{Ports.checked} checks each certificate on the
++actual tables. In particular, if exactly $c$ faces cover the interior,
++there is a $D_0$ in the fourth column disjoint from the points covered
++by these faces. For example, for \texttt{VARIABLE\_A}, if $B$ is
++covered then both $L$ and $T$ are missed, and otherwise one can take
++$D_0=\{B\}$. The other rows follow directly by the same set test.
++The upper and lower certificates need not select identical faces.
++
++\begin{lemma}\label{lem:menu}
++Surround an array by a one-cell blank frame, and suppose the midpoints
++match. Write $c_*$ for the sum of costs, including the frame. A face
++cover of $D^\circ$ of size at most $c_*$ exists if and only if we can
++choose one allowed omission set per cell so that every point is offered
++by at least one incident cell, meaning it lies outside that cell's
++chosen omission set.
++\end{lemma}
++\begin{proof}
++Every frame cell has a strict interior grid point, which is interior
++to the whole rectangle as well. Only that cell can cover this point.
++Its unique face covers the whole cell. Thus every cover of $D^\circ$
++covers the outer boundary. We may count faces by their cell and local
++plane label. Indeed one can choose one preimage of every geometric
++face under the lifting map, and conversely pass to the image without
++increasing the count. The gap proves that tightness after lifting is
++exactly the translated local membership, including on a shared edge.
++
++Each cell's strict interior must be covered locally. By (i) all costs
++are paid, so equality holds cell by cell. Choose the omission sets
++disjoint from each cell's covered points as above. Every grid point
++is then offered. Conversely, select the lists in (iii) and take their
++union after lifting. The offer condition gives a cover of the whole
++grid of size at most $c_*$. This is the argument of
++\texttt{mask\_equivalence} and \texttt{exact\_menu}.
++\end{proof}
++
++\subsection{Shared edge labels}
++Write $\bot$ for a closed side and $0,1$ for the two labels on an
++open side. Require a single label on each shared edge. A cell must
++have an allowed omission set such that an omitted left or bottom
++midpoint has label $1$, and an omitted right or top midpoint has
++label $0$. The positions are the physical ones after transforming
++the tile. The boundary of the unframed array has label $\bot$.
++Call such a labeling a network.
++
++This is equivalent to the offer condition together with matching.
++The only possible conflict is at an open midpoint omitted by both
++neighbors, which would require both labels. If neither neighbor omits
++it, either bit is allowed. Closed edges, corners, and all other grid
++points are offered automatically. The blank cells allow exactly four
++closed sides. Thus stripping or adding the frame preserves feasibility
++(\texttt{network\_iff}). In particular an array with a midpoint
++mismatch has no network.
++
++\section{Constructing the layout}\label{sec:layout}
++A row reads a tape of bottom labels and writes a tape of top labels.
++Horizontal labels must agree within the row, and its ends are closed.
++A run stacks rows with identical interface tapes. A network is exactly
++a run with both external tapes closed. The row and array formulations
++convert into one another by reading or assembling the shared labels
++(\texttt{panel\_iff}).
++
++\subsection{The four row operations}
++Order $0<1$, with $\bot$ comparable only to itself, and compare
++equal-length tapes coordinatewise. A straight tile passes its bit
++from left to right or bottom to top with possible decrease.
++For turns use the two letters of the open sides as a subscript.
++For the fork use \texttt{VARIABLE\_A} reflected in the vertical axis.
++For the join use \texttt{CLAUSE\_3} evaluated at $(v,12-u)$.
++The following table describes two neighboring cells. The actual top
++tapes are exactly the tapes bounded above by one of the displayed
++outputs with the indicated condition.
++\[
++\begin{array}{c|c|c|c}
++\text{operation}&\text{left, right cell}&\text{bottom}&
++ \text{maximal top}\\\hline
++\text{copy}&\text{fork},\ \text{turn}_{TL}&(b,\bot)&(b,b)\\
++\text{merge}&\text{join},\ \text{turn}_{BL}&(b,c)&(b\vee c,\bot)\\
++\text{init}&\text{turn}_{TR},\ \text{turn}_{TL}&(\bot,\bot)&(b,\neg b),\quad b\in\{0,1\}\\
++\text{test}&\text{turn}_{BR},\ \text{turn}_{BL}&(b,c)&(\bot,\bot),\quad b\vee c=1
++\end{array}
++\]
++For example, the fork can omit its bottom if $b=1$, permitting
++both outputs to be one. For $b=0$ it must omit right and top,
++forcing both to zero. For init a shared bit $m$ permits precisely
++$s\le 1-m$ and $t\le m$ at the two outputs. For merge the join
++can omit its bottom, right or top. A top output of one thus requires
++$b=1$ or $m=0$, and the right cell allows $m=0$ exactly when
++$c=1$. For test the two cells require respectively $b=1$ or $m=0$,
++and $c=1$ or $m=1$. This also proves sufficiency in each case.
++These are \texttt{fanning}, \texttt{joining}, \texttt{seed} and
++\texttt{checkBit}.
++
++\subsection{Composition without a drawing assumption}
++Use the exact outputs in the table to define relations on bit strings,
++dropping the trailing closed positions. A plan of type $(m,n)$
++relates $m$ bits to $n$ bits. In addition to the four primitives, allow
++identity, sequential composition, and carrying an unchanged bit on the
++left or on the right. Each plan has a width, given by $2$ for a
++primitive, $n$ for identity on $n$ bits, the maximum for sequential
++composition, and the old width plus one for a carry. Both arities are
++bounded by this width.
++
++To draw a plan in any width $w$ at least its width, put the active
++bits first, then pad with closed positions. Put a primitive in the first
++two columns and fill the row with blanks. Identity has no rows.
++Stack the arrays for a composition, with the first below the second.
++For a left carry, draw the subplan in width $w-1$ and place a column
++of vertical straight tiles on its left.
++
++For a right carry, reserve the last column for vertical straight tiles.
++If the subplan has arities $m,n$, insert a bottom row passing the first
++$m$ inputs vertically and moving the next input to column $w$.
++On the remaining $w-m$ cells, use a single vertical pass if $w-m=1$.
++Otherwise use $\text{turn}_{BR}$, then $w-m-2$ horizontal passes, then
++$\text{turn}_{TL}$. Insert a top row passing $n$ outputs vertically
++and returning the last bit to column $n+1$ by the corresponding
++$\text{turn}_{TR}$, horizontal passes, $\text{turn}_{BL}$ row.
++For a leftward move the horizontal signal can be taken to be the
++complement of the carried bit. If the first and last horizontal bits
++are $l,r$ from left to right, then $r\le l$, the output is at most
++$1-l$, and the input is at least $1-r$. This proves both the exact
++pass and the upper bound even in that direction.
++
++\begin{lemma}\label{lem:run}
++Every exact action of a plan has a run on its padded tapes.
++Conversely, starting from the padded input, each run ends at a tape
++bounded above by the padded output of some exact action on that input.
++\end{lemma}
++\begin{proof}
++The shared-edge rule shows that increasing any bottom bit from zero
++to one preserves the same choice of omissions. This preserves an
++entire run with the same output. Now induct on the plan. The table
++and identity give the base cases. For composition, split a run at
++the join. The first part supplies an exact attainable upper bound
++for the interface tape. Raise the second part's input to that bound,
++and apply its induction hypothesis. The two exact actions now compose.
++For a carry, separate the extra column. Its side edges are closed, so
++the adjacent subplan really is a run with closed sides. In the right
++carry case the two additional rows give the move bounds just proved,
++with vertical passes on the other active bits. Raise the subplan's
++input as needed and use transitivity. Conversely concatenate exact
++runs, using exact moves and passes throughout.
++\end{proof}
++
++In particular, for type $(0,0)$, existence of a network is equivalent
++to the exact action on two empty words. The one-sided loss in a run
++therefore cannot generate false acceptances. We have proved this
++before using any encoded logic.
++
++\subsection{Local Boolean operations on adjacent pairs}
++Represent a logical bit $a$ by $E(a)=(a,\neg a)$. In this subsection
++all operations are exact actions. Surrounding bits can be kept using
++the two carries. The following constructions refer only to consecutive
++positions.
++
++\paragraph{Complement and duplication.}
++Insert a fresh pair $E(t)$ between $a$ and $\neg a$. Copy each fresh
++bit, giving $(a,t,t,\neg t,\neg t,\neg a)$. Test the outermost two
++pairs. The conditions $a\vee t$ and $\neg t\vee\neg a$ force
++$t=\neg a$ and permit that choice. The two remaining bits encode
++$\neg a$. To duplicate $E(a)$, copy both bits and complement the
++middle pair of $(a,a,\neg a,\neg a)$, obtaining $E(a)E(a)$.
++
++\paragraph{Constants and deletion.}
++Discard a single bit by creating a fresh complementary pair beside it,
++merging that pair to one and testing the old bit with one.
++To require an encoded bit to be true, copy its first bit and test
++the copies, then discard the second bit. To pin a one, create a fresh
++pair, duplicate it and require the first copy to be true. A complement
++then gives a pin for zero. An unrestricted input is just a fresh pair.
++
++\paragraph{NAND.}
++Complement the second input pair and merge the two middle bits of
++$(a,\neg a,\neg b,b)$. In the resulting $(a,u,b)$, where
++$u=\neg a\vee\neg b$, replace $u$ by $E(d)$ subject to $u\vee d$.
++This uses a fresh $E(d)$, a copy of $d$, and a test consuming $u$
++and one copy. Complement $E(d)$. On a general $E(c)$, copying the
++first bit twice and complementing the last pair gives
++$(c,c,\neg c,c)$. Apply this with $c=\neg d$ to obtain
++\[
++ (a,\neg d,\neg d,d,\neg d,b).
++\]
++Testing the two outside pairs leaves $E(\neg d)$. The three tests
++require $u\vee d$, $a\vee\neg d$ and $b\vee\neg d$. They are
++simultaneously satisfiable exactly when $d=a\wedge b$, so the output
++is exactly NAND. This construction allows both occurrences of an input
++to come from the same original wire.
++
++\paragraph{Exchange.}
++Let $a\uparrow b$ denote NAND. Duplicate adjacent encoded inputs, apply
++NAND to the inner copies, and duplicate its result $c=a\uparrow b$.
++This gives the encoded list $(a,c,c,b)$. NAND the outside pairs and
++then the two results. This realizes
++$(a\uparrow c)\uparrow(c\uparrow b)=a\oplus b$.
++Duplicating the preserved argument now gives either controlled XOR.
++Compose them in the order
++\[
++ (a,b)\longmapsto(a,a\oplus b)\longmapsto(b,a\oplus b)
++       \longmapsto(b,a).
++\]
++This realizes a crossing with a rectangular array using only the
++preceding local operations.
++
++\subsection{Gate lists and sizes}
++Our source instance consists of a mask with $n$ input positions, each
++free or fixed to a bit, and a well-formed list of NAND instructions,
++ending with one output reference. Each new value is prepended to the
++list of live values. Both references in an instruction index the list
++before that instruction. Satisfiability asks for a permitted input with
++output one.
++
++Prepare the inputs from last to first by the pin operations, carrying
++the suffix on the right. On a nonempty live list, the operation
++$\operatorname{pull}(i)$ prepends a copy of value $i$ and keeps
++the whole original list. For zero-based index $0$ use duplication.
++For $i>0$, keep the head on the left, pull $i-1$ from the tail, and
++exchange the first two encoded values. This proves the invariant by
++induction on the list length. For gate $(i,j)$ first pull $j$, then
++$i+1$, and apply NAND to the first two values. The offset is essential
++even for $i=j$. At the output pull its reference, require truth, and
++discard all remaining bits. This gives a plan from zero bits to zero
++bits. The invariant and Lemma~\ref{lem:run} prove that the instance is
++satisfiable if and only if its drawing admits a network.
++
++For explicit bounds, charge $2$ for each primitive, $m$ for identity
++on $m$ bits, the sum for a composition, and one extra unit for a
++carry. Denote the charge by $c$. The width is at most $c$ and height
++at most $2c$, by induction on the drawing rules. The respective charges
++for encoded duplication, exchange, NAND and requiring truth are
++$34,1884,117,14$. Pinning costs at most $100$.
++With $g$ NAND instructions let
++\[
++ s=n+g+1,\qquad A=1900+2s,\qquad P(s)=sA+s(2s+1)A.
++\]
++Pulling a value from $m\le s$ entries costs at most $mA$ by the
++head and tail constructions. The extra temporary entry between the
++two pulls still gives at most $s$ entries at the second pull.
++Preparation and final disposal each cost at most $sA$. Thus each
++NAND block and the output block cost at most $(2s+1)A$, including
++the final disposal in the latter. The total charge is at most $P(s)$.
++The compiler always draws in width $P(s)$. With the frame, both
++array dimensions are at most $2P(s)+2$.
++
++\section{Exact Iterated Prism Dimension Lift for Every Fixed \texorpdfstring{$d \ge 4$}{dimension at least 4}}\label{sec:prism}
+ % ==============================================================================
+-\section{Reduction from Simple Planar $2P1N$-SAT}\label{sec:sat}
+-% ==============================================================================
+-
+-A CNF formula $\Phi$ is an instance of \emph{Simple Planar $2P1N$-SAT} if:
+-\begin{enumerate}[label=(\arabic*)]
+-  \item every clause has size $2$ or $3$ with \emph{distinct} variables (no repeated variable within a clause);
+-  \item every variable occurs in exactly three clauses: twice positively and once negatively;
+-  \item the bipartite variable-clause incidence graph $G_\Phi$ is a \emph{simple} planar graph (hence $\Delta(G_\Phi) \le 3$).
+-\end{enumerate}
+-(Note that requiring clauses of size $2$ or $3$ avoids Tovey's theorem~\cite{Tovey1984}, under which formulas with all clauses of size exactly $3$ and at most $3$ occurrences per variable are always satisfiable.)
+-
+-\begin{lemma}[NP-Completeness of Simple Planar $2P1N$-SAT]\label{lem:2p1n}
+-Simple Planar $2P1N$-SAT is NP-complete.
+-\end{lemma}
+-
+-\begin{proof}
+-Start from Planar $3$-SAT, which is NP-complete by Lichtenstein~\cite[Theorem~1]{Lichtenstein1982}. Iterate the following four simplifications to a fixed point: (i) delete tautological clauses $(x \vee \neg x \vee \cdots)$; (ii) deduplicate repeated literals within any clause; (iii) eliminate size-$1$ unit clauses by unit propagation; and (iv) eliminate pure literals (variables occurring only positively or only negatively, satisfying and deleting their incident clauses) together with isolated variables. Each rule deletes vertices or edges from the incidence graph, preserving satisfiability and planarity. If an empty clause is derived, output a fixed constant-size unsatisfiable Simple Planar $2P1N$-SAT base instance $\Phi_{\mathrm{UNSAT}}$ (for example, the $8$-variable, $12$-clause $2$-CNF obtained by applying Steps~1--2 below to the planar $K_{2,4}$ formula $(u \vee v) \wedge (u \vee \neg v) \wedge (\neg u \vee v) \wedge (\neg u \vee \neg v)$); if no clauses remain, output a fixed satisfiable base instance $\Phi_{\mathrm{SAT}}$. Otherwise, at the fixed point every clause has size $2$ or $3$ over \emph{distinct} variables, $G_\Phi$ is a simple planar bipartite graph, and every active variable occurs at least once positively and at least once negatively. Following Dahlhaus et al.~\cite[Section~2]{Dahlhaus1994} and Fellows et al.~\cite{Fellows1995}:
+-\begin{enumerate}
+-  \item Replace each variable $x$ of degree $k \ge 4$ by a planar alternating cycle of $k$ fresh variables $x_1, \dots, x_k$ linked by $k$ fresh $2$-clauses $(\neg x_1 \vee x_2), \dots, (\neg x_k \vee x_1)$, attaching the $i$-th original incident clause to $x_i$ in cyclic planar order around $x$. The implications around the cycle force all copies to agree, and a common value satisfies every new implication. Every variable now has degree $2$ or $3$ with at least one positive and one negative occurrence (namely $(1P,1N)$, $(2P,1N)$, or $(1P,2N)$), and every clause still has $2$ or $3$ distinct variables with $G_\Phi$ simple and planar.
+-  \item Flip $x \mapsto \neg x$ for each $(1P, 2N)$ variable to make it $(2P, 1N)$. Because every clause already has distinct variables, negating $x$ creates neither tautologies nor repeated variables and leaves the graph $G_\Phi$ unchanged.
+-  \item For each remaining $(1P, 1N)$ variable $x$, attach a planar pendant gadget inside a planar face of $G_\Phi$ incident to $x$ using three fresh variables $a, b, c$ and five fresh $2$-clauses:
+-  \[
+-    (x \vee a),\quad (a \vee b),\quad (\neg a \vee c),\quad (b \vee c),\quad (\neg b \vee \neg c).
+-  \]
+-  Setting $(a, b, c) = (\mathrm{true}, \mathrm{false}, \mathrm{true})$ satisfies all five clauses regardless of the truth value of $x$; every clause has two distinct variables (note that $(b \vee c)$ and $(\neg b \vee \neg c)$ are two distinct degree-$2$ clause vertices in $G_\Phi$, so $G_\Phi$ remains simple); each of $a, b, c$ occurs exactly $(2P, 1N)$; and $x$ gains one positive occurrence, becoming $(2P, 1N)$.
+-  To see the required embedding, join $b$ to $c$ by three internally disjoint paths. Two go through the two distinct clauses on $b,c$, and the third goes through $(a\vee b),a,(\neg a\vee c)$. Draw this third path and one short path as the boundary, and put the other short path inside. Then $a$ is exposed, so the path from $a$ through $(x\vee a)$ to $x$ fits inside an arbitrarily small sector at $x$. This gives a planar attachment for each such variable.
+-\end{enumerate}
+-All steps run in polynomial time and preserve satisfiability, simplicity, and planarity.
+-\end{proof}
+-
+-\begin{proposition}[Orthogonal Grid Embedding and Exact Arm Parity]\label{prop:embed}
+-Given a Simple Planar $2P1N$-SAT instance $\Phi$ with $n$ variables and $m$ clauses, there is a polynomial-time computable boundary-matching $W \times H$ tile grid $G$ over our seven universal tiles (with a $1$-tile outer border of \texttt{BLANK} tiles) of size $W, H = O(n + m)$ such that:
+-\begin{enumerate}[label=(\alph*)]
+-  \item each variable $x_j$ ($1 \le j \le n$) is realized by a \texttt{VARIABLE\_A} or \texttt{VARIABLE\_B} tile (oriented via $\mathrm{Sym}_8$);
+-  \item each clause $c_\ell$ ($1 \le \ell \le m$) is realized by \texttt{CLAUSE\_3} (size $3$), \texttt{CLAUSE\_2\_OPP} (size $2$, opposite ports), or \texttt{TURN} (size $2$, adjacent ports);
+-  \item each edge $r$ of $G_\Phi$ routed through $k_r \ge 0$ intermediate wire cells (\texttt{STRAIGHT}/\texttt{TURN}) forms an uncovered arm $A_r$ with an \textbf{exact even number of vertices}:
+-  \[
+-    |A_r| = (5 + 13 k_r + 6) - (k_r + 1) = 10 + 12 k_r = 2 L_r, \qquad L_r := 5 + 6 k_r \ge 5;
+-  \]
+-  \item every face cover of $D^\circ$ automatically covers $\partial D$, and after deleting the $B$ forced moat faces (each having a private witness in $D^\circ$), the remaining uncovered vertices are in bijection with the uncovered vertex set of the \texttt{TiledSATModel} encoding $\Phi$; every non-moat face of $\mathcal{P}$ meets these vertices in the empty set or in a subset of a pattern of \texttt{AdmFace}, and all cycle edges, the three literal triples of each variable, all consecutive arm pairs, and all clause-tip pairs occur among the non-moat faces.
+-\end{enumerate}
+-\end{proposition}
+-
+-\begin{proof}
+-In $G_\Phi$, every variable vertex has degree $3$ and every clause vertex has degree $2$ or $3$, so every connected component $G_c$ is a simple planar bipartite graph with $\Delta(G_c) \le 3$ and $|V(G_c)| \ge 5$. Apply the linear-time planar orthogonal grid drawing algorithm of Valiant~\cite{Valiant1981} and Biedl--Kant~\cite{BiedlKant1998} independently to each connected component $G_c$ (producing an orthogonal grid drawing whose edge interiors avoid all vertices and are pairwise disjoint on an $O(|V(G_c)|) \times O(|V(G_c)|)$ integer grid), place the component bounding boxes side by side separated by $1$-cell \texttt{BLANK} columns, and surround the entire drawing by a $1$-tile outer frame of \texttt{BLANK} tiles to obtain $W, H = O(n+m)$.
+-
+-Assign each grid cell $(gx, gy)$ its tile and dihedral symmetry in $\mathrm{Sym}_8$ according to the unit grid segments of the drawing incident to $(gx, gy)$: regardless of the cyclic port order chosen by the orthogonal drawing, $\{\texttt{VARIABLE\_A}, \texttt{VARIABLE\_B}\} \times \mathrm{Sym}_8$ realizes all $4 \times 3 = 12$ assignments of $(+, +, -)$ to three sides of $[0,12]^2$, $\{\texttt{CLAUSE\_3}, \texttt{CLAUSE\_2\_OPP}, \texttt{TURN}\} \times \mathrm{Sym}_8$ realizes all $\binom{4}{3} + \binom{4}{2} = 10$ subsets of $2$ or $3$ sides, wire cells use \texttt{STRAIGHT} or \texttt{TURN}, and unused cells use \texttt{BLANK}. Any shared wall between two adjacent cells not joined by a unit segment of the drawing is Closed on both sides (constant height $48{,}000$, matching the corner value $48{,}000$ of Open sides as well), and the two copies of every Open profile match even in reversed order because the profile is palindromic. This proves boundary matching. Moreover, across all seven tiles, uncovered boundary vertices occur \emph{exclusively} at the midpoints $(0,6), (12,6), (6,0), (6,12)$ of Open sides (zero uncovered vertices lie on Closed sides or corners), so non-incident adjacent cells share no uncovered vertices.
+-
+-By Theorem~\ref{thm:assembly}, no lifted face of $\mathcal{P}$ is tight at any grid point outside its own tile (strict gap $\ge 240$). Every forced moat face of every tile---including every outer \texttt{BLANK} border tile---has a private witness $(12 gx + px, 12 gy + py)$ with $1 \le px, py \le 11$, which lies strictly in $D^\circ$ and belongs to no other global face of $\mathcal{P}$; hence all $B$ forced moat faces (and thus all border \texttt{BLANK} tiles covering $\partial D$) belong to every face cover of $D^\circ$. Along an edge $r$ traversing $k_r \ge 0$ wire tiles between a variable tile ($5$ arm-stub vertices) and a clause tile ($6$ arm-stub vertices excluding the clause center), the $k_r + 1$ shared open-port vertices are counted twice, leaving $(5 + 13 k_r + 6) - (k_r + 1) = 10 + 12 k_r = 2(5 + 6 k_r)$ distinct arm vertices (including when $k_r = 0$, where $5 + 6 - 1 = 10 = 2 \cdot 5$). Finally, inspection of the certified face lists in \texttt{Tiles.lean} confirms both soundness (\texttt{checkTileComb}: every non-moat face covers only admissible subsets of \texttt{AdmFace}) and completeness (all $8$ cycle edges, all $3$ distinct-edge literal triples on \texttt{VARIABLE\_A}/\texttt{VARIABLE\_B}, all consecutive arm pairs across shared ports, and all clause-tip pairs exist among the non-forced faces).
+-
+-Here is the correspondence in both directions, before choosing any truth assignment. Label the eight cyclic vertices in each variable cell in the order supplied by its tile, carrying the labels through the symmetry of that cell. Designate for each incident arm the edge at its literal triple. These edges are distinct at that variable and have the required parity. Follow the cells of each occurrence in the drawing, numbering the arm in order and assigning a single number to each shared port. The clause centers supply the remaining labels. The disjointness of edge interiors and the closed-wall property rule out any further identifications. Every consecutive pair on this concatenated arm is already a pair in one of its cells, because the two adjacent lists overlap in exactly the port vertex. Thus the local pair checks suffice even at seams.
+-
+-In the lower-bound direction, remove the forced faces and discard faces meeting no labeled point. Replace each remaining face by an admissible pattern containing its trace, using at most one pattern per face. In the upper-bound direction use the selected matching edges, promoting an edge to a triple only at the designated occurrence. Each such triple, each ordinary cycle edge, each consecutive pair and each clause-tip pair has a realizing face. Taking their union with the forced faces covers every interior point. Repetitions can only decrease cost. No realization of an arbitrary parity-compatible triple is required. For a boundary point, any incident cell lies in the blank frame. Its sole face contains the translated local point $(1,1)$, which lies strictly inside that cell. Every interior cover must therefore contain this face.
+-\end{proof}
+-
+-\begin{theorem}[Exact Disjoint-Pigeonhole Equivalence]\label{thm:pigeonhole}
+-Let $G$ be the tile grid of Proposition~\ref{prop:embed} with $B$ forced moat faces in total, and let $\mathcal{P}$ be its global regular subdivision. Then
+-\[
+-  \Phi \text{ is satisfiable} \iff \FaceCover(\mathcal{P}, D^\circ) \le B + 4n + \sum_{r=1}^{3n} L_r.
+-\]
+-\end{theorem}
+-
+-\begin{proof}
+-Every forced moat face has a private interior point in $D^\circ$ and must appear in every face cover of $D^\circ$. Removing these $B$ forced faces leaves the disjoint union of $n$ variable $8$-cycles $V_j$, $3n$ even-length arms $A_r$ ($|A_r| = 2 L_r$), and $m$ clause centers $c_\ell$.
+-
+-\emph{($\Rightarrow$)} Given a satisfying truth assignment $\sigma : \{1,\dots,n\} \to \{\mathrm{true}, \mathrm{false}\}$, choose on each variable $j$ the $4$ disjoint cycle edges of parity matching $\sigma(x_j)$ (EVEN if $\mathrm{true}$, ODD if $\mathrm{false}$), promoting any chosen edge incident to an arm $r$ of matching polarity to its literal triple $\{v_k, v_{k+1}, w_{r,1}\}$. Thus every TRUE arm $r$ has its first vertex $w_{r,1}$ already covered; cover its remaining $2L_r - 1$ vertices plus its clause center $c_{\ell(r)}$ using $L_r - 1$ disjoint pairs plus the clause-tip face $\{w_{r, 2L_r}, c_{\ell(r)}\}$ ($L_r$ faces total). Cover every FALSE arm $r$ by $L_r$ disjoint pairs $\{w_{r, 2i-1}, w_{r, 2i}\}$. Since $\sigma$ satisfies every clause $c_\ell$, every $c_\ell$ is covered by at least one TRUE arm's clause-tip face, giving a cover of size exactly $B + 4n + \sum_r L_r$.
+-
+-\emph{($\Leftarrow$)} Let $\mathcal{C}'$ be a cover of the remaining uncovered vertices of size $|\mathcal{C}'| \le 4n + \sum_r L_r$. First discard faces meeting none of the remaining vertices. Partition $\mathcal{C}'$ into pairwise disjoint subsets: $\mathcal{C}'_{V_j}$ (faces intersecting $V_j$), $\mathcal{C}'_{A_r}$ (faces intersecting $A_r$ but no $V_j$), and $\mathcal{C}'_C$ (clause-only singletons). By the certified admissibility rules of our seven tiles:
+-\begin{itemize}
+-  \item each face in $\mathcal{C}'_{V_j}$ covers at most $2$ vertices of $V_j$, so $|\mathcal{C}'_{V_j}| \ge 8/2 = 4$;
+-  \item no face in $\mathcal{C}'_{V_j}$ touches any vertex of $A_r$ beyond $w_{r,1}$, so the $2L_r - 1$ vertices $A_r \setminus \{w_{r,1}\}$ must be covered by $\mathcal{C}'_{A_r}$, each covering at most $2$ vertices of $A_r$, whence $|\mathcal{C}'_{A_r}| \ge \lceil (2L_r - 1)/2 \rceil = L_r$;
+-  \item $|\mathcal{C}'_C| \ge 0$.
+-\end{itemize}
+-Since $\sum_j |\mathcal{C}'_{V_j}| + \sum_r |\mathcal{C}'_{A_r}| + |\mathcal{C}'_C| = |\mathcal{C}'| \le 4n + \sum_r L_r$, equality holds everywhere: $|\mathcal{C}'_C| = 0$, $|\mathcal{C}'_{V_j}| = 4$, and $|\mathcal{C}'_{A_r}| = L_r$.
+-
+-On each $8$-cycle $V_j$, covering $8$ vertices with $4$ faces of cycle-size $\le 2$ forbids any buffer face (cycle-size $1$) and forces a perfect matching of $C_8$, so all $4$ chosen edges have the same parity (either all EVEN or all ODD), defining a truth assignment $\sigma(x_j)$. For every clause $c_\ell$, since $|\mathcal{C}'_C| = 0$, some arm $r$ incident to $c_\ell$ must include its clause-tip face $\{w_{r, 2L_r}, c_\ell\} \in \mathcal{C}'_{A_r}$, which covers only $1$ vertex of $A_r$. Hence the $L_r$ faces of $\mathcal{C}'_{A_r}$ can cover at most $2(L_r - 1) + 1 = 2L_r - 1$ vertices of $A_r$, forcing $w_{r,1}$ to be covered by a literal triple in $\mathcal{C}'_{V_{j(r)}}$. The parity of that literal triple matches both $\sigma(x_{j(r)})$ and the polarity of arm $r$, so $\sigma$ satisfies clause $c_\ell$.
+-\end{proof}
+-
+-\paragraph{Polynomial size for $d = 3$.}
+-Since $W, H = O(n+m)$, we have $L_1 = 12W = O(n+m)$, $L_2 = 12H = O(n+m)$, $\varphi_{\max} - \varphi_{\min} = O(C(W^2 + H^2)) = O((n+m)^2)$, and $N = 2\varphi_{\max} - \varphi_{\min} + 4 = O((n+m)^2)$. Hence:
+-\begin{itemize}
+-  \item \emph{Point-list size}: $|X_\varphi| \le (L_1+1)(L_2+1)(N - \varphi_{\min} + 1) = O((n+m)^4)$;
+-  \item \emph{$V$-representation size}: every fiber $\{w\} \times [\varphi(w), N]$ ($w \in D$) is spanned by $(w, \varphi(w))$ and $(w, N)$, so $\conv(X_\varphi)$ has at most $2(L_1+1)(L_2+1) = O((n+m)^2)$ vertices (and its minimal extreme-point list is computable in polynomial time by linear programming);
+-  \item \emph{$H$-representation size}: let $Q_{\mathrm{all}} \subseteq \R^3$ be defined by the $5$ box inequalities $0 \le x \le L_1$, $0 \le y \le L_2$, $z \le N$ and all $|\mathcal{P}| \le 94 WH = O((n+m)^2)$ lifted tile face inequalities $\ell_F(x,y) \le z$ ($F \in \mathcal{P}$). Clearly $\conv(X_\varphi) \subseteq Q_{\mathrm{all}}$. Conversely, for any real $(x,y,z) \in Q_{\mathrm{all}}$, our certified continuous $[0,12]^2$ triangulation cover (\texttt{triangulation\_covers\_square}) expresses $(x,y) = \sum_{i=1}^3 \alpha_i u_i$ ($\alpha_i \ge 0$, $\sum_i \alpha_i = 1$) for three integer vertices $u_1, u_2, u_3 \in F^*$ of a single face $F^* \in \mathcal{P}$; since $\sum_i \alpha_i \varphi(u_i) = \ell_{F^*}(x,y) \le z \le N$, $(x,y,z)$ is a convex combination of $\{(u_i, \varphi(u_i)), (u_i, N)\}_{i=1}^3 \subseteq X_\varphi$. Thus $Q_{\mathrm{all}} = \conv(X_\varphi)$ identically over $\R^3$ (with zero fractional vertices), and since each box wall and each $F \in \mathcal{P}$ contains a positive-area $2$-dimensional polygon on $\partial Q_{\mathrm{all}}$, all $5 + |\mathcal{P}| = O((n+m)^2)$ rational inequalities are genuine facets of $\conv(X_\varphi)$.
+-\end{itemize}
+-All integer coordinates and facet coefficients are bounded by $O((n+m)^2)$, proving strong NP-hardness for $d = 3$ under all three input representations.
+-
+-% ==============================================================================
+-\section{Exact Iterated Prism Dimension Lift for Every Fixed $d \ge 4$}\label{sec:prism}
+-% ==============================================================================
+ 
+ For $X \subseteq \Z^d$ and an integer $S \ge 1$, define the prism lift
+ \[
+@@ -464,7 +571,7 @@
+   \operatorname{ObsLift}(Y, x_0, S) := \{(x_0, -1),\, (x_0, 2S+1)\} \cup \{(y, S) : y \in Y\} \subseteq \Z^{d+1} \setminus \operatorname{Prism}(X, S).
+ \]
+ 
+-\begin{theorem}[Exact Prism Lift --- Separates Form]\label{thm:prism}
++\begin{theorem}[Two extra inequalities per prism]\label{thm:prism}
+ Suppose $X \subseteq \Z^d$ contains $x_0 \in X$ with $x_0 + [-1,1]^d \subseteq \conv(X)$, and $Y \subseteq \Z^d \setminus X$ satisfies $\|y - x_0\|_\infty \le S$ for all $y \in Y$ with $S \ge 1$.
+ \begin{enumerate}[label=(\alph*)]
+   \item Every list $H'$ of real halfspaces separating $(\operatorname{Prism}(X, S), \operatorname{ObsLift}(Y, x_0, S))$ yields a list $H$ of real halfspaces separating $(X, Y)$ with $|H| + 2 \le |H'|$.
+@@ -481,154 +588,589 @@
+ \emph{(c)} Any point $(x, u) \in (x_0 + [-1,1]^d) \times [S-1, S+1]$ is a convex combination of $(x, S-1)$ and $(x, S+1)$ (both slices $S-1, S+1 \in \{0,\dots,2S\}$ since $S \ge 1$), so $(x, u) \in \conv(\operatorname{Prism}(X, S))$. Finally, $\|(x_0, -1) - (x_0, S)\|_\infty = \|(x_0, 2S+1) - (x_0, S)\|_\infty = S+1$ and $\|(y, S) - (x_0, S)\|_\infty = \|y - x_0\|_\infty \le S \le S+1$.
+ \end{proof}
+ 
+-\begin{corollary}[Proof of Theorem~\ref{thm:main} for All Fixed $d = 3 + k \ge 3$]\label{cor:alldims}
+-Starting from $X^{(3)} = X_\varphi$ with $x_0^{(3)} = (1, 1, N-2)$, $Y^{(3)} = Y_3$, and $S_0 = \max(L_1, L_2, N - \varphi_{\min} + 1) = O((n+m)^2)$, iterate Theorem~\ref{thm:prism} $k = d - 3$ times with $S_j = S_0 + j$ to obtain $X^{(d)} \subseteq \Z^d$. Then:
+-\[
+-  \rc(X^{(d)}) = \rcQ(X^{(d)}) = 5 + 2(d - 3) + \FaceCover(\mathcal{P}, D^\circ),
+-\]
+-so $\Phi$ is satisfiable if and only if $\rc(X^{(d)}) = \rcQ(X^{(d)}) \le 5 + 2(d - 3) + B + 4n + \sum_{r=1}^{3n} L_r$. Moreover, $|X^{(d)}| = |X_\varphi| \cdot \prod_{j=0}^{d-4} (2(S_0 + j) + 1) = O((n+m)^{2d-2})$, the number of vertices of $\conv(X^{(d)})$ is $2^{d-3} \cdot O((n+m)^2) = O((n+m)^2)$, and the number of facets of $\conv(X^{(d)})$ is $2(d-3) + O((n+m)^2) = O((n+m)^2)$. Since $d$ is fixed, all three encodings have polynomial size and all coordinates are polynomially bounded, establishing strong NP-hardness in every fixed dimension $d \ge 3$.
+-\end{corollary}
+-
+-% ==============================================================================
+-\section{Machine-Checked Lean~4.35 Formalization and Benchmarks}\label{sec:formal}
+-% ==============================================================================
+-
+-We give a paper proof of the outer complexity-theoretic reduction in Section~\ref{sec:sat}, including Lemma~\ref{lem:2p1n}, Proposition~\ref{prop:embed} (including the incidence data relating the routed \texttt{TileGrid} to \texttt{TiledSATModel}), and the polynomial encoding size bounds, which invoke~\cite{Lichtenstein1982,Dahlhaus1994,Fellows1995,Valiant1981,BiedlKant1998}. The archived core Lean development, including continuous $[0,12]^2$ triangulation covering and the arbitrary-dimension \texttt{TileGrid} assembly bridge, has been formally verified in Lean~4.35.0 under strict warning-as-error compilation, independently re-audited with \texttt{leanchecker} and three external proof checkers (\texttt{nanoda\_bin}: $15{,}203$ declarations; \texttt{con-leche --verified} and \texttt{con-ron --verified}: $14{,}133$ declarations, all \texttt{rc = 0}), and cross-checked across heterogeneous hardware (\texttt{Lean~4.35.0} on Intel and \texttt{Lean~4.33.0-rc2} on AMD), with zero \texttt{sorry}, zero \texttt{native\_decide}, and strictly the three standard axioms \texttt{[propext, \allowbreak Classical.choice, \allowbreak Quot.sound]}. Table~\ref{tab:lean} records the declaration correspondence across our three interconnected Lean modules.
+-
+-\begin{table}[ht]
+-\centering
+-\caption{Correspondence between paper results and machine-checked Lean~4.35 declarations.}
+-\label{tab:lean}
+-\footnotesize
+-\setlength{\tabcolsep}{4pt}
+-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.31\textwidth}l>{\raggedright\arraybackslash}p{0.50\textwidth}@{}}
+-\toprule
+-Paper Result & Lean Module & Certified Declaration \\
+-\midrule
+-Lemma~\ref{lem:band} (Height-$1$ band) & \texttt{Core.lean} & \texttt{band\_subset\_face} \\
+-Theorem~\ref{thm:decomp} (3D lower/upper) & \texttt{Core.lean} & \texttt{rc\_lower\_bound\_faceCover\_sep}, \texttt{rcQ\_upper\_bound\_faceCover} \\
+-Theorem~\ref{thm:assembly} (Global crease) & \texttt{Core.lean} & \texttt{global\_tile\_assembly\_gap} \\
+-Theorem~\ref{thm:pigeonhole} (Pigeonhole) & \texttt{Core.lean} & \texttt{pigeonhole\_sat\_iff\_faceCover} \\
+-Theorem~\ref{thm:prism} \& Cor.~\ref{cor:alldims} ($d \ge 3$) & \texttt{Core.lean} & \texttt{prism\_lift\_lower\_sep}, \texttt{rc\_lower\_bound\_all\_dims}, \texttt{rcQ\_upper\_bound\_all\_dims} \\
+-Table~\ref{tab:tiles} (All $7$ tiles, $395$ faces) & \texttt{Tiles.lean} & \texttt{all\_seven\_tiles\_certified}, \texttt{tile\_*\_faces\_*\_ok}, \texttt{tile\_*\_comb\_ok} \\
+-Continuous $[0,12]^2$ cover & \texttt{Bridge.lean} & \texttt{triangulation\_covers\_square}, \texttt{tile\_*\_tri\_ok} \\
+-Assembled grid $\times$ all $d \ge 3$ & \texttt{Bridge.lean} & \texttt{assembled\_tiles\_rc\_exact\_all\_dims} \\
+-\bottomrule
+-\end{tabular}
+-\end{table}
+-
+-Table~\ref{tab:bench} reports seven small tests of the tile mechanisms. Each grid uses a clause with repeated variables. These are stress tests outside the simple source class. Only the last row uses all seven tile types at once. The archived programs check integer geometry and round the optimum returned by a numerical mixed-integer solver. A separate exact check of the face counts, described below, uses no floating-point optimality claim.
+-
+-\begin{table}[ht]
+-\centering
+-\caption{Tile tests with repeated variables. The target and optimum exclude the $B$ forced faces.}
+-\label{tab:bench}
+-\footnotesize
+-\setlength{\tabcolsep}{4pt}
+-\begin{tabular}{@{}llccccc@{}}
+-\toprule
+-Instance & Tiles Used & Grid & Moats $B$ & Target & Optimum & Exact $\rc = \rcQ$ \\
+-\midrule
+-$2$-Var UNSAT (\texttt{VARIABLE\_A}) & $4$ types & $7 \times 5$ & $178$ & $74$ & $\mathbf{75 > 74}$ & $258$ \\
+-$2$-Var SAT (\texttt{VARIABLE\_A}) & $4$ types & $7 \times 5$ & $178$ & $74$ & $\mathbf{74 = 74}$ & $257$ \\
+-$1$-Var SAT (\texttt{CLAUSE\_3}) & $5$ types & $5 \times 6$ & $173$ & $73$ & $\mathbf{73 = 73}$ & $251$ \\
+-$2$-Var UNSAT (\texttt{VARIABLE\_B}) & $5$ types & $8 \times 5$ & $238$ & $104$ & $\mathbf{105 > 104}$ & $348$ \\
+-$2$-Var SAT (\texttt{VARIABLE\_B}) & $6$ types & $8 \times 5$ & $238$ & $104$ & $\mathbf{104 = 104}$ & $347$ \\
+-$3$-Var UNSAT ($3$-cl.\ + $2$-cl.) & $6$ types & $11 \times 6$ & $421$ & $183$ & $\mathbf{184 > 183}$ & $610$ \\
+-$3$-Var SAT (all $7$ tiles) & \textbf{all $7$ types} & $11 \times 6$ & $421$ & $183$ & $\mathbf{183 = 183}$ & $609$ \\
+-\bottomrule
+-\end{tabular}
+-\end{table}
+-
+-\paragraph{Independent checks on simple inputs.}
+-The supplement \texttt{simple.py} reconstructs the exposed sets from the archived integral height data and the supporting planes. It checks all $56$ oriented tiles, including $224$ directed side profiles, and the required local incidences. It checks all seven rows of Table~\ref{tab:bench} and supplies two additional instances in the stated source class. Begin with the four binary clauses on $u,v$ using all four sign pairs. For the satisfiable variant replace the last pair $(-,-)$ by $(+,+)$. In each variant, make four copies of each bit, impose the cyclic implications, and complement every copy whose occurrence in a binary clause was negative. The two implication cycles run along concentric squares of radii six and two. The variables are at the side midpoints, the implication clauses at the corners, and the four binary clauses between corresponding side midpoints. Add a disjoint planar cube component, with the two parts of its bipartition representing variables and clauses. Use two more concentric squares with alternate variable and clause nodes at side midpoints, placing a variable opposite a clause on each radial connection. Only the radial occurrences in this component are negative. All its clauses are satisfied when all its variables are true.
+-
+-Each resulting grid has $29\times15$ tiles of all seven types, $12$ variables, $16$ clauses, $B=2447$ and $4n+\sum_r L_r=972$. The two instances have $0$ and $10$ satisfying assignments among $4096$, respectively. The program checks the two possible perfect matchings on each cycle and the allowed arm patterns. The counting argument of Theorem~\ref{thm:pigeonhole} forces a satisfying assignment at cost $972$ after the forced faces are removed. Explicit covers cost $973$ and $972$, respectively. In the first case a single extra tip covers the only unsatisfied clause. These are finite checks separate from the general reduction.
+-
+-\begingroup\small
+-\subsection*{Data and code availability}
+-All three Lean~4.35.0 modules (\texttt{Tiles.lean}, \texttt{Core.lean}, and \texttt{Bridge.lean}), the certified tile specification (\texttt{verified\_tiles\_k12.json}), the standalone exact-rational and MILP verification scripts, the package audit script, and the SHA-256 manifest are archived in the companion artifact package (\texttt{04\_AHS\_\allowbreak Question\_19\_\allowbreak NP\_Hardness}).
+-
+-The supplement \texttt{Question20.lean} imports \texttt{Bridge}. Its theorem \texttt{AuditQ20.blank\_boundary} proves the private-point implication for every matching grid with a blank frame. The structure \texttt{Routing} records the points, forced faces, designated edges and the two incidence checks used above. Given those data, \texttt{AuditQ20.routing\_equivalence} proves the precise face-cover threshold. The theorem \texttt{AuditQ20.routed\_threshold} then gives the satisfiability equivalence for lists of rational as well as real inequalities in dimension $3+k$, with the stated height bounds. Constructing those data from an arbitrary drawing, producing the drawing and bounding the encoding sizes remain steps of the written proof. The supplementary integer tests check the finite tile library and the instances above.
+-
+-\subsection*{Competing interests}
+-The author declares no competing financial or non-financial interests.
+-
+-\subsection*{AI usage disclosure}
+-During the preparation of this research and manuscript, large language model systems (Anthropic Claude and Google Gemini) were used for mathematical exploration, synthesis of the $12 \times 12$ tile library, proof drafting, Lean~4 formalization, automated verification and MILP benchmark scripting, adversarial internal auditing, and LaTeX typesetting. In the original release, every Lean~4 declaration in Table~\ref{tab:lean} was independently compiled from scratch and verified by the Lean~4.35.0 kernel, \texttt{leanchecker}, \texttt{nanoda\_bin}, \texttt{con-leche}, and \texttt{con-ron} using standard axioms only. The original seven stress tests used numerical MILP solutions. The supplementary checks of the finite covers use integer arithmetic. The written exposition (including the outer complexity-theoretic reduction in Section~\ref{sec:sat}), definition alignment with~\cite{AHS2023}, literature comparisons, and priority statements remain the responsibility of the human author and are submitted for standard independent peer review.
+-
+-\smallskip
+-\noindent\emph{Revision note.} OpenAI Codex assisted with the corrections and supplementary checks. The supplementary Lean file connects a supplied routing to both relaxation thresholds. The supplementary integer tests also include two simple planar inputs. The earlier external checks apply to the archived sources. The supplement includes its own Lean compilation log.
+-
+-\endgroup
+-\begin{thebibliography}{99}
+-\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+-
+-\bibitem{AADH2024}
+-M.~Aprile, G.~Averkov, M.~Di~Summa, and C.~Hojny,
+-\emph{The role of rationality in integer-programming relaxations},
+-Math.\ Program.\ \textbf{205}(1--2) (2024), 745--771 (arXiv:2206.12253).
+-
++\subsection{Choosing the actual integer instance}
++Let $W,H$ include the frame and set $L_1=12W$, $L_2=12H$. Test all
++adjacent midpoints of the padded array. If a mismatch occurs, replace
++every cell by a blank of the same size and set the decision threshold
++to zero. Otherwise retain the array and set the threshold to
++$5+2k+c_*$ for dimension $3+k$. In either case put
++\[
++ U=1539360(W^2+H^2)+48000,\quad N=2U+58204,\quad
++ S=\max\{12W,12H,N+58201\}.
++\]
++Indeed $-58200\le\varphi\le U$ by \eqref{eq:coarse1d}, so the ceiling
++suffices. The points in \eqref{eq:Y3} are at distance at most $S$
++from $(1,1,N-2)$ in the maximum norm. Starting with $X_\varphi$,
++iterate Theorem~\ref{thm:prism} with $S,S+1,\ldots,S+k-1$.
++The resulting set $X$ contains a translate of $\{0,1,2\}^{3+k}$,
++hence is full-dimensional with an interior lattice point. It is
++lattice-convex by the explicit rational relaxation.
++
++For the resulting array and subdivision we have
++\begin{equation}\label{eq:result}
++ \rc(X)=\rcQ(X)=5+2k+\FaceCover(\mathcal P,D^\circ).
++\end{equation}
++Indeed any real relaxation separates the lifted exterior test set.
++Restricting downwards and applying Theorem~\ref{thm:decomp} gives
++the lower bound. Conversely the frame extends coverage to $D$, so
++a minimum cover and the upward construction give a rational relaxation
++of the claimed size. In the mismatch case the original array admits
++no network and the fallback threshold is too small. Otherwise
++Lemma~\ref{lem:menu} and the network equivalence give exactly the
++desired acceptance criterion. This proves both directions for every
++gate list and produces valid instances even on rejected inputs.
++
++For the list representation, filter the integer box of radius
++$B=2(S+k)$ about zero. Decode consecutive indices in base $2B+1$
++and subtract $B$ in each coordinate. Keep exactly the points satisfying
++\eqref{eq:Xphi} and the $k$ extra interval tests. The intervals are
++$[0,2(S+j)]$ for $0\le j<k$. This is a duplicate-free enumeration,
++since digit decoding is bijective on the stated box. It contains at
++most $(2B+1)^{3+k}$ entries. The threshold is at most $5+2k+30WH$.
++All these bounds are polynomial in $s$ for fixed $k$.
++
++\section{Producing the vertex and facet descriptions}\label{sec:represent}
++Here $d=3+k$ is fixed, $X$ is the preceding list viewed as a set,
++and $B\ge1$ is a coordinate bound. We take $B=2(S+k)+1$ here. The
++following argument uses integer enumeration only. It also supplies
++the size bound needed for unary facet coefficients.
++
++\subsection{A small integral separator}
++Define recursively
++\[
++ D(0,B)=1,\qquad D(m+1,B)=1+(m+1)B^2D(m,2B^3).
++\]
++For each fixed $m$ this is a polynomial in $B$.
++
++\begin{lemma}\label{lem:cut}
++Let $A$ be a finite set of integer rows of length $m$ with entries
++of absolute value at most $B$. Suppose a real vector $v$ satisfies
++$a\cdot v\ge0$ for $a\in A$ and $w\cdot v<0$ for some real row $w$.
++Then an integer vector $z$ satisfies the same inequalities with
++$\|z\|_\infty\le D(m,B)$.
++\end{lemma}
++\begin{proof}
++Dimension zero is impossible. In dimension $m+1$ move $v$ along a
++signed first coordinate vector $e$ with $w\cdot e\le0$. If
++$w_0\ne0$, take the strictly improving sign. If no constraint decreases,
++$e$ itself then works. If $w_0=0$, choose a sign decreasing some
++constraint whenever a row has nonzero first entry. When no such row
++exists, set the first coordinate of $v$ to zero and use the auxiliary
++pivot row $(1,0,\ldots,0)$.
++
++In the remaining case go to the first hit. Its time is the minimum of
++$(a\cdot v)/(-a\cdot e)$ over decreasing rows, which may be zero.
++There is now a feasible $u$ with $w\cdot u<0$ and a pivot $a$
++satisfying $a_0\ne0$ and $a\cdot u=0$. For any row $x=(x_0,x')$ put
++\[
++ S_a x=a_0^2 x'-a_0 x_0 a'.
++\]
++Then $(S_a x)\cdot u'=a_0^2(x\cdot u)$. The transformed constraint
++rows are integral and bounded by $2B^3$. Apply induction to these
++rows and $S_a w$. For the resulting $m$-vector $z'$ use
++$z=(-a_0(a'\cdot z'),a_0^2z')$. Its product with $x$ equals
++$(S_a x)\cdot z'$, and the displayed recurrence bounds its entries.
++\end{proof}
++
++Use homogeneous rows $\widehat x=(1,x)$ for affine inequalities
++$f(x)\ge0$, putting the constant first. Lemma~\ref{lem:cut} permits
++enumerating all coefficients from $-D(d+1,B)$ to $D(d+1,B)$ when
++a strict violation is required. Moreover, if $f$ vanishes at some
++$x\in X$, include $-\widehat x$ along with $\widehat x$ in the
++constraint rows. The replacement keeps all the specified zeros.
++We will use this argument with arbitrary real test rows $w$.
++
++\subsection{Vertices}
++Retain $x\in X$ precisely when one of the enumerated forms is
++negative at $x$ and nonnegative on $X\setminus\{x\}$. By strict
++separation from a compact convex hull and Lemma~\ref{lem:cut}, this
++is equivalent to $x\notin\conv(X\setminus\{x\})$. For an empty
++remainder use the constant $-1$.
++
++For completeness, suppose a point of $X$ lies outside the hull of the
++retained set. Separate it strictly by an affine form nonnegative on
++that set. Minimize the form on $X$, and among its minimizers take $u$
++of largest squared Euclidean norm. Every other minimizer $v$ has
++$u\cdot v<u\cdot u$ by expanding $\|u-v\|^2>0$. Thus $u$ cannot be
++a convex combination of other points of $X$. Such a combination
++would use only minimizers and would contradict the strict dot-product
++inequality. So $u$ was retained, contradicting negativity of the
++minimum. The vertex list has exactly the required hull.
++
++\subsection{Irredundant inequalities}
++Enumerate the same forms in a fixed digit order. Call $f$ eligible
++when it is nonnegative on $X$ and positive at some point of $X$.
++Write $M_f=\{x\in X:f(x)=0\}$. Keep the inclusion-maximal sets
++$M_f$ among eligible forms, using the least index for each set.
++
++\begin{lemma}\label{lem:walls}
++These forms describe $\conv X$ exactly over $\R^d$. For each retained
++form there is a real point violating it strictly and satisfying every
++other retained inequality strictly.
++\end{lemma}
++\begin{proof}
++For $y\notin\conv X$, strict separation and Lemma~\ref{lem:cut}
++give an enumerated form $f$ with $f(y)<0$ and $f\ge0$ on $X$.
++It is eligible by full dimension. Among such forms maximize $|M_f|$,
++breaking ties by least index. If another eligible $g$ has
++$M_g\supseteq M_f$ and $g(y)\ge0$, take
++\[
++ \lambda=\min_{x\in X,\ g(x)>0}f(x)/g(x)>0.
++\]
++Then $f-\lambda g$ is nonnegative on $X$ and still negative at $y$.
++It preserves every old zero and gains a new one. Applying the lemma
++with these zeros preserved contradicts maximality. Hence each such
++$g$ also violates $y$, so $f$ already passes both retention tests.
++This proves the exact description.
++
++Each retained $M_f$ is nonempty since a coordinate minus its minimum
++is a valid nonconstant form with a zero. Its zeros can be preserved
++in a bounded replacement by using $w=-\widehat z$ for a point $z$
++where it is positive. The same device proves maximality even among
++all real forms defining proper tight sets. For a fixed retained $f$
++take $z\in X$ with $f(z)>0$. Every other retained $g$ is positive
++somewhere on $M_f$ by incomparability. For sufficiently large $t$ the
++homogeneous vector
++\[
++ t\sum_{x\in M_f}\widehat x-\widehat z
++\]
++has positive first coordinate, negative pairing with $f$, and positive
++pairing with all other retained forms. Divide by the first coordinate
++to get the asserted affine witness.
++\end{proof}
++
++Moving from an interior point toward this witness crosses just the
++chosen hyperplane while all other inequalities remain strict. The
++crossing has a relatively open neighborhood on that hyperplane in the
++polytope, so it certifies a facet. Every facet is accounted for, since
++at its relative interior at least one describing inequality is tight.
++The tests involve comparisons of integers, sums of fixed length,
++and loops over points and over at most $(2D(d+1,B)+1)^{d+1}$ indices.
++Thus the two conversions have polynomial bounds also for the
++magnitudes of their intermediate integers.
++
++\section{Uniformity and the polynomial time bound}\label{sec:formal}
++\subsection{The exact computational convention}
++We take NP to be defined by polynomially clocked nondeterministic
++single-tape machines. The intermediate representation uses uniform
++Boolean verifiers. A word is either an integer leaf
++of size $1+|z|$ or a pair of size one plus the sizes of its children.
++A list uses pairs terminated by a zero leaf. Input bits are leaves
++$0,1$. A gate list stores the output index in a leaf and a NAND
++instruction as the pair consisting of its two references and the
++remaining program. The output of the reduction is a pair consisting
++of the threshold and a list of coordinate lists. All integers in these
++trees have signed unary encoding, including the constant terms of
++inequalities. Section~\ref{sec:single} gives their binary code.
++
++A program is a fixed finite expression. Its primitives are constants,
++copy, the two projections, the leaf test, list length, concatenation
++and indexing, integer addition, subtraction, multiplication, quotient,
++remainder, and integer order and equality tests. The constructors are
++sequential composition, pairing two results on the same input,
++Boolean branching and a recursive fold with two fixed subprograms.
++The first subprogram returns a list of zero, one or two child inputs.
++After the fold runs on each child the second subprogram receives the
++pair of the original input and the resulting list of answers.
++An execution is a finite derivation of these rules. Its charge adds
++$1+|x|+|y|$ at every node from input $x$ to output $y$, including
++internal calls. The rules are deterministic, as follows by induction
++on a derivation and inversion of a second derivation with the same
++program and input. This is \texttt{Exec.unique}. Termination on the
++required inputs is part of each time bound.
++
++For data indexed by $i$, \texttt{Fast} means that a \emph{single}
++program transforms the prescribed $x_i$ to $y_i$ with charge at most
++$P(n_i)$ for all $i$. Here $P$ is built from natural constants and
++the variable by addition and multiplication. The index $i$ is used in
++the correctness statement only. The program receives the word $x_i$.
++Thus at fixed dimension the program cannot depend on the input length.
++
++\begin{definition}
++A language $L$ of bit strings belongs to \texttt{InNP} if a
++\texttt{Fast} program, on the unary length $m$, produces a pair
++$(q_m,G_m)$ where $G_m$ is a NAND program on $m+q_m$ inputs and
++\[
++ x\in L\quad\Longleftrightarrow\quad
++ \exists y\in\{0,1\}^{q_m}\quad G_m(xy)=1,\qquad |x|=m.
++\]
++\end{definition}
++
++\begin{proposition}\label{prop:model}
++The intermediate class \texttt{InNP} gives the usual NP.
++\end{proposition}
++\begin{proof}
++Prepend the list-length instruction to the verifier generator, so its
++input is the word representing $x$ and its next input is the unary
++length $m$. The added charge is linear in $m+1$.
++Proposition~\ref{prop:single} below implements this composition on a
++single tape in polynomial time.
++The printed $q_m$, the number of gates and every reference are bounded
++by the charge. Guessing $y$ and evaluating the gate list gives an
++ordinary polynomial-time verifier.
++
++Conversely, use a nondeterministic machine with a single two-way
++infinite tape, finite state set $Q$, finite alphabet $\Gamma$, and
++binary choices. This machine convention suffices for NP. A fixed
++finite fan-out is encoded in a constant number of bits, rejecting
++unused codes. A fixed number of tapes can be simulated by tracks with
++head markers, sweeping the visited part and the input on each step to
++read all scanned symbols and update the tracks. This takes polynomial
++time. Enlarge the clock to a polynomial $T=T(m)$ with natural
++coefficients, keep accepting states fixed, and let rejecting branches
++stay in a rejecting sink. We give the direct construction of the
++uniform verifier below.
++\end{proof}
++
++\subsection{Compiling the tape computation}
++The formal input class \texttt{InTapeNP} uses exactly the last machine
++convention. The input starts at the head and extends to the right.
++Positions refer to the \emph{current} head. Write $D=|Q|\,|\Gamma|$
++and number the state-symbol pairs by $0,\ldots,D-1$. After the $m$
++input bits put $T$ choices, then a table of
++$(T+1)(2T+1)D$ bits and one dummy bit. Bit $A(t,j,c)$ has zero-based
++address
++\[
++ m+T+\big(t(2T+1)+j\big)D+\operatorname{index}(c),
++ \qquad 0\le t\le T,\quad 0\le j\le 2T.
++\]
++It asserts that the state and the symbol at offset $j-T$ form the
++pair $c$. Successive quotient and remainder operations recover all
++three indices, so the true table can be filled without conflicts.
++The dummy bit keeps the word nonempty even for a zero clock.
++
++Require the correct initial bit at every position, using the start
++state and the input or blank symbol. At time $t<T$, take
++$t<j<2T-t$ and any two labels $c,z$ and choice $b$. Let the transition
++on $(c,b)$ produce state $q'$, symbol $a'$ and head displacement
++$\delta\in\{-1,0,1\}$. Require
++\[
++ A(t,T,c)\land(\text{choice at }t=b)\land A(t,j+\delta,z)
++ \ \Longrightarrow\ A(t+1,j,(q',a)),
++\]
++where $a=a'$ for $j+\delta=T$ and $a$ is the symbol in $z$ otherwise.
++Finally, every asserted label at $(T,T)$ must have an accepting state.
++
++These implications suffice without tests for uniqueness of labels.
++An accepting run supplies the exact table. Conversely, follow the
++recorded choices. The bit for the true label at every $t\le j\le 2T-t$
++is forced by induction on $t$. Indeed, both $T$ and $j+\delta$ in a
++step leading to row $t+1$ belong to the required interval of row $t$.
++Thus the true final head bit is asserted, and extra asserted bits
++cannot hide a rejection. This is \texttt{TM.verify\_iff}.
++
++For uniform generation, the invariant \texttt{Test} supplies a
++nonempty NAND list for any offset $k$ of preceding results, with
++in-range references, length independent of $k$, and the answer at the
++front. Copying a bit uses two self-NANDs. Negation adds one. For a
++conjunction, print the second list at offset $k$ plus the first
++length. If the second list has length $\ell$, the two results are now
++at positions $\ell$ and $0$. Two further gates give the conjunction.
++For a conjunction over $r$ indices start with a two-gate tautology.
++If every list at offset zero has length at most $M$, every partial
++list has length at most $2+r(M+2)$. Here $M$ can be bounded by the
++polynomial charge for printing a single indexed list at offset zero.
++Every reference is bounded by the input width plus the initial offset
++and the partial length. Hence the intermediate unary words have
++polynomial size, so bounded iteration gives \texttt{Test.range}.
++It applies successively to the position and time ranges. Tests over
++the fixed alphabets use fixed finite conjunctions. Addresses use
++bounded integer arithmetic and a read in an unused branch may be
++clamped to the last bit. This proves \texttt{uniform\_of\_tape},
++completing the converse in Proposition~\ref{prop:model}.
++
++\subsection{Programs constructing the three outputs}
++We give the proof of the resource bound in some detail since polynomial
++output size alone would not suffice. For a fold, bound the size
++parameter of each child by that of its parent. Suppose a natural rank
++$r$ satisfies
++\[
++ 1+\sum_{\text{children }j} r(j)\le r(i)
++\]
++and is polynomially bounded in the size parameter. If the preparation
++and combination subprograms have polynomial charges, the entire fold
++does too. Indeed, with their bounds $P,Q$ on the original parameter,
++induction bounds the charge by $r(i)(2(P+Q)+1)$. The preparation
++charge covers the original input size and the combination charge
++covers the output size. This proves \texttt{Fast.tree}. Applying it
++to a decreasing counter gives bounded loops as long as all intermediate
++word sizes are bounded, and hence list tabulation, filtering, finite
++sums and finite tests.
++
++The following are the particular uses of this argument.
++\begin{enumerate}[label=(\roman*)]
++\item Given the verifier output on $|x|$, concatenate the fixed input
++bits and $q_{|x|}$ free positions to make the mask. Its size parameter
++$s$ is polynomial since the generator pays for its output.
++The recursive constructions of the input plan and the gate plan
++consume respectively a mask position and an instruction. Pull removes
++one live entry on the way to its base case. Repeated carries over an
++unchanged suffix use a loop over its length. The plan tree stores the
++operation and, where needed, the arities. For charge $c$ and $e$
++identity leaves its word size lies between $c$ and $20(c+e)^2$ by
++induction on constructors. Counting identity leaves here also bounds
++zero-width identities. In the constructed plans their number is
++polynomial since the fixed bit operations have constant descriptions,
++and preparation and disposal use one suffix recursion each.
++\item Draw the plan in width $P(s)$. Use the word size of a subtree
++as rank and the sum of width and subtree size as size parameter.
++The two recursive children of a composition are disjoint subtrees,
++and carries decrease the width. The intermediate arrays have at most
++twice the charge in rows. The assembly operations concatenate rows,
++add columns, and tabulate the two moves. This gives
++\texttt{writePage} and \texttt{writeRows}.
++\item Midpoint tests and the sum of costs use finite loops over the
++padded array, with fixed tables for labels. The height at a lattice
++point uses integer division by $12$, the appropriate incident cell,
++and the crease formula. Matching makes any choice at a seam consistent.
++The bounded digit scan with these tests implements \texttt{writePoints}.
++Pairing with the threshold gives \texttt{writeInstance}. Its correctness
++theorem \texttt{compile\_spec} includes the lattice and interior promises.
++\item For the two further encodings use Section~\ref{sec:represent}.
++Tabulate bounded normals by digits, test tight sets by indexed integer
++evaluations, and filter using inclusion and index comparisons. Each
++test is bounded by a fixed nesting of polynomial loops at fixed $d$.
++The programs \texttt{ReadList.toV} and \texttt{ReadList.toH} use the
++point list and coordinate bound produced from the same verifier input.
++There are no real operations in these programs.
++\end{enumerate}
++
++\section{Single-tape reductions on binary strings}\label{sec:single}
++
++We now give the conversion used in Proposition~\ref{prop:model}. We
++count each actual transition, including transitions used to move data
++and to return the head. Write $|w|$ for the size of a word and $|x|$
++for the length of a bit string.
++
++\subsection{A canonical binary code}
++Use four tokens $Z,+,-,F$ with bit codes $00,01,10,11$, respectively.
++An integer $a$ is written with $|a|$ copies of its sign followed by
++$Z$. In particular, zero is just $Z$. A pair is $F$ followed by its
++left and right children in that order. Denote the resulting bit string
++by $B(w)$. Induction on $w$ gives $|B(w)|=2|w|$.
++
++\begin{lemma}
++The code determines the first word and the remaining string uniquely
++whenever the first word is present. The decoder on a whole bit string
++$s$ returns $w$ if and only if $s=B(w)$.
++\end{lemma}
++\begin{proof}
++For a leaf the sign run ends at the first $Z$. For a pair, consume the
++initial $F$ and apply uniqueness to the two children in succession.
++For whole strings, group the bits in pairs and process the tokens from
++right to left. Push zero at $Z$, add or subtract one at a sign, and
++combine two words at $F$. On the code of a word this places exactly
++that word above any previous stack, by induction. Accept only a
++singleton result whose encoding equals the entire original string.
++This also rules out mixed signs and an unpaired final bit.
++\end{proof}
++
++A packet is the threshold paired with the list of rows in its prescribed
++format. Each row is itself a list of integers. At fixed dimension,
++equality of two packet codes in the same format forces equality of the
++thresholds and of the ordered rows. This follows by successive uses of
++pair and leaf injectivity.
++
++\subsection{From derivations to five stacks}
++A stack transition sees the five top symbols, with a separate value
++for an empty stack. On each stack it can push one symbol, pop one
++symbol or do nothing. A program uses these actions, sequencing, tests
++and loops. Each action, sequencing dispatch, branch test and loop test
++costs one step. The first stack holds data, the next three are for
++temporary storage, and the fifth holds return markers.
++
++\begin{lemma}\label{lem:stack}
++For every fixed word program there is a fixed stack program and a
++polynomial $S$ with natural coefficients such that every derivation of
++charge $N$ is simulated in at most $S(N)$ steps. The input and output
++are the corresponding token words on top of the data stack. Its suffix
++and the return stack are preserved. The three temporary stacks are
++empty on entry and exit.
++\end{lemma}
++\begin{proof}
++To remove exactly one word, start with one pending word. Reading $F$
++increases the count by one, a sign leaves it unchanged, and $Z$ decreases
++it by one. Store the count in unary. Induction on the input word shows
++that the count first becomes zero at its end. Saving the consumed tokens
++in reverse order on one or two temporary stacks gives removal, copying
++and exchange of adjacent words in linear time, independently of the
++untouched suffix.
++
++For the primitive instructions we maintain bounds on both time and
++output size. The preceding operations give constants, copying,
++projections and the leaf test. Following right children gives length
++and indexing. Reversing a list onto an accumulator twice gives
++concatenation. Unit changes and sign tests give addition, subtraction,
++order and equality. Repeated addition gives multiplication. In each
++bounded loop, if the step bound at all intermediate inputs is $D$ and
++there are $r$ iterations, the body costs at most $rD$. The loop tests
++and the unary counter contribute polynomial overhead. Here list tails
++have size at most the original size, and the intermediate integers in
++repeated addition have magnitude bounded by the initial magnitude
++plus the product of the two input magnitudes.
++
++For quotient with $b>0$, put $M=|a|$ and start at $q=-M$. In each of
++$2M$ iterations increase $q$ by one exactly when $(q+1)b\le a$.
++After $j$ iterations the value is
++$\min(-M+j,\lfloor a/b\rfloor)$. Thus the procedure returns the
++Euclidean quotient even for negative $a$. For a negative divisor use
++its absolute value and negate the quotient. For zero return zero.
++The remainder is $a-bq$ in all cases. These constructions account for
++all fifteen primitives in \texttt{PF.op}.
++
++Induct on the fixed program. Sequencing, pairing and testing use the
++induction bounds at $N$, since each subordinate charge and every
++intervening word size is at most $N$. For a fold, let $s,t$ bound the
++two fixed subprograms. Execute a loop whose four markers mean stop,
++enter, resume after the first child and resume after the second.
++On entry save the original input and compute the child list. Descend
++on the first child when present, retaining the tail. The return
++markers specify when to start a second child and when to assemble the
++ordered answer list for the second subprogram. A leaf goes directly
++to that subprogram. The suffix property lets each child run above all
++data saved by its ancestors.
++
++More precisely, strong induction on a subderivation of charge $n\le N$
++bounds the loop segment for this call by
++\[
++ n\bigl(s(N)+t(N)+50N+160\bigr).
++\]
++The two subprograms are invoked once at the current node. The remaining
++copy, exchange, marker and test costs there are bounded by $50N+160$
++in each of the three child cases. The sum of the child charges is at
++most $n-1$. Including loop initialization and termination gives
++$N(s(N)+t(N)+50N+160)+7$ for the fold. This is the bound in
++\texttt{traverse} and \texttt{sim\_all}.
++\end{proof}
++
++\subsection{From stacks to one tape}
++\begin{proposition}\label{prop:single}
++If \texttt{Fast} maps the word representing each bit string $x$ to
++$w_x$ with polynomial charge in $m=|x|$, a deterministic single-tape
++Turing machine computes $B(w_x)$ in polynomial time. It halts with
++the head at zero and every cell outside the output blank.
++\end{proposition}
++\begin{proof}
++Starting with the raw input bits, the stack program first constructs
++the list of bit leaves at cost at most $9m+7$. The final conversion
++to raw bits costs at most $6|w_x|+5$. If $D(m)$ bounds the intervening
++stack computation and $M(m)$ bounds $|w_x|$, a bound including the
++two sequencing dispatches is
++\[
++ T(m)=9m+D(m)+6M(m)+14.
++\]
++Both polynomials exist by Lemma~\ref{lem:stack} and the original charge
++bound. This includes the empty input.
++
++The stack control is finite. Enumerate each subprogram together with
++its pending instructions, appending the continuation of a sequence
++when entering its first part. The body of a loop returns to the same
++loop address. The enumeration is a recursion on syntax, so it is
++finite even for unbounded iteration. Induction on the stack derivation
++gives a trace of at most $T(m)$ transitions in this finite control.
++
++Use a two-way infinite tape. One cell stores a column of five possibly
++absent symbols and a marker bit. This is a fixed finite alphabet. All
++stack tops occupy column zero. With a total of $L$ stack symbols,
++column $L$ is empty, and once a column is empty all later columns are
++empty as well. A transition reads one cell, writes one cell and moves
++by $-1,0$ or $1$. At the origin the control reads the tops and selects
++the five operations. At each nonempty column it keeps the preceding
++and current columns in finite control, moves right to inspect the next
++column, goes back to write and advances again. A push uses the preceding
++symbol or the new one at zero, a pop uses the next symbol, and an
++unchanged track uses the current symbol. The first empty column is
++also updated to allow growth. A temporary marker at zero guides the
++return sweep and is erased. If the initial column is empty the update
++is completed there immediately.
++
++With $\ell$ originally nonempty columns the dispatch, forward sweep,
++last update and return take at most $4\ell+2\le4L+2$ transitions.
++The stacks start with $m$ symbols and grow by at most five per step.
++The total number of single-tape transitions is therefore at most
++\[
++ \boxed{T(m)\bigl(4(m+5T(m))+2\bigr).}
++\]
++The last control state has no outgoing transition. At this point the
++only occupied track contains precisely the raw output bits starting
++at zero. The simulation is proved in \texttt{Trace.simulation} and
++\texttt{standard\_of\_fast}.
++\end{proof}
++
++\subsection{The target languages}
++For a fixed dimension, format and choice of real or rational
++coefficients, accept a string if it describes a full-dimensional
++lattice-convex set with a relaxation meeting the encoded threshold.
++Require a duplicate-free point list for the underlying set. In the
++vertex and inequality formats require the exact vertex list or an
++irredundant description of its hull. Strings with no valid description
++are rejected. If two valid descriptions have the same bits, packet
++uniqueness fixes the threshold and the displayed rows. In each format
++these determine the hull, and intersecting it with the integer lattice
++recovers the same set. Consequently the target decision at a reduction
++output agrees with the decision for the constructed instance, even
++though the target language quantifies over possible descriptions.
++
++\begin{proof}[Proof of Theorem~\ref{thm:main}]
++Fix a language in NP and use the verifier of Proposition~\ref{prop:model}.
++The mask forces the input prefix and permits exactly the existential
++certificate suffixes. By the gate construction and Lemma~\ref{lem:run},
++acceptance is equivalent to feasibility of the network. By
++Lemma~\ref{lem:menu}, \eqref{eq:result} and the mismatch rule, this
++is equivalent to either threshold decision. Both minima are attained
++since a rational relaxation exists on every output. The vertex and
++facet programs produce exactly the same convex hull as the point list,
++and hence determine the same set by lattice convexity. Each encoding
++including its threshold has a fixed polynomial-time program with
++unary integers. Proposition~\ref{prop:single} implements each of these
++on bit strings. For every input $x$ the resulting string
++belongs to the chosen target language if and only if $x$ belongs to
++the source language. This proves the theorem.
++\end{proof}
++
++\section{Formal scope and reproduction}
++The final two theorems of \texttt{AHS20.lean} are in the namespace
++\texttt{AuditQ20.Representation}. The first, \texttt{strong\_all},
++handles all $k$. The second, \texttt{journal\_question20}, takes $k=0$.
++Both quantify over all languages in the uniform verifier model.
++They provide the three lists, their correctness on every input and a
++\texttt{Fast} witness for each encoding. No routing hypothesis remains.
++\texttt{CorrectH} gives strict witnesses upon deleting each row.
++\texttt{CorrectV} proves the vertex test and hull equality. The relaxation
++predicates range over all lattice points.
++
++In \texttt{TapeNP.lean}, the theorems \texttt{strong\_from\_tapes}
++and \texttt{journal\_from\_tapes} in \texttt{AuditQ20.Tape}
++give the same conclusions directly for polynomially clocked
++nondeterministic tape machines. The compiler in
++\texttt{SingleTape.lean} then proves the bit-string result. In
++\texttt{AuditQ20.Bit}, the theorem \texttt{all\_binary\_reductions}
++provides the three encodings for one family of instances, including
++their length bounds and the correctness of both decisions. The theorem
++\texttt{hard\_each} gives many-one hardness for every dimension $3+k$,
++format and coefficient choice. Its specialization
++\texttt{journal\_hardness} gives the rational case in dimension three.
++The formal definitions use a single two-way infinite tape for both
++the source class and the reduction machine. The discussion of other
++standard machine conventions in Proposition~\ref{prop:model} is
++background. The proof uses no translation hypothesis.
++
++The archive contains the geometric modules,
++\texttt{ProofExtensions.lean}, \texttt{Interior.lean}, checksums,
++compiler and checker receipts, and Lean 4.35.0 rebuild instructions.
++
++\subsection*{AI assistance}
++Anthropic Claude and Google Gemini assisted with exploration, tile
++design, formalization, numerical checks and writing in the first
++version. OpenAI Codex assisted with the revised construction, proofs
++and manuscript. The finite certificates use exact integer tests.
++Earlier external checks apply to their original sources.
++
++\begin{thebibliography}{9}
+ \bibitem{AHS2023}
+ G.~Averkov, C.~Hojny, and M.~Schymura,
+ \emph{Computational aspects of relaxation complexity: possibilities and limitations},
+-Math.\ Program.\ \textbf{197}(2) (2023), 1173--1200 (arXiv:2105.12509).
+-
+-\bibitem{AKW2026}
+-G.~Averkov, S.~Keil, and S.~Weltge,
+-\emph{The relaxation complexity of the standard simplex is logarithmic},
+-Math.\ Program.\ (2026), doi:10.1007/s10107-026-02440-3; arXiv:2606.11852.
+-
+-\bibitem{AverkovSchymura2022}
+-G.~Averkov and M.~Schymura,
+-\emph{Complexity of linear relaxations in integer programming},
+-Math.\ Program.\ \textbf{194}(1--2) (2022), 191--227.
+-
+-\bibitem{BiedlKant1998}
+-T.~C.~Biedl and G.~Kant,
+-\emph{A better heuristic for orthogonal graph drawings},
+-Comput.\ Geom.\ \textbf{9}(3) (1998), 159--180.
+-
+-\bibitem{Dahlhaus1994}
+-E.~Dahlhaus, D.~S.~Johnson, C.~H.~Papadimitriou, P.~D.~Seymour, and M.~Yannakakis,
+-\emph{The complexity of multiterminal cuts},
+-SIAM J.\ Comput.\ \textbf{23}(4) (1994), 864--894.
+-
+-\bibitem{Fellows1995}
+-M.~R.~Fellows, J.~Kratochv\'{\i}l, M.~Middendorf, and F.~Pfeiffer,
+-\emph{The complexity of induced minors and related problems},
+-Algorithmica \textbf{13}(3) (1995), 266--282.
+-
+-\bibitem{Guo2026}
+-G.~Guo,
+-\emph{Three-dimensional polyhedral separation on the unit sphere is NP-complete},
+-arXiv:2612.20401 (2026).
+-
+-\bibitem{KaibelWeltge2015}
+-V.~Kaibel and S.~Weltge,
+-\emph{Lower bounds on the sizes of integer programs without additional variables},
+-Math.\ Program.\ \textbf{154}(1--2) (2015), 407--425.
+-
+-\bibitem{Lichtenstein1982}
+-D.~Lichtenstein,
+-\emph{Planar formulae and their uses},
+-SIAM J.\ Comput.\ \textbf{11}(2) (1982), 329--343.
+-
+-\bibitem{Megiddo1988}
+-N.~Megiddo,
+-\emph{On the complexity of polyhedral separability},
+-Discrete Comput.\ Geom.\ \textbf{3}(4) (1988), 325--337.
+-
+-\bibitem{Tovey1984}
+-C.~A.~Tovey,
+-\emph{A simplified NP-complete satisfiability problem},
+-Discrete Appl.\ Math.\ \textbf{8}(1) (1984), 85--89.
+-
+-\bibitem{Valiant1981}
+-L.~G.~Valiant,
+-\emph{Universality considerations in VLSI circuits},
+-IEEE Trans.\ Comput.\ \textbf{C-30}(2) (1981), 135--140.
+-
++Math.\ Program.\ \textbf{197}(2) (2023), 1173--1200.
++Preprint \href{https://arxiv.org/abs/2105.12509}{arXiv:2105.12509}.
+ \end{thebibliography}
+-
+ \end{document}

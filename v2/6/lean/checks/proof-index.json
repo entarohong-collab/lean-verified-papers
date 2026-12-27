@@ -1,0 +1,1150 @@
+[
+  {
+    "file": "ProofExtensions.lean",
+    "line": 26,
+    "name": "AuditQ20.full_of_private",
+    "paper": "4",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 39,
+    "name": "AuditQ20.threshold",
+    "paper": "4",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 80,
+    "name": "AuditQ20.model_scope",
+    "paper": "4",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 123,
+    "name": "AuditQ20.blank_boundary",
+    "paper": "4",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 155,
+    "name": "AuditQ20.framed_threshold",
+    "paper": "4",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 342,
+    "name": "AuditQ20.routing_equivalence",
+    "paper": "4",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 398,
+    "name": "AuditQ20.routed_threshold",
+    "paper": "4",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 661,
+    "name": "AuditQ20.mask_equivalence",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 724,
+    "name": "AuditQ20.compiled_valid",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 734,
+    "name": "AuditQ20.raw_to_lattice",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 824,
+    "name": "AuditQ20.lift_span",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 842,
+    "name": "AuditQ20.output_valid",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 479,
+    "name": "AuditQ20.midMatch_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 501,
+    "name": "AuditQ20.pad_frame",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 509,
+    "name": "AuditQ20.pad_core",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 543,
+    "name": "AuditQ20.phi_bound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 554,
+    "name": "AuditQ20.lift_box",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 575,
+    "name": "AuditQ20.lift_size",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 600,
+    "name": "AuditQ20.padded_threshold",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 885,
+    "name": "AuditQ20.scan_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 905,
+    "name": "AuditQ20.search_spec",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 939,
+    "name": "AuditQ20.explicit_reduction",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1003,
+    "name": "AuditQ20.split_sat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1042,
+    "name": "AuditQ20.split_complete",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1054,
+    "name": "AuditQ20.split_cover",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1073,
+    "name": "AuditQ20.split_degrees",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1089,
+    "name": "AuditQ20.split_simple",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1112,
+    "name": "AuditQ20.triple_free",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1123,
+    "name": "AuditQ20.triple_sat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1170,
+    "name": "AuditQ20.named_cycle",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1202,
+    "name": "AuditQ20.split_arity",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1229,
+    "name": "AuditQ20.triple_arity",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1257,
+    "name": "AuditQ20.occurrence_form",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1269,
+    "name": "AuditQ20.occurrence_cover",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1288,
+    "name": "AuditQ20.occurrence_threshold",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 638,
+    "name": "AuditQ20.hit_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 768,
+    "name": "AuditQ20.relaxation_hull",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1327,
+    "name": "AuditC10.erase_inside",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1341,
+    "name": "AuditC10.hull_iff",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1404,
+    "name": "AuditC10.enclosed",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1414,
+    "name": "AuditC10.poly_of_latticeConvex",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1440,
+    "name": "AuditC10.finite_certificate",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1446,
+    "name": "AuditC10.local_eq",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1454,
+    "name": "AuditC10.positive_boxes",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1504,
+    "name": "AuditC10.exact_question",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1539,
+    "name": "AuditC10.convex_base0",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1552,
+    "name": "AuditC10.planar_test",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1584,
+    "name": "AuditC10.slice_certificate",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1632,
+    "name": "AuditC10.two_rows",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1802,
+    "name": "AuditC10.planar_finite",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1827,
+    "name": "AuditC10.slice_from_cost",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1856,
+    "name": "AuditC10.short_return",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1900,
+    "name": "AuditC10.bounded_observers",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1954,
+    "name": "AuditC10.interior_certificate",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1976,
+    "name": "AuditC10.interior_local",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1993,
+    "name": "AuditC10.omit_one",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2311,
+    "name": "AuditC10.pyramid_spans",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2372,
+    "name": "AuditC10.pyramid_certificate",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2404,
+    "name": "AuditC10.pyramid_local",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2408,
+    "name": "AuditC10.pyramid_image",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2429,
+    "name": "AuditC10.affine_half",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2445,
+    "name": "AuditC10.tetrahedron_planes",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2471,
+    "name": "AuditC10.tetrahedron_certificate",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2515,
+    "name": "AuditC10.four_vertices",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2549,
+    "name": "AuditC10.two_segments",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2580,
+    "name": "AuditC10.observer_iff",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2586,
+    "name": "AuditC10.observer_transport",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2598,
+    "name": "AuditC10.observer_slice",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2604,
+    "name": "AuditC10.on_one_plane",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2656,
+    "name": "AuditC10.planes_finite",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2688,
+    "name": "AuditC10.axis_observer",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2754,
+    "name": "AuditC10.from_finite_rest",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2782,
+    "name": "AuditC10.long_normal",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2806,
+    "name": "AuditC10.slab_certificate",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2842,
+    "name": "AuditC10.dimension_map",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2854,
+    "name": "AuditC10.convex_map",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2861,
+    "name": "AuditC10.witness_map",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2886,
+    "name": "AuditC10.obstruction",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2897,
+    "name": "AuditC10.obstruction_all_frames",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "Escape.lean",
+    "line": 13,
+    "name": "AuditC10.first_row_test",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "Escape.lean",
+    "line": 66,
+    "name": "AuditC10.fibre_bound",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "Escape.lean",
+    "line": 104,
+    "name": "AuditC10.double_triangle_finite",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 22,
+    "name": "AuditC10.continuous_circuit",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 25,
+    "name": "AuditC10.circuit_character",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 35,
+    "name": "AuditC10.circuit_integral_zero",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 41,
+    "name": "AuditC10.circle_integral_zero",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 51,
+    "name": "AuditC10.polynomial_average",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 78,
+    "name": "AuditC10.int_bound",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 83,
+    "name": "AuditC10.circuit_hits",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 139,
+    "name": "AuditC10.circle_difference",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 146,
+    "name": "AuditC10.real_hits",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 193,
+    "name": "AuditC10.body_pt",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 200,
+    "name": "AuditC10.cramer3",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 209,
+    "name": "AuditC10.body_interior",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 257,
+    "name": "AuditC10.large_component",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 271,
+    "name": "AuditC10.no_tube",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 336,
+    "name": "AuditC10.tube_open",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 346,
+    "name": "AuditC10.tube_convex",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 370,
+    "name": "AuditC10.tube_closure",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 390,
+    "name": "AuditC10.tube_sep",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 408,
+    "name": "AuditC10.cannot_escape_three",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 422,
+    "name": "AuditC10.avoid_one",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 440,
+    "name": "AuditC10.avoid_two",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 460,
+    "name": "AuditC10.linear_terms",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 467,
+    "name": "AuditC10.zero_slope",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 481,
+    "name": "AuditC10.first_sides",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 512,
+    "name": "AuditC10.planar_sides",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 596,
+    "name": "AuditC10.chain_eval",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 609,
+    "name": "AuditC10.narrow_back",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 616,
+    "name": "AuditC10.bezout_step",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 636,
+    "name": "AuditC10.level_one",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 653,
+    "name": "AuditC10.level_two",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 665,
+    "name": "AuditC10.below_strip",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 682,
+    "name": "AuditC10.const_fibre",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 699,
+    "name": "AuditC10.Tower.move",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 711,
+    "name": "AuditC10.Tower.planar",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 736,
+    "name": "AuditC10.EscapingSet.move",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 749,
+    "name": "AuditC10.EscapingSet.to_plane",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 766,
+    "name": "AuditC10.EscapingSet.to_tower",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 792,
+    "name": "AuditC10.mixed_triangle",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 824,
+    "name": "AuditC10.Tower.not_midpoint",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 864,
+    "name": "AuditC10.planar_row",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 895,
+    "name": "AuditC10.force_triangle",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 939,
+    "name": "AuditC10.Tower.origin_bad",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 954,
+    "name": "AuditC10.Tower.no_triangle",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 985,
+    "name": "AuditC10.Tower.no_high",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1003,
+    "name": "AuditC10.Tower.opposite",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1026,
+    "name": "AuditC10.Tower.no_long",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1054,
+    "name": "AuditC10.Tower.step_vertical",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1067,
+    "name": "AuditC10.Tower.step_horiz",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1077,
+    "name": "AuditC10.Tower.low",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1088,
+    "name": "AuditC10.Tower.row_sum",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1126,
+    "name": "AuditC10.Tower.unit_impossible",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1155,
+    "name": "AuditC10.align_xy",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1171,
+    "name": "AuditC10.Tower.false",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1190,
+    "name": "AuditC10.finitely_many_wide_observers",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1250,
+    "name": "AuditC10.Failed.move",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1254,
+    "name": "AuditC10.Failed.obs",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1265,
+    "name": "AuditC10.strip_is_flat",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1271,
+    "name": "AuditC10.Failed.first",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1289,
+    "name": "AuditC10.no_span",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1294,
+    "name": "AuditC10.full_changes_height",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1303,
+    "name": "AuditC10.Failed.two_zero",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1317,
+    "name": "AuditC10.Failed.axis_frame",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1348,
+    "name": "AuditC10.interval_in_segment",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1361,
+    "name": "AuditC10.fibre_interval",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1389,
+    "name": "AuditC10.Failed.to_axis",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1397,
+    "name": "AuditC10.AxisData.bounds",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1412,
+    "name": "AuditC10.AxisData.nonzero_spread",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1429,
+    "name": "AuditC10.row_segment",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1442,
+    "name": "AuditC10.AxisData.top_triangle",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1463,
+    "name": "AuditC10.backward_member",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1472,
+    "name": "AuditC10.image_reverse",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1484,
+    "name": "AuditC10.AxisData.no_prism",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1528,
+    "name": "AuditC10.AxisData.long",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1541,
+    "name": "AuditC10.reflected_top",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1551,
+    "name": "AuditC10.AxisData.transverse",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1593,
+    "name": "AuditC10.AxisData.cross",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1629,
+    "name": "AuditC10.Corners.level",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1654,
+    "name": "AuditC10.Corners.outer",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1678,
+    "name": "AuditC10.Corners.form",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1725,
+    "name": "AuditC10.no_failure",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1732,
+    "name": "AuditC10.conjecture10",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS10.lean",
+    "line": 1739,
+    "name": "AuditC10.conjecture10_local",
+    "paper": "6",
+    "already_in_first_addendum": false
+  }
+]

@@ -1,0 +1,3 @@
+'AuditQ20.integer_box_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditQ20.lift_double_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditQ20.explicit_interior' depends on axioms: [propext, Classical.choice, Quot.sound]

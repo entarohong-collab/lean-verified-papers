@@ -1,0 +1,89 @@
+{
+  "lean": "4.35.0",
+  "options": [
+    "-j",
+    "1",
+    "-DwarningAsError=true"
+  ],
+  "kinds": [
+    "closed",
+    "closed_with_rays",
+    "hybrid_complex_cone",
+    "hybrid_complex_proved",
+    "hybrid_complex_refutation",
+    "limit_closed",
+    "limit_witness",
+    "ode_sos_lyapunov_3d",
+    "poly_jordan_refutation",
+    "ray_refutation",
+    "sos_ellipsoid",
+    "sos_quadratic_cone",
+    "witness"
+  ],
+  "automatic": {
+    "files": [
+      "fixtures/00p.json",
+      "fixtures/04p.json",
+      "fixtures/05p.json",
+      "fixtures/06p.json",
+      "fixtures/24p.json",
+      "fixtures/25p.json",
+      "fixtures/26p.json",
+      "fixtures/64p.json"
+    ],
+    "answers": [
+      "REFUTED",
+      "REFUTED",
+      "EXACT_CRITERION",
+      "PROVED",
+      "PROVED",
+      "EXACT_CRITERION",
+      "PROVED_ODE_LIE_NONPOS",
+      "UNKNOWN"
+    ],
+    "elapsed_s": 69.25,
+    "rc": 0
+  },
+  "pairs": {
+    "elapsed_s": 64.022,
+    "rc": 0,
+    "tests": 65
+  },
+  "environment": "Windows, one Lean thread",
+  "VerifiedCore": {
+    "source_sha256": "945a1a68825489eff7fb072162aa2ce45960d74da8be5474717bfe8170c09bf0",
+    "compile_rc": 0,
+    "checker_rc": 0,
+    "compile_s": 189.6,
+    "compile_and_checker_s": 493.06,
+    "tested_olean_sha256": "ec4967a93ac2beeba184f22c63b78ce559c0938a674ac6f34cd8bec430595ab6"
+  },
+  "VerifiedProgram": {
+    "source_sha256": "417ed9cd208b6b166df474248ad743d9f13e2e3cff80111546e7e25996f8aa0e",
+    "compile_rc": 0,
+    "checker_rc": 0,
+    "compile_s": 88.66,
+    "compile_and_checker_s": 208.98,
+    "tested_olean_sha256": "19baadd1b0db031b4b2b1a96d524c66e7e628c9069ef7367d6920ae7fafde7d7"
+  },
+  "Main": {
+    "source_sha256": "2028846e0aec00faeff6760b28a36c4a66bafe9cf72f85e709cf315fc668a098",
+    "compile_rc": 0,
+    "checker_rc": 0,
+    "compile_s": 65.14,
+    "compile_and_checker_s": 181.05,
+    "tested_olean_sha256": "06442c75df13b1dd0281c2f6ced4752b0c4e1bee9231be3b85c839e9d815d9ca"
+  },
+  "Solve": {
+    "source_sha256": "11eab997ca8311fb96d404ab66c6d5f3921c84dc365f72a5bb35724bf6975fe9",
+    "compile_rc": 0,
+    "checker_rc": 0,
+    "compile_s": 64.22,
+    "compile_and_checker_s": 180.95,
+    "tested_olean_sha256": "acc4b2724dd8725092d5c5d2b641655fb47ce140b4f6113fc4bb83cb03eac417"
+  },
+  "PrintSolver": {
+    "compile_rc": 0,
+    "elapsed_s": 62.29
+  }
+}

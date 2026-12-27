@@ -1,0 +1,14 @@
+{
+  "4": {
+    "previous_sha": "b54e61f2e308b64bba680ea372f6ff8666aa81a5318861aeb4dc73ffa792e295",
+    "source_sha": "a775f79f9488a785365031e09d478c0439d4fbdacea0a9a05332ffc8f03136d5",
+    "pdf_sha": "9c116c3b8fef6f4e14409b2b2b88cccea98a133836b86a7f2b3e5967d62f00c5",
+    "pages": 16,
+    "tex_warnings": [],
+    "underfull": 0,
+    "short": [],
+    "outside": [],
+    "undef": [],
+    "review_start": 1
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "AuditC10.continuous_circuit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.circuit_character": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.circuit_integral_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.circle_integral_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.polynomial_average": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.int_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.circuit_hits": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.circle_difference": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.real_hits": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.body_pt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.cramer3": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.body_interior": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.large_component": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.no_tube": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.tube_open": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.tube_convex": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.tube_closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.tube_sep": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.cannot_escape_three": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.avoid_one": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.avoid_two": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.linear_terms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.zero_slope": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.first_sides": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.planar_sides": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.chain_eval": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditC10.narrow_back": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.bezout_step": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.level_one": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.level_two": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.below_strip": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.const_fibre": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Tower.move": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Tower.planar": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.EscapingSet.move": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.EscapingSet.to_plane": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.EscapingSet.to_tower": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.mixed_triangle": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Tower.not_midpoint": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.planar_row": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.force_triangle": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Tower.origin_bad": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Tower.no_triangle": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Tower.no_high": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Tower.opposite": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Tower.no_long": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Tower.step_vertical": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Tower.step_horiz": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Tower.low": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Tower.row_sum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Tower.unit_impossible": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.align_xy": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Tower.false": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.finitely_many_wide_observers": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Failed.move": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Failed.obs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.strip_is_flat": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Failed.first": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.no_span": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.full_changes_height": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Failed.two_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Failed.axis_frame": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.interval_in_segment": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.fibre_interval": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Failed.to_axis": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.AxisData.bounds": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.AxisData.nonzero_spread": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.row_segment": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.AxisData.top_triangle": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.backward_member": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.image_reverse": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.AxisData.no_prism": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.AxisData.long": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.reflected_top": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.AxisData.transverse": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.AxisData.cross": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Corners.level": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Corners.outer": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.Corners.form": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.no_failure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.conjecture10": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.conjecture10_local": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "AuditC10.first_row_test": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.fibre_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditC10.double_triangle_finite": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

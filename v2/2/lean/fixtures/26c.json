@@ -1,0 +1,1 @@
+{"kind":"ode_sos_lyapunov_3d","const_slack":"0","deg2_sos":[["3",["1","0","0"]],["3",["0","1","0"]],["2",["0","0","1"]]],"deg4_gram":["0","0","0","0","0","0"],"deg4_sos":[],"stage":"Stage 2c (Continuous-Time ODE SOS)","elapsed_ms":1.7}

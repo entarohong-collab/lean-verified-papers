@@ -1,0 +1,471 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\obs}{\operatorname{obs}}
+\newcommand{\rc}{\operatorname{rc}}
+\newcommand{\rcl}{\operatorname{rc}_{\mathrm{loc}}}
+\newcommand{\rcq}{\operatorname{rc}_{\Q}}
+\newcommand{\Dset}{\mathcal{D}}
+
+\title[Finite Certificates for 3D Relaxation Complexity]{Finite Certificates for Relaxation Complexity in Dimension Three:\\ Resolution of a Conjecture of Averkov, Hojny, and Schymura}
+
+\author{Jae-Hwa Hong}
+\address{Independent Researcher, Republic of Korea}
+\email{entarohong@gmail.com}
+\date{First version December 20, 2026\quad Revised December 21, 2026}
+
+\setlength{\emergencystretch}{4em}
+\tolerance=1500
+\begin{document}
+
+\begin{abstract}
+Let $X \subseteq \Z^d$ be a finite lattice-convex set. Its \emph{relaxation complexity} $\rc(X)$ is the minimum number of linear inequalities defining a polyhedron $P \subseteq \R^d$ with $P \cap \Z^d = X$, while its \emph{local relaxation complexity} $\rcl(X)$ is the supremum of $\rc(X, Y)$ over all finite exterior sets $Y \subseteq \Z^d \setminus X$. Averkov, Hojny, and Schymura (\emph{Math.\ Program.}\ 197(2):1173--1200, 2023) proved that $\rcl(X) \ge 4$ for every full-dimensional finite lattice-convex set $X \subseteq \Z^3$, showed that $\rcl(\Delta_d) \le \lceil d/2 \rceil + 2$ for every $d$, so that $\rcl(\Delta_4) \le 4 < 5 = \rc(\Delta_4)$, and conjectured (Conjecture~10) that in dimension three every full-dimensional finite lattice-convex set $X \subseteq \Z^3$ admits a finite certificate $Y \subseteq \Z^3 \setminus X$ with $\rc(X, Y) = \rc(X)$, i.e., $\rcl(X) = \rc(X)$.
+
+We prove this conjecture. Building on the structural analysis of Averkov and Schymura (2022), we handle the first five cases by finite observer sets, four-inequality relaxations together with $\rcl(X)\ge4$, or a finite witness on the planar base of a pyramid. The remaining case---width-one sets of type $(2,1)$ whose one-dimensional layers are all parallel---splits by the transverse lattice width $H = y_{\max} - y_{\min}$ of the two-dimensional layer. When $H = 1$, $X$ lies in $\Z \times \Delta_2$ and we construct an explicit four-facet global relaxation for each such full-dimensional prism, forcing $\rcl(X) = \rc(X) = 4$. When $H \ge 2$, the observers lie in $Y_0 \cup L_+ \cup L_-$ for a finite set $Y_0$ and two parallel lattice lines $L_\pm$; we prove that the two-dimensional layer necessarily contains a lattice point on an interior row $y_{\min} < y^\star < y_{\max}$, normalize the separating systems along the line direction, apply an elementary Fourier--Motzkin asymptotic recession theorem, and zero out the recession components of the two interior-row boundary facets to obtain a global relaxation using at most $k$ inequalities. A second proof replaces the structural classification by an argument using Fourier approximation on a torus and separation in the plane. The Lean~4.35 development proves the finite-certificate theorem and the equality of local and global relaxation complexity from the stated domain conditions alone.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a finite lattice-convex set $X \subseteq \Z^d$ (meaning $X = \conv(X) \cap \Z^d$), a \emph{relaxation} of $X$ is a polyhedron $P \subseteq \R^d$ satisfying $P \cap \Z^d = X$. The \emph{relaxation complexity} $\rc(X)$ is the minimum number of linear inequalities required to define a relaxation of $X$, and for any subset $Y \subseteq \Z^d$, $\rc(X, Y)$ denotes the minimum number of linear inequalities defining a polyhedron $P$ that contains $X$ and is disjoint from $Y\setminus X$. Thus $\rc(X,Y)=\rc(X,Y\setminus X)$ even when $Y$ intersects $X$. The \emph{local relaxation complexity} is
+\[
+\rcl(X) := \sup \{ \rc(X, Y) : Y \subseteq \Z^d \setminus X \text{ finite} \}.
+\]
+Averkov, Hojny, and Schymura~\cite{AHS2023} write $\operatorname{rc}_{\square}(X) := \max_{t \in \Z_{>0}} \rc(X, B_t)$ with $B_t := [-t,t]^d \cap \Z^d$; this is the same quantity, because $\rc(X,B_t)=\rc(X,B_t\setminus X)$, every finite $Y \subseteq \Z^d \setminus X$ lies in some $B_t$ and $\rc(X, Y)$ is monotone in $Y$. Clearly $\rcl(X) \le \rc(X)$ always holds, and equality $\rcl(X) = \rc(X)$ is equivalent to the existence of a single finite witness set $Y \subseteq \Z^d \setminus X$ certifying $\rc(X, Y) = \rc(X)$.
+
+In dimension $d = 2$, Weltge~\cite{Weltge2015} proved that every full-dimensional finite lattice-convex set $X \subseteq \Z^2$ has only finitely many \emph{observers}
+\[
+\obs(X) := \{ y \in \Z^d \setminus X : \conv(X \cup \{y\}) \cap \Z^d = X \cup \{y\} \},
+\]
+immediately giving $\rcl(X) = \rc(X, \obs(X)) = \rc(X)$. By contrast, in dimension $d \ge 4$, Averkov, Hojny, and Schymura~\cite[Theorem~11]{AHS2023} proved that the standard $d$-simplex $\Delta_d = \{0, e_1, \dots, e_d\}$ satisfies $\rcl(\Delta_d) \le \lceil d/2 \rceil + 2$, whereas $\rc(\Delta_4) = 5$~\cite{AS2022}; thus $\rcl(\Delta_4) \le 4 < 5 = \rc(\Delta_4)$, refuting a question of Weltge~\cite[Problem~12]{Weltge2015}.
+
+Dimension $d = 3$ stands at the exact threshold. Even in $\Z^3$, full-dimensional sets such as $\Delta_3$ have infinitely many observers, so the finite-observer argument alone cannot cover all cases. Nevertheless, Averkov, Hojny, and Schymura proved~\cite[Proposition~9]{AHS2023} that $\rcl(X) \ge 4$ for every full-dimensional finite lattice-convex set $X \subseteq \Z^3$, and formulated the following conjecture:
+
+\begin{theorem}[Resolution of Averkov--Hojny--Schymura {\cite[Conjecture~10]{AHS2023}}]
+\label{thm:main}
+Every full-dimensional finite lattice-convex set $X \subseteq \Z^3$ admits a finite set $Y \subseteq \Z^3 \setminus X$ such that $\rc(X) = \rc(X, Y)$. Equivalently, $\rcl(X) = \rc(X)$.
+\end{theorem}
+
+\noindent\textbf{Relation to the companion papers.}
+The first proof of Theorem~\ref{thm:main} uses the cited structural results. The formal proof supplies its own geometric reduction. Neither proof uses a result from either companion paper. Question~20 in the journal version of~\cite{AHS2023} concerns NP-hardness of computing $\rcq(X)$ in dimension three. The preprint \texttt{arXiv:2105.12509}, Question~19, asks this for every fixed $d\ge3$. The companion manuscript~\cite{Hong2026Q19} studies both real and rational relaxations. Question~24 in the journal version, numbered~21 in the preprint, concerns a dimension-dependent additive bound in terms of the hiding set bound~\cite{Hong2026Q21}. The present finite-certificate question is Conjecture~10 in both versions. These results do not decide journal Questions~21 and~22 concerning computability and finiteness of observer sets in higher dimensions.
+
+\subsection*{Overview of the Proof}
+Our proof combines the six-case structural observer classification of Averkov and Schymura~\cite[Section~6]{AS2022} with three new ingredients:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Case~6a (Triangular prisms in $\Z \times \Delta_2$, Section~\ref{sec:case6a}):} When a width-one set of type $(2,1)$ has transverse width $H = y_{\max} - y_{\min} = 1$ in its two-dimensional layer, a unimodular shear places $X \subseteq \Z \times \{(0,0),(0,1),(1,1)\}$ with lower endpoints at $0$ and upper endpoints $A, B, C \in \Z_{\ge 0}$ with $A\ge1$. We construct an explicit four-facet global relaxation $P_\varepsilon$ ($\varepsilon = \frac{1}{5(A+B+C+1)}$), proving $\rc(X) = 4 = \rcl(X)$.
+\item \textbf{Case~6b (Parallel-line local-to-global theorem, Section~\ref{sec:case6b}):} When $H = y_{\max} - y_{\min} \ge 2$, the lattice-width direction $u = (0,0,1)$ is, up to sign, the unique type-$(2,1)$ direction orthogonal to the line direction $e_1$, so $\obs(X) \subseteq Y_0 \cup (L_+ \cap \Z^3) \cup (L_- \cap \Z^3)$ for a finite set $Y_0$ and the two parallel lines $L_\pm = \{(x, \pm 1, 0) : x \in \R\}$. We prove by an explicit three-point convex combination that the two-dimensional layer $z = 1$ contains a lattice point on an interior row $y_{\min} < y^\star < y_{\max}$. Normalizing each facet's $x$-coefficient to $\varepsilon_j \in \{-1, 0, +1\}$, extracting a uniform combinatorial configuration via hereditary line classification and finite pigeonhole, and applying an elementary Fourier--Motzkin asymptotic recession lemma yields a base vector $v_0$ and recession direction $w$. The two interior-row boundary facets $j_R \in J_+$ and $j_L \in J_-$ must have nonnegative recession on the entire plane $z = 0$. Zeroing $w$ on $\{j_R, j_L\}$ and moving along $v(t) = v_0 + t w^\star$ for large $t > 0$ preserves all separations on $X$ and $Y_0$ while excluding all lattice points of both lines. A bounded gap can retain real points. On a line pushed to infinity we obtain an empty real section by pairing with $j_R$ or $j_L$.
+\item \textbf{Formal verification of auxiliary cases (Section~\ref{sec:other-cases}):} We record an explicit four-facet relaxation for the non-parallel type-$(2,1)$ family $X_{a,b}$~\cite[Lemma~6.6]{AS2022} across all parameter regimes, and we give an independent, SageMath-free Lean~4.35 proof of Proposition~9 ($\rcl(X) \ge 4$) via Cramer's rule and witness-certified refutation trees for all four classes of~\cite[Lemma~8]{AHS2023}.
+\end{enumerate}
+
+\section{Preliminaries and the Six-Case Structural Reduction}
+\label{sec:prelim}
+
+Let $X \subseteq \Z^3$ be a full-dimensional finite lattice-convex set. Its \emph{lattice width} in a direction $u \in \Z^3 \setminus \{0\}$ and its \emph{lattice width} are
+\[
+w(X, u) := \max_{x \in X} u^\top x - \min_{x \in X} u^\top x, \qquad w(X) := \min_{u \in \Z^3 \setminus \{0\}} w(X, u),
+\]
+and $\Dset_X = \{u \in \Z^3 \setminus \{0\} : w(X, u) = w(X)\}$ is the finite set of lattice-width directions. For $u \in \Dset_X$, let $H_u^+$ and $H_u^-$ denote the two parallel supporting lattice planes of $\conv(X)$ with outer normals $u$ and $-u$; we say $u$ has \emph{type $(i, j)$} if $\{\dim(X \cap H_u^+), \dim(X \cap H_u^-)\} = \{i, j\}$.
+
+\begin{proposition}[Observer sufficiency~{\cite[Proposition~4.3]{AS2022}}]
+\label{prop:obs-suff}
+Let $X \subseteq \Z^3$ be finite and lattice-convex, and let $P \subseteq \R^3$ be a polyhedron with $X \subseteq P$ and $P \cap \obs(X) = \emptyset$. Then $P \cap \Z^3 = X$. In particular, if $\obs(X)$ is finite, then $Y = \obs(X)$ satisfies $\rc(X, Y) = \rc(X)$.
+\end{proposition}
+
+\begin{proposition}[{\cite[Proposition~9]{AHS2023}}]
+\label{prop:prop9}
+Every full-dimensional finite lattice-convex set $X \subseteq \Z^3$ admits a finite set $Y \subseteq \Z^3 \setminus X$ such that no polyhedron with at most $3$ facets separates $X$ from $Y$. Consequently, $\rcl(X) \ge 4$, and whenever $\rc(X) \le 4$ one has $\rcl(X) = \rc(X) = 4$.
+\end{proposition}
+
+Using the structural analysis of Averkov and Schymura~\cite[Section~6]{AS2022}, every full-dimensional finite lattice-convex set $X \subseteq \Z^3$ falls into at least one of six cases:
+\begin{enumerate}[label=\textbf{Case~\arabic*:}]
+\item $w(X) \ge 2$ (then $\obs(X)$ is finite by~\cite[Theorem~4.7]{AS2022} since $w^\infty(3) = 1$).
+\item $w(X) = 1$ and every $u \in \Dset_X$ has type $(2,2)$ (then $\obs(X)$ is finite by~\cite[Lemma~6.4]{AS2022} and Weltge's 2D finite observer theorem).
+\item $w(X) = 1$ and some $u \in \Dset_X$ has type $(1,1)$ (then $\conv(X)$ is a tetrahedron, so $\rc(X) = 4$).
+\item $w(X) = 1$ and some $u \in \Dset_X$ has type $(2,0)$ (then $X$ is a lattice pyramid $(X' \times \{0\}) \cup \{x^\star\}$ over a 2D base $X' \subseteq \Z^2$).
+\item $w(X) = 1$, every $u \in \Dset_X$ has type $(2,1)$ or $(2,2)$, and there exist two linearly independent type-$(2,1)$ directions whose 1D faces are not parallel (then by~\cite[Lemma~6.5]{AS2022}, $X$ is unimodularly equivalent to $X_{a,b} = \{e_1, e_2, e_1 + e_2\} \cup \{k e_3 : a \le k \le b\}$ for $a \le b$, $(a,b) \ne (0,0)$).
+\item $w(X) = 1$, every $u \in \Dset_X$ has type $(2,1)$ or $(2,2)$, at least one $u \in \Dset_X$ has type $(2,1)$, and all 1D faces of type-$(2,1)$ directions are parallel to a common primitive lattice vector.
+\end{enumerate}
+
+To see that this list is exhaustive, first observe that the set of minimizing directions is finite. Choose three independent differences of points of $X$. Their scalar products with any width direction are integers bounded in absolute value by $w(X)$ and determine the direction uniquely. Each minimizing direction is primitive, since division by any common factor would lower the positive width. At width one the lattice points occupy just two levels. The affine dimension of their union is at most the sum of the two layer dimensions plus one. As each layer has dimension at most two, the unordered possibilities are $(1,1)$, $(2,0)$, $(2,1)$ and $(2,2)$. Two segments in Case~3 have four endpoints spanning dimension three. A point and a polygon in Case~4 give a height-one pyramid. If neither occurs and a type-$(2,1)$ direction exists, either two of the segment directions are nonparallel or they are all parallel. Opposite choices of the same normal have the same segment, so two nonparallel segments indeed give independent normals.
+
+A primitive normal extends to an integral dual basis, and translation and a choice of sign give levels $0,1$ in the resulting coordinates. In Case~6 extend the primitive direction of the lower segment to a basis of the kernel of that normal and translate its lower endpoint to the origin. This puts the segment on the first coordinate axis. The change of coordinates and its inverse preserve lattice points and carry each separating inequality to one inequality. They preserve the finite-witness property as well. For an alternative proof of the supporting-plane assertion in Cases~1, 2 and~6, see Lemma~\ref{lem:escape} below. The same supplement derives the normal form in Case~5.
+
+\section{Resolution of Cases 1--5}
+\label{sec:other-cases}
+
+Cases~1 and~2 follow immediately from Proposition~\ref{prop:obs-suff} with $Y = \obs(X)$, and Case~3 follows immediately from Proposition~\ref{prop:prop9} since $\conv(X)$ has $4$ facets.
+
+For Case~4, up to unimodular equivalence $X = (X' \times \{0\}) \cup \{x^\star\}$ with $x^\star_3 = 1$ and $\dim(X') = 2$. If $\rc_2(X') = 3$, take a rational three-facet relaxation $P'$ of $X'$. Such a choice is possible by the planar equality of real and rational relaxation complexity~\cite{Weltge2015,AS2022}. It is bounded, since any nonzero rational recession direction could be scaled to an integral vector and iterated from a point of $X'$. Thus $P'$ is a triangle. The only integer levels in its pyramid are the base and the apex, giving the four-facet relaxation $\conv((P' \times \{0\}) \cup \{x^\star\})$, so $\rcl(X) = \rc(X) = 4$ by Proposition~\ref{prop:prop9}. If $\rc_2(X') \ge 4$, then $\rc(X) = \rc_2(X')$ by~\cite[Lemma~6.3]{AS2022}; letting $Y = \obs_2(X') \times \{0\}$ (finite by Weltge's theorem~\cite{Weltge2015}), any $k$-facet polyhedron $P \subseteq \R^3$ separating $X$ from $Y$ restricts on $\{z = 0\}$ to a 2D relaxation of $X'$ with at most $k$ facets, so $k \ge \rc_2(X') = \rc(X)$ and hence $\rc(X, Y) = \rc(X)$.
+
+To relate this restriction argument to the formal definitions, restrict each inequality to $z=0$ by dropping its $z$ coefficient. Conversely every planar list extends with zero $z$ coefficients. The minimum length of lists working on that plane is therefore $\rc_2(X')$. A planar observer in the sense of the three-dimensional base set is exactly a planar observer of $X'$ lifted to height zero, since the entire hull lies in that plane. To use ambient observer sufficiency one may temporarily intersect with $z\le0$ and $-z\le0$. These two inequalities discard all off-plane observers and are removed upon restriction. They do not contribute to the planar count. This is the content of the supplementary planar test and slice certificate.
+
+For Case~5, Averkov and Schymura~\cite[Lemma~6.6]{AS2022} proved that $\rc(X_{a,b}) = 4$ for all $a \le b$ with $(a,b) \ne (0,0)$. For completeness of our Lean formalization, we record below an explicit algebraic four-facet relaxation covering all parameter regimes ($0 = a < b$, $0 < a = b$, $0 < a < b$, and $a < 0 < b$; the remaining regimes follow by $z \mapsto -z$).
+
+\begin{lemma}[Explicit $4$-facet relaxation for $X_{a,b}$; cf.~{\cite[Lemma~6.6]{AS2022}}]
+\label{lem:xab}
+For all integers $a \le b$ with $(a,b) \ne (0,0)$, $\rc(X_{a,b}) = 4$.
+\end{lemma}
+
+\begin{proof}
+By unimodular reflection $z \mapsto -z$ when $b \le 0$, we assume $b > 0$.
+\begin{itemize}
+\item If $a = 0 < b$: the four inequalities $x + y + \frac{2}{b} z \le 2$, $-3x + y + \frac{1}{b} z \le 1$, $x - 3y + \frac{1}{b} z \le 1$, and $-z \le 0$ define a relaxation of $X_{0,b}$. Put $u=z/b\ge0$. From $3x\ge y+u-1$ and $3y\ge x+u-1$ we get $8x,8y\ge4u-4$, so integral $x,y$ are nonnegative. Then $x+y+2u\le2$ gives $u\le1$. For $u=0$ the second and third inequalities exclude $(0,2)$ and $(2,0)$. For $u>0$ one has $x+y<2$, and either unit vector violates one of those same inequalities. Thus only the column $(0,0)$ remains at positive levels. Substitution verifies every required point.
+\item If $0 < a = b$: the four inequalities $-z \le 0$, $ax + z \le a$, $ay + z \le a$, and $-ax - ay - z \le -a$ define $\conv(X_{a,a})$. Indeed at $u=z/a\ge0$ they read $x,y\le1-u$ and $x+y\ge1-u$. They force $u\le1$ and the section is the base triangle scaled by $1-u$. At $0<u<1$ integral $x,y$ would be nonpositive with positive sum. The end sections give exactly the three base points and the apex.
+\item If $0 < a < b$: set $s := \frac{b - a}{2(a + b)} \in (0, \frac{1}{2})$, $t := \frac{s a}{(1+s)b - a} \in (0, \frac{1}{2})$, and $c := \frac{2(s+t)}{(1+s)b} > 0$, so that $c a = 2t$. Consider the four inequalities
+\[
+x + \frac{z}{b} \le 1, \qquad y + \frac{z}{b} \le 1, \qquad x + y + c z \ge 2t, \qquad z \ge 0.
+\]
+Clearly every point of $X_{a,b}$ satisfies all four inequalities (since $2t < 1$ for all $0 < a < b$). Conversely, for any $(x,y,z) \in \Z^3$ in this polyhedron, $z \ge 0$ gives $x \le 1$ and $y \le 1$. Writing $u = z/b \ge 0$, if $cb \le 1$ then $x \ge 2t - y - (cb)u \ge 2t - 1 > -1$. If $cb > 1$, note that $1 + t - cb = \frac{(1-s)(1-t)}{1+s} > 0$, whence $2 - cb > 0$ and $2t - cb > -(2 - cb)$; adding $(cb - 1)(x + u \le 1)$ and $(y + u \le 1)$ to $-(x + y + (cb)u) \le -2t$ yields $(2 - cb) x \ge 2t - cb > -(2 - cb)$, so again $x > -1$. Symmetrically $y > -1$, forcing $(x,y) \in \{0,1\}^2$. For $(x,y) \in \{(1,0),(0,1),(1,1)\}$ the first two inequalities force $z = 0$; for $(x,y) = (0,0)$ the first two give $z\le b$ and the third gives $z\ge a$ because $ca=2t$.
+\item If $a < 0 < b$: set $D := b - a \ge 2$ and $\varepsilon := \frac{1}{4 D^2 + 8}$. Consider the four inequalities
+\[
+x - \varepsilon y \le 1 - \frac{z}{b}, \quad -(x - \varepsilon y) \le \varepsilon\Bigl(1 - \frac{z}{b}\Bigr), \quad -\varepsilon x + y \le 1 - \frac{z}{a}, \quad -(-\varepsilon x + y) \le \varepsilon\Bigl(1 - \frac{z}{a}\Bigr).
+\]
+Every point of $X_{a,b}$ satisfies all four. Conversely, adding the first two gives $u := 1 - z/b \ge 0$ ($z \le b$), and adding the last two gives $v := 1 - z/a \ge 0$ ($z \ge a$). Both $u, v \le D$, so $\varepsilon u, \varepsilon v, \varepsilon^2 < \frac{1}{4D}$. Eliminating $y$ and $x$ yields $(1 - \varepsilon^2) x \ge -\varepsilon u - \varepsilon^2 v > -(1 - \varepsilon^2)$ and similarly $y > -1$, so $x, y \ge 0$. If $z = 0$ then $u = v = 1$ gives $x,y\le1/(1-\varepsilon)<2$, hence $x,y\le1$ by integrality. If $z \le -1$ then $v \le 1 - 1/D$, so $(1-\varepsilon^2)y \le v + \varepsilon u < 1 - \frac{3}{4D} < 1 - \varepsilon^2$, forcing $y = 0$, and then $-\varepsilon x \ge -\varepsilon v$ gives $x \le v < 1$, forcing $x = 0$. Symmetrically, $z \ge 1$ forces $x = y = 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+Combining Lemma~\ref{lem:xab} with Proposition~\ref{prop:prop9} gives $\rcl(X) = \rc(X) = 4$ in Case~5.
+
+\section{Case 6a: Explicit Four-Facet Relaxation for Prisms in \texorpdfstring{$\Z \times \Delta_2$}{Z times Delta 2}}
+\label{sec:case6a}
+
+Now assume $X \subseteq \Z^3$ lies in Case~6. Fix a type-$(2,1)$ lattice-width direction $u \in \Dset_X$. After a unimodular transformation, $X \subseteq \Z^2 \times \{0, 1\}$, the slice $X_0 := \{ (x, y) \in \Z^2 : (x, y, 0) \in X \}$ is a one-dimensional lattice segment along $e_1$ lying on $y = 0$, and the slice $X_1 := \{ (x, y) \in \Z^2 : (x, y, 1) \in X \}$ is two-dimensional. Let
+\[
+y_{\min} := \min_{(x,y) \in X_1} y, \qquad y_{\max} := \max_{(x,y) \in X_1} y, \qquad H := y_{\max} - y_{\min} \ge 1.
+\]
+We split Case~6 according to whether $H = 1$ (Case~6a) or $H \ge 2$ (Case~6b).
+
+If $H = 1$, applying the unimodular shear $(x, y, z) \mapsto (x, y - y_{\min} z, z)$ maps the $(y, z)$-projection of $X$ onto $\Delta_2 = \{(0,0), (0,1), (1,1)\}$. Because $X$ is lattice-convex, each of the three columns along $e_1$ is a non-empty integer interval $[a_1, a_2]$, $[b_1, b_2]$, $[c_1, c_2]$. Applying a second unimodular shear $x \mapsto x - a_1 - (b_1 - a_1) z - (c_1 - b_1) y$ normalizes the lower endpoints to $0$ and the upper endpoints to $A, B, C \in \Z_{\ge 0}$.
+
+\begin{theorem}[Case~6a]
+\label{thm:case6a}
+Let $A, B, C \in \Z_{\ge 0}$ and let
+\[
+X = \Bigl(\bigl([0, A] \times \{(0,0)\}\bigr) \cup \bigl([0, B] \times \{(0,1)\}\bigr) \cup \bigl([0, C] \times \{(1,1)\}\bigr)\Bigr) \cap \Z^3.
+\]
+Setting $U(y, z) := A + (B - A) z + (C - B) y$ and $\varepsilon := \frac{1}{5(A + B + C + 1)}$, the four-facet polyhedron
+\[
+P_\varepsilon := \bigl\{ (x, y, z) \in \R^3 : y - \varepsilon(x - U(y,z)) \ge 0,\ (z - y) - \varepsilon(x - U(y,z)) \ge 0,\ z \le 1,\ x \ge 0 \bigr\}
+\]
+satisfies $P_\varepsilon \cap \Z^3 = X$. If $A+B+C>0$, then $\rcl(X) = \rc(X) = 4$.
+\end{theorem}
+
+\begin{proof}
+For every $(x, y, z) \in X$, we have $(y, z) \in \Delta_2$ and $0 \le x \le U(y, z)$, so all four inequalities hold. Conversely, let $(x, y, z) \in P_\varepsilon \cap \Z^3$. Immediately $x \ge 0$ and $z \le 1$. Since $\varepsilon |C - B| < 1/5$, the weights $w_1 = 1 - \varepsilon(C - B) > 4/5$ and $w_2 = 1 + \varepsilon(C - B) > 4/5$ are positive. Taking the combination $w_1 \cdot [y - \varepsilon(x - U)] + w_2 \cdot [(z - y) - \varepsilon(x - U)] \ge 0$ eliminates $y$ identically and yields
+\[
+\bigl(1 + \varepsilon(C + B - 2A)\bigr) z + 2 \varepsilon A \ge 2 \varepsilon x \ge 0.
+\]
+Because $1 + \varepsilon(C + B - 2A) > 3/5$ and $2 \varepsilon A < 2/5$, any integer $z \le -1$ makes the left-hand side strictly negative; hence $z \in \{0, 1\}$. For $z \in \{0, 1\}$, the first inequality gives $(1 + \varepsilon(C - B)) y \ge -\varepsilon(A + (B-A)z) > -1/5$, ruling out $y \le -1$, while the second gives $(1 - \varepsilon(C - B))(z - y) \ge -\varepsilon(A + (C-A)z) > -1/5$, ruling out $z - y \le -1$. Hence $(y, z) \in \{(0,0), (0,1), (1,1)\}$, where the first two inequalities immediately enforce $x \le U(y, z)$. Thus $P_\varepsilon \cap \Z^3 = X$. When $A+B+C>0$, the three lower endpoints span the plane $x=0$ and a column contains a point off that plane. Thus $X$ is full-dimensional, so Proposition~\ref{prop:prop9} gives $\rcl(X)=\rc(X)=4$. In Case~6a the segment on $z=0$ already gives $A\ge1$.
+\end{proof}
+
+\noindent\emph{Why the dimension condition is needed.}
+If $A=B=C=0$, the three-point set has $\rcl(X)=3$. For any finite exterior set $Y$, take an integer $M>1+\max(\{0\}\cup\{|y|:(x,y,z)\in Y\})$. The three inequalities $0\le y+Mx\le z\le1$ contain $X$ and exclude $Y$. Indeed $|y+Mx|>1$ on points of $Y$ with $x\ne0$, and the integer solutions on $x=0$ belong to $X$. For the matching lower bound use coordinates $(u,v)=(y,z-y)$ on $x=0$. The three exterior points $(-1,1),(1,-1),(1,1)$ have all their pairwise midpoints in $X$. Each valid halfspace can exclude at most one of them. The supplement \texttt{Triangle.lean} checks the exact local value using the same lattice-box definition as the archived development.
+
+\section{Case 6b: The Parallel-Line Local-to-Global Theorem}
+\label{sec:case6b}
+
+Now assume $H = y_{\max} - y_{\min} \ge 2$. First observe that any type-$(2,1)$ width-one direction $u' \in \Dset_X$ has its 1D face parallel to $e_1$, so $u' = (0, a, b)$ for primitive $(a, b) \in \Z^2$. On $z = 1$, $a y + b$ varies by $|a| H \le w(X, u') = 1$, forcing $a = 0$ and $u' = \pm (0, 0, 1)$. By the supporting-plane result of Averkov and Schymura~\cite[Lemma~6.4]{AS2022} and the slice argument below, there exists a finite exterior set $Y_0 \subseteq \Z^3 \setminus X$ such that
+\[
+\obs(X) \subseteq Y_0 \cup (L_+ \cap \Z^3) \cup (L_- \cap \Z^3),
+\qquad L_\pm := \{ (x, \pm 1, 0) : x \in \R \}.
+\]
+Here is the reduction from the supporting planes in the cited lemma to the two lines. An observer on a supporting plane must also be an observer for the lattice slice there, by intersecting its convex hull with that plane. A two-dimensional slice has only finitely many planar observers~\cite{Weltge2015}. There are finitely many width directions. On the remaining plane $z=0$ the slice is an integral segment on $y=0$ of length at least one. Collinear observers can only be the two adjacent endpoints outside that segment. An exterior point at $|y|=m\ge2$ forms a triangle with a unit subsegment. At $y=\operatorname{sgn}(y)$ this triangle has an interval of length $(m-1)/m$ with endpoints in $m^{-1}\Z$, which contains an integer. This produces an additional lattice point, excluding that observer. Absorb the finitely many exceptions into $Y_0$.
+
+We next establish two elementary structural lemmas.
+
+\begin{lemma}[Interior-row lattice point]
+\label{lem:interior-row}
+Let $X_1 \subseteq \Z^2$ be a finite two-dimensional lattice-convex set with $y_{\max} - y_{\min} \ge 2$. Then there exists a lattice point $(x^\star, y^\star) \in X_1$ with $y_{\min} < y^\star < y_{\max}$.
+\end{lemma}
+
+\begin{proof}
+If no point of $X_1$ lies strictly between $y_{\min}$ and $y_{\max}$, then since $\dim(X_1) = 2$, one of the two boundary lines (without loss of generality $y = y_{\min}$) contains two distinct points $(a, y_{\min})$ and $(a', y_{\min})$ with $a < a'$, hence by lattice-convexity also $(a + 1, y_{\min}) \in X_1$, while the opposite line contains some $(b, y_{\max}) \in X_1$. Write $b - a = q H + r$ with $H = y_{\max} - y_{\min} \ge 2$ and $0 \le r < H$. If $r = 0$, then
+\[
+(a + q, y_{\min} + 1) = \frac{H - 1}{H} (a, y_{\min}) + \frac{1}{H} (b, y_{\max}) \in \conv(X_1) \cap \Z^2 = X_1.
+\]
+If $1 \le r \le H - 1$, then
+\[
+(a + q + 1, y_{\min} + 1) = \frac{r - 1}{H} (a, y_{\min}) + \frac{H - r}{H} (a + 1, y_{\min}) + \frac{1}{H} (b, y_{\max}) \in \conv(X_1) \cap \Z^2 = X_1.
+\]
+In either case $y^\star = y_{\min} + 1$ satisfies $y_{\min} < y^\star < y_{\max}$.
+\end{proof}
+
+\begin{lemma}[Recession by elimination]
+\label{lem:fm-recession}
+Let $D \in \N$, let $a_1, \dots, a_m, \ell_1, \dots, \ell_r \in \R^D$, and let $c_1, \dots, c_m \in \R$. Suppose that for every $M \in \R$, there exists $v \in \R^D$ satisfying $a_i^\top v \ge c_i$ for all $i \in [m]$ and $\ell_j^\top v \ge M$ for all $j \in [r]$. Then there exists $w \in \R^D$ satisfying $a_i^\top w \ge 0$ for all $i \in [m]$ and $\ell_j^\top w \ge 1$ for all $j \in [r]$.
+\end{lemma}
+
+\begin{proof}
+More generally, allow positive weights $\mu_j > 0$ and offsets $e_j \in \R$ with $\ell_j^\top v \ge \mu_j M + e_j$ and target $\ell_j^\top w \ge \mu_j$. We induct on $D$. For $D = 0$, feasibility for large $M$ forces $r = 0$, so $w = ()$ works trivially. For $D + 1$, write $v = (v_0, v')$ and partition both lists by the sign of the leading coordinate ($> 0$, $< 0$, $= 0$). Eliminating $v_0$ via all positive-negative pairs preserves feasibility for all $M \in \R$ with nonnegative combined weights. A pair of two fixed bounds has weight zero and remains a fixed constraint. Every pair involving a growing bound has positive weight, since the elimination multipliers are positive. Keep the zero-leading-coordinate constraints in their respective lists. By the induction hypothesis, the eliminated $D$-dimensional system admits a homogeneous solution $w' \in \R^D$ satisfying every pairwise lower-vs.-upper bound on $w_0$, so choosing $w_0$ between the finite maxima of the lower bounds and minima of the upper bounds (using the single available endpoint if one side is absent, or zero if both are absent) yields $w = (w_0, w')$.
+\end{proof}
+
+\begin{theorem}[Case~6b: Parallel-line local-to-global theorem]
+\label{thm:case6b}
+Let $X \subseteq \Z^3$ be a finite lattice-convex set in Case~6b with $(x_0, 0, 0) \in X$, $L_\pm \cap X = \emptyset$, $\obs(X) \subseteq Y_0 \cup (L_+ \cap \Z^3) \cup (L_- \cap \Z^3)$ for finite $Y_0 \subseteq \Z^3 \setminus X$, and $H = y_{\max} - y_{\min} \ge 2$ on $z = 1$. Then for every $k \in \N$, if every finite exterior set $Y \subseteq \Z^3 \setminus X$ can be separated from $X$ by $k$ linear inequalities, then $X$ admits a global relaxation described by at most $k$ inequalities. Consequently, $\rcl(X) = \rc(X)$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:interior-row}, choose an interior row $y_{\min} < y^\star < y_{\max}$ meeting $X_1$, and let $x_R := \max\{x : (x, y^\star, 1) \in X\}$ and $x_L := \min\{x : (x, y^\star, 1) \in X\}$. Then $q_R := (x_R + 1, y^\star, 1) \notin X$ and $q_L := (x_L - 1, y^\star, 1) \notin X$.
+
+For each $N \in \N$, let $Y_N := Y_0 \cup \{q_R, q_L\} \cup \{(x, \pm 1, 0) : |x| \le N\}$, and choose a polyhedron $P^{(N)}$ separating $X$ from $Y_N$ by at most $k$ inequalities. Pad shorter lists with $0\le1$. Below, facet indices refer to rows, which may be redundant. Dividing each row $j\in[k]$ by $|a_{j,1}^{(N)}|$ whenever $a_{j,1}^{(N)} \ne 0$, we write row $j$ as
+\[
+\varepsilon_j^{(N)} x \le g_j^{(N)}(y, z) := b_j^{(N)} - \beta_j^{(N)} y - \gamma_j^{(N)} z,
+\qquad \varepsilon_j^{(N)} \in \{-1, 0, +1\}.
+\]
+We thin the index set $\N$ twice (once for $L_+$ and once for $L_-$) to an unbounded subset $S \subseteq \N$ on which each line $L_s$ ($s \in \{+1, -1\}$) exhibits a single hereditary mode. Indeed, pass first to empty sections if they occur infinitely often. Otherwise choose a real point of each remaining section and examine the integer parts of its first coordinate. A constant subsequence gives a bounded gap once $N$ contains both endpoints in its test interval. If there is no constant subsequence, pass to a subsequence tending to $+\infty$ or $-\infty$. These properties persist under further thinning. The possible modes are as follows.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Empty}: $P^{(N)} \cap L_s = \emptyset$ for all $N \in S$. By 1D Helly separation, either some $j$ has $\varepsilon_j = 0$ and $g_j(s, 0) < 0$, or some pair $(j_1, j_2)$ has $\varepsilon_{j_1} = +1$, $\varepsilon_{j_2} = -1$, and $g_{j_1}(s, 0) + g_{j_2}(s, 0) < 0$.
+\item \emph{Bounded gap $n_0 \in \Z$}: for all $N \in S$, $P^{(N)} \cap L_s$ contains a point $t \in (n_0, n_0 + 1)$ and misses both $(n_0, s, 0)$ and $(n_0 + 1, s, 0)$. The facets $j_{\mathrm{lo}}, j_{\mathrm{hi}}$ separating $(n_0, s, 0)$ and $(n_0 + 1, s, 0)$ satisfy $\varepsilon_{j_{\mathrm{lo}}} = -1$, $g_{j_{\mathrm{lo}}}(s, 0) < -n_0$, and $\varepsilon_{j_{\mathrm{hi}}} = +1$, $g_{j_{\mathrm{hi}}}(s, 0) < n_0 + 1$.
+\item \emph{Pushed right}: for every $B \in \N$, for all sufficiently large $N \in S$, $P^{(N)} \cap L_s$ contains a point $t > B$ and misses $(B, s, 0)$, so some facet $j$ has $\varepsilon_j = -1$ and $g_j(s, 0) < -B$.
+\item \emph{Pushed left}: for every $B \in \N$, for all sufficiently large $N \in S$, $P^{(N)} \cap L_s$ contains a point $t < -B$ and misses $(-B, s, 0)$, so some facet $j$ has $\varepsilon_j = +1$ and $g_j(s, 0) < -B$.
+\end{enumerate}
+
+Since the sign pattern $\varepsilon \in \{-1, 0, +1\}^k$, the separating facet map $\sigma : Y_0 \to [k]$, the interior-row separating facets $j_R, j_L \in [k]$ for $q_R, q_L$, and the per-line combinatorial witnesses range over a finite set, finite pigeonhole over $B \in \N$ freezes a single combinatorial configuration $(\varepsilon, \sigma, j_R, j_L, \mathrm{lw}_+, \mathrm{lw}_-)$ realized by vectors $v^{(B)} = (\beta^{(B)}, \gamma^{(B)}, b^{(B)}) \in \R^{3k}$ for arbitrarily large $B \in \N$. For each $B$ we first choose a single sufficiently large $N\in S$ for both lines, so that all the witnesses belong to the same separating system. Write $J_+,J_-,J_0$ for the indices with frozen sign $+1,-1,0$, respectively.
+
+Fix one base solution $v_0 := v^{(B_0)}$. Every constraint on $X$, $Y_0$, $\{q_R, q_L\}$, and empty/gap lines is a fixed linear inequality in $v \in \R^{3k}$, while every pushed-right/pushed-left constraint has the form $-g_j(s, 0) > B$. Relax the strict inequalities only for the purpose of finding a direction. Arbitrarily large $B$ give feasibility for every real threshold by monotonicity. The base solution retains its strict inequalities. By Lemma~\ref{lem:fm-recession}, there exists a recession vector $w = (\tilde{\beta}, \tilde{\gamma}, \tilde{b}) \in \R^{3k}$ whose affine functions $h_j(y, z) := \tilde{b}_j - \tilde{\beta}_j y - \tilde{\gamma}_j z$ satisfy:
+\begin{itemize}
+\item $h_j(y, z) \ge 0$ for all $(x, y, z) \in X$ and all $j \in [k]$;
+\item $h_{\sigma(q)}(q_2, q_3) \le 0$ for all $q \in Y_0$, and $h_{j_R}(y^\star, 1) \le 0$, $h_{j_L}(y^\star, 1) \le 0$;
+\item for empty/gap lines, the corresponding linear combination of $h_j(s, 0)$ is $\le 0$;
+\item for pushed-right/pushed-left lines with witness $j$, $h_j(s, 0) \le -1$.
+\end{itemize}
+
+Now inspect the two interior-row facets $j_R$ and $j_L$. Because $(x_R, y^\star, 1) \in X$ and $(x_R + 1, y^\star, 1)$ is separated by $j_R$ at $v_0$, we have $\varepsilon_{j_R} x_R \le g_{0, j_R}(y^\star, 1) < \varepsilon_{j_R}(x_R + 1)$, forcing $\varepsilon_{j_R} = +1$. Symmetrically, $\varepsilon_{j_L} = -1$. Moreover, $h_{j_R}(y^\star, 1) \ge 0$ (since $(x_R, y^\star, 1) \in X$) and $h_{j_R}(y^\star, 1) \le 0$ (from $q_R$), so $h_{j_R}(y^\star, 1) = 0$. Since $h_{j_R}(\cdot, 1)$ is affine, nonnegative at $y_{\min}$ and $y_{\max}$, and vanishes at the strict interior point $y^\star \in (y_{\min}, y_{\max})$, we get $\tilde{\beta}_{j_R} = 0$. Combined with $h_{j_R}(0, 0) = \tilde{b}_{j_R} \ge 0$ (since $(x_0, 0, 0) \in X$), this yields
+\[
+h_{j_R}(y, 0) = \tilde{b}_{j_R} \ge 0 \qquad \text{and symmetrically} \qquad h_{j_L}(y, 0) = \tilde{b}_{j_L} \ge 0 \qquad \forall y \in \R.
+\]
+
+Finally, define the modified recession vector $w^\star \in \R^{3k}$ by zeroing out the components of facets $j_R$ and $j_L$ ($w^\star_j := 0$ for $j \in \{j_R, j_L\}$, and $w^\star_j := w_j$ otherwise), and set $v(t) := v_0 + t w^\star$ for a sufficiently large $t > 0$ (explicitly $t = 1 + \sum_{j=1}^k (|g_{0,j}(1,0)| + |g_{0,j}(-1,0)|)$). Let $P^\star$ be the polyhedron with the $k$ rows defined by $(\varepsilon, v(t))$:
+\begin{enumerate}
+\item On $X$ and $Y_0$: since $h_j^\star \ge 0$ on $X$ and $h_{\sigma(q)}^\star \le 0$ on $Y_0$, $P^\star$ contains $X$ and misses every $q \in Y_0$.
+\item On any empty line $L_s$: if witnessed by $j \in J_0$, $j \notin \{j_R, j_L\}$ and $h_j(s,0) \le 0$; if witnessed by a pair $(j_1, j_2)$, because $h_{j_R}(s,0), h_{j_L}(s,0) \ge 0$, zeroing either component can only decrease $h_{j_1}(s,0) + h_{j_2}(s,0) \le 0$, so $P^\star \cap L_s = \emptyset$.
+\item On any gap line $L_s$: $j_{\mathrm{lo}} \in J_-$ strictly separates $(n_0, s, 0)$ (hence all $x \le n_0$) and $j_{\mathrm{hi}} \in J_+$ strictly separates $(n_0 + 1, s, 0)$ (hence all $x \ge n_0 + 1$), so $P^\star \cap (L_s \cap \Z^3) = \emptyset$.
+\item On any pushed-right line $L_s$ (witness $j \in J_-$ with $h_j(s, 0) \le -1$): necessarily $j \notin \{j_R, j_L\}$, so $h_j^\star(s, 0) \le -1$ while $h_{j_R}^\star(s, 0) = 0$. Pairing $j$ ($\varepsilon_j = -1$) with $j_R$ ($\varepsilon_{j_R} = +1$) gives
+\[
+g_{t, j}(s, 0) + g_{t, j_R}(s, 0) = g_{0, j}(s, 0) + g_{0, j_R}(s, 0) + t h_j(s, 0) \le g_{0, j}(s, 0) + g_{0, j_R}(s, 0) - t < 0,
+\]
+forcing $P^\star \cap L_s = \emptyset$.
+\item On any pushed-left line $L_s$ (witness $j \in J_+$ with $h_j(s, 0) \le -1$): symmetrically, pairing $j$ with $j_L$ ($\varepsilon_{j_L} = -1$, $h_{j_L}^\star(s, 0) = 0$) forces $P^\star \cap L_s = \emptyset$.
+\end{enumerate}
+Therefore $P^\star$ separates $X$ from $Y_0 \cup (L_+ \cap \Z^3) \cup (L_- \cap \Z^3) \supseteq \obs(X)$, so by Proposition~\ref{prop:obs-suff}, $P^\star$ is a global relaxation of $X$ with at most $k$ inequalities. Proposition~\ref{prop:prop9} gives $\rc(X)\ge4$. For $k=\rc(X)-1$ such a global system is impossible. By contraposition some finite exterior $Y$ has $k<\rc(X,Y)\le\rc(X)$, proving the required equality.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and Formal Verification in Lean~4.35}
+\label{sec:formal}
+
+Combining Cases~1--5 (Section~\ref{sec:other-cases}), Case~6a (Theorem~\ref{thm:case6a}), and Case~6b (Theorem~\ref{thm:case6b}) proves Theorem~\ref{thm:main} for every full-dimensional finite lattice-convex set $X \subseteq \Z^3$. In detail, the initial relaxation hypothesis \texttt{hPoly} is witnessed by a finite halfspace description of $\conv(X)$, since $X$ is lattice-convex. The branches of \texttt{hAS} are supplied as follows. Cases~1 and~2 give a finite observer cover. Case~3 and the part of Case~4 with a triangular base relaxation give a four-inequality witness. In the remaining pyramid case the planar observer set supplies the lower bound and Lemma~6.3 of~\cite{AS2022} supplies the matching upper bound. Case~5 gives the unimodular model $X_{a,b}$. The two parts of Case~6 give the normalized columns and the parallel-line containment, respectively.
+
+The archived verification covers the results of this paper (Case~6a, Case~6b, and the unconditional SageMath-free proof of Proposition~9), together with observer sufficiency, an explicit four-facet relaxation for $X_{a,b}$, and the master assembly yielding both finite-certificate existence and $\rcl(X) = \rc(X)$, under the hypotheses detailed below. The original verification used Lean~4.35 across four active modules totaling $4{,}691$ lines, using strictly standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), zero \texttt{sorry}, zero \texttt{axiom}, and zero \texttt{native\_decide}. The archived reports record that all four modules compile with \texttt{-DwarningAsError=true} and pass \texttt{leanchecker}. Exporting the full proof closure of the nine main declarations via \texttt{lean4export~3.1.0} ($104{,}528{,}764$ bytes; $11{,}889$ declarations checked by \texttt{nanoda\_bin~0.4.19}, $10{,}999$ accepted by \texttt{con-leche --verified} and \texttt{con-ron --verified}) passes three independent external type checkers with exit code~$0$: \texttt{nanoda\_bin~0.4.19} (with strict three-axiom enforcement), \texttt{con-leche --verified}, and \texttt{con-ron --verified}:
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\toprule
+Module & Lines & Key Verified Theorems & Coverage \\
+\midrule
+\texttt{Defs.lean} & 733 & \texttt{separates\_induces\_coloring}, \texttt{delta3\_no\_3facet\_sep} & Core defs, \texttt{rcLoc3}, $\Delta_3$ \\
+\texttt{Parallel.lean} & 1{,}738 & \texttt{fm\_asymptotic\_recession}, \texttt{interior\_row\_exists\_on\_z1}, & Case~6a \& Case~6b \\
+ & & \texttt{case6a\_delta2\_prism\_rc4}, \texttt{case6b\_parallel\_lines\_local\_to\_global} & (New theorems) \\
+\texttt{Prop9.lean} & 974 & \texttt{s2/s3/s4\_no\_3facet\_sep}, \texttt{ahs\_prop9\_no\_lt4\_sep} & Unconditional Prop.~9 \\
+\texttt{Main.lean} & 1{,}246 & \texttt{obs\_sufficient\_for\_relaxation}, \texttt{outsider\_Xab\_rc4}, & Assembly \& \\
+ & & \texttt{case6b\_conjecture10}, \texttt{ahs\_conjecture\_10\_resolved}, & $\rcl(X) = \rc(X)$ \\
+ & & \texttt{ahs\_conjecture\_10\_rcLoc\_eq\_rc} & corollary \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Exact scope of the Lean formalization.}
+In particular, \texttt{Prop9.lean} provides a completely self-contained formalization of~\cite[Proposition~9]{AHS2023} via Cramer's rule and explicit witness tables for all $43$ volume-maximal subsets of $T_3 \cap \Z^3$, removing the original SageMath dependency. The archived final theorems take two explicit hypotheses. The first, \texttt{hAS}, is the structural disjunction described above. In particular, its pyramid branch includes both a finite planar lower-bound witness and an upper-bound relaxation of the same size. The second, \texttt{hPoly}, asks only for some finite system whose integer points are exactly $X$.
+
+The first addendum, incorporated into \texttt{ProofExtensions.lean}, imports the unchanged \texttt{Main} module. It identifies the coordinate formula for convex combinations with the real convex hull, encloses $X$ in a finite lattice box, and strictly separates each excluded point of the box from $\conv X$. The six box inequalities together with these separators prove \texttt{hPoly}. Its final theorems \texttt{AuditC10.finite\_certificate} and \texttt{AuditC10.local\_eq} therefore require only the stated domain assumptions and \texttt{hAS}. The archived external-checker reports apply to the original modules. The addendum has a separate Lean compilation log. Its \texttt{planar\_test} and \texttt{slice\_certificate} use the actual ambient halfspaces restricted to the base plane. The latter requires finiteness of the planar observers and the upper bound of the ambient complexity by the planar count. In Case~4 with $\rc_2(X')\ge4$ these inputs follow from the cited planar theorem and Lemma~6.3 of~\cite{AS2022}. We retain this account of the first addendum for reproducibility. The extended development below supplies the finite planar test and an independent proof of the pyramid conclusion for every allowed base. The following argument discharges the remaining structural step.
+
+\subsection*{Direct finite certificates for the geometric cases}
+
+The supplement \texttt{ProofExtensions.lean} works with the original sets and halfspaces throughout. We give the arguments for its additional results here. They allow us to dispense with the planar complexity comparison in the proof of the pyramid case. All separating systems below may have real coefficients.
+
+\paragraph{A uniform return.}
+For each $\epsilon>0$ there is a $\delta>0$ such that for every $v\in\R^3$ there are $t\in[\delta,1/2]$ and $a\in\Z^3$ with $\|a-tv\|_\infty<\epsilon/2$. Cover the unit cube by $N$ open balls of radius $\epsilon/4$ and consider the fractional parts of $iv/(2N+2)$ for $0\le i\le N$. Two receive the same ball. Subtract them and take $\delta=1/(2N+2)$. The same assertion in dimension two follows by adjoining a zero coordinate.
+
+If $c$ is an interior lattice point of $\conv X$, choose $\epsilon$ so the open ball of radius $\epsilon$ about $c$ is contained in $\conv X$. Apply the return to $y-c$ for an observer $y$. The lattice point $c+a$ lies in $\conv(X\cup\{y\})$ since its distance to $(1-t)c+ty$ is less than $(1-t)\epsilon$. If $c+a=y$, then $\|y-c\|_\infty<\epsilon$. Otherwise $c+a\in X$, so $\delta\|y-c\|_\infty\le\max_{x\in X}\|x-c\|_\infty+\epsilon/2$. This proves finiteness directly.
+
+\paragraph{The planar bound.}
+Let a finite planar lattice set span the plane. Take two of its points and a primitive unit subsegment of the segment joining them, starting at the first point. Use integral affine coordinates in which this subsegment goes from $(0,0)$ to $(1,0)$. Choose $j\ge1$ larger than all absolute second coordinates of the given set. Reflect the second coordinate if necessary to write a proposed observer as $(A,B)$ with $B\ge0$.
+
+Suppose $B>j(j+1)$. For $l=j,j+1$ the triangle contains the interval
+\[
+        \left[Al/B,\,(Al+B-l)/B\right]
+\]
+on row $l$. If neither interval contains an integer, the residues $u=Aj\bmod B$ and $v=A(j+1)\bmod B$ satisfy $0<u<j$ and $0<v<j+1$. Now $(j+1)u-jv$ is a multiple of $B$ of absolute value strictly less than $B$. Its vanishing would imply $j\mid u$, a contradiction. Hence there is an extra lattice point outside the original set and distinct from the observer. Applying this bound to two independent base directions bounds both coordinates of every observer. This is the content of \texttt{two\_rows} and \texttt{planar\_finite}.
+
+\paragraph{A pyramid with arbitrary apex.}
+Suppose $X$ consists of the base $X_0$ at height zero and the apex $(q,1)$, where $q\in\Z^2$. Full dimension forces the base to span its plane. Use as the finite test set the planar observers of $X_0$ embedded at height zero together with the witness from Proposition~9. All of these points are exterior. Any system separating the test set has $k\ge4$ rows. Restrict it to height zero and translate by a base lattice point $p$. Write the resulting inequalities as
+\[
+            f_i(w)\le c_i,\qquad c_i\ge0,\quad 1\le i\le k .
+\]
+The $f_i$ are linear. The origin is a feasible lattice point.
+
+There is an index $e$ such that $f_e(v)>0$ implies $f_i(v)\ge0$ for some $i\ne e$. Indeed, suppose every row could be positive with all others strictly negative. If the rows span a space of dimension at most one, two nonzero rows point in the same direction or some row is zero, either of which is impossible. Otherwise take two independent rows and write a third as their linear combination. If both coefficients are nonnegative the third cannot be isolated. If both are nonpositive a fourth row cannot be isolated, since strict negativity of the first two would make the third nonnegative. With coefficients of opposite signs the row with positive coefficient cannot be isolated. This proves the assertion, including zero coefficients.
+
+For a common sufficiently small $t>0$, replace every row by
+\[
+      F_i=f_i+t f_e,\qquad C_i=c_i+t(c_e+1).
+\]
+This keeps all base points and all the strict exclusions of the finite planar test. Hence the new planar system still has exactly the required lattice points, by observer sufficiency. All $C_i$ are positive. If $F_i(v)\le0$ for $i\ne e$ and $F_e(v)>0$, then $f_e(v)>0$ and every other $f_i(v)<0$, contrary to the choice of $e$. Thus deleting row $e$ preserves the homogeneous recession system.
+
+The real planar feasible region is bounded. Otherwise, take $w$ in it with arbitrarily large norm. A fixed ball about zero lies in the region. The uniform return and convexity give a feasible lattice point near $tw$ with $t\ge\delta>0$, of arbitrarily large norm. This contradicts finiteness of $X_0$. In particular the common recession system consists of zero, even after deleting row $e$. Choose $M>0$ bounding $-F_e$ above on the planar region and set $K=2(M+C_e)+1$.
+
+In ambient coordinates $(u,z)$ put $w=u-(1-z)p-zq$. Use exactly $k$ inequalities
+\[
+      F_i(w)\le (1-z)C_i+z K [i=e] .
+\]
+At $z=0$ these give the desired base. For integer $z\ge1$ the rows other than $e$ force $w=0$. Their positive $C_i$ exclude $z>1$, leaving just the apex. If $z\le-1$, then $w/(1-z)$ satisfies the planar inequalities, yet
+\[
+   F_e\bigl(w/(1-z)\bigr)\le C_e+\frac{zK}{1-z}\le C_e-K/2<-M .
+\]
+This contradicts the choice of $M$. Thus every separating system on the finite test set yields a global relaxation of the same length. The reverse comparison follows by restriction. This proves Case~4 directly, including the case of planar complexity three.
+
+\paragraph{Supporting planes and the last geometric reduction.}
+A point belongs to the tetrahedron in Case~3 exactly when all four barycentric coordinates are nonnegative. The determinant condition in the definition of full dimension ensures these vertices form an affine basis even when the input is described as points on two segments. The development proves the resulting finite certificate in \texttt{two\_segments}.
+
+In a width-one slab, normalize the chosen supporting plane to height zero. An observer on that plane is an observer of the slice. For a two-dimensional slice the planar bound applies. There are only finitely many distinct normalized height functions, since their values on $X$ are bits and determine an affine function on all of $\R^3$. The theorem \texttt{planes\_finite} proves finiteness of the union of all these sets of observers. Write $E(X)$ for the observers left after removing this union.
+
+For a bottom segment on the first axis containing two consecutive lattice points, a collinear observer is adjacent to a point of the segment. A point at transverse distance $B\ge2$ would create an additional lattice point on the first intervening row, by the interval argument in Section~\ref{sec:case6b}. Thus the only other bottom-plane observers lie on the two lines in Case~6b. If the top layer spans a plane and its transverse range is at least two, \texttt{slab\_certificate} constructs the required witness once $E(X)$ off the bottom plane is finite. It constructs the finite corrections and the two-line containment used by the original theorem.
+
+More precisely, \texttt{obstruction\_all\_frames} proves that a failure of the finite-certificate statement would have the following properties in every unimodular frame. The set would be hollow, would have no four-inequality relaxation, could lie on neither two such segments nor a height-one pyramid of the stated form, and would have infinite $E(X)$. In each normalized long-slab case it would have infinitely many points of $E(X)$ off the bottom plane. The structural results used above rule out these possibilities. We now give a direct argument and explain how the formal proof implements it.
+
+\subsection*{A direct proof of the supporting-plane reduction}
+\label{supp:proj}
+We give a second argument for the geometric inputs in Cases~1, 2, 5 and~6. It also explains the obstruction isolated by the Lean development. No bound on the volume of hollow polytopes is needed.
+
+\begin{lemma}\label{lem:escape}
+For every finite full-dimensional lattice-convex $X\subset\Z^3$, all but finitely many observers $y$ admit an integral affine functional $f$ with nonzero linear part and $f(X\cup\{y\})\subseteq\{0,1\}$.
+\end{lemma}
+
+\begin{proof}
+Suppose there were an unbounded sequence $y_j$ of exceptions, with $\|y_j\|\to\infty$. Pass to a subsequence on which, for each integral linear form, its value on $y_j$ is eventually constant or tends to infinity in absolute value. Indeed, enumerate the forms, at each step retain an infinite constant subsequence if possible, and otherwise discard any bounded range eventually. Take a diagonal subsequence.
+
+The eventually constant forms make up a saturated subgroup of the integral dual lattice. Indeed if a nonzero integer multiple of a form is eventually constant, so is the form itself. By integer basis reduction, its basis extends to a basis of that lattice. In the resulting unimodular coordinates, after discarding finitely many terms,
+\[
+ y_j=(q,b_j)\in\Z^r\times\Z^s,\quad r+s=3,\quad s>0,\quad
+ |m\cdot b_j|\to\infty\quad(0\ne m\in\Z^s).
+\]
+Here $s>0$ follows from unboundedness. Write $\operatorname{pr}$ for the projection onto the first $r$ coordinates, $P=\conv X$, $A=\operatorname{pr}P$, and $D=\conv(A\cup\{q\})$.
+
+\emph{The projected body has no interior lattice point.}
+Suppose $w\in\Z^r\cap\operatorname{int}D$. There is $0<t_0<1$ such that $(w-t_0q)/(1-t_0)\in\operatorname{int}A$. To see this, choose $a_0\in\operatorname{int}A$ and put $v=(a_0+q)/2$. For small $\lambda>0$ the point $(w-\lambda v)/(1-\lambda)$ lies in $D$. Express it as a convex combination of $q$ and a point of $A$, then add back the weight $\lambda$ on $v$. This gives positive weight both to $q$ and to the interior point $a_0$. An interior point of $A$ lifts to an interior point of $P$ by the same argument, adding back a small weight on a fixed point of $\operatorname{int}P$.
+
+Choose such a lift with last coordinates $u$. There are a closed interval $J\subset(0,1)$ of positive length containing $t_0$ and $0<\rho<1/2$ such that
+\[
+    (w,(1-t)u+t b_j+e)\in \conv(P\cup\{y_j\})
+    \qquad(t\in J,\ \|e\|_\infty<\rho).
+\]
+Indeed the preimage $((w-tq)/(1-t),u+e/(1-t))$ stays inside $P$ by continuity. The same argument applies to $r=0$ with the unique point of $\R^0$ as $w$.
+
+For fixed positive integer $N$ take the periodic polynomial
+\[
+      B_N(z)=\prod_{\nu=1}^s\cos^{2N}(\pi z_\nu).
+\]
+Its average along $z=(1-t)u+t b_j$ for $t\in J$ tends, as $j\to\infty$, to its constant coefficient $\bigl(4^{-N}\binom{2N}N\bigr)^s\ge(2N+1)^{-s}$. Each nonconstant term is an exponential whose average is bounded in modulus by $1/(\pi|J|\cdot|m\cdot(b_j-u)|)$ for its fixed frequency $m\ne0$. Outside the open $\rho$-neighborhood of $\Z^s$ in sup norm the polynomial is at most $\cos^{2N}(\pi\rho)$. Fix $N$ large enough to make this smaller than $(2N+1)^{-s}$, then take $j$ large. The tube thus contains a lattice point. Uniformly over $J$ these points escape every bounded set and their distances from $y_j$ tend to infinity, since $J$ avoids both endpoints. This contradicts the definition of observer.
+
+Consequently $r\ne0$. For $r=1$ the integral interval $D$ has length one, contradicting the choice of $y_j$. We are left with $r=2$, $s=1$.
+
+\emph{The planar alternative.}
+We include the elementary classification needed here. Choose a longest edge of $D$ in lattice length and normalize its endpoints to $(0,0),(m,0)$ with $D$ above it. Let $(a,h)$ be a highest vertex. If $h=1$ we already have width one. For $h\ge2$ the open interval at height one in the triangle on these three vertices has endpoints
+\[
+           a/h,\qquad (a+m(h-1))/h .
+\]
+It contains no integer. Testing $\lfloor a/h\rfloor+1$ shows that $m(h-1)\le h-(a\bmod h)$. If $m=1$ then $a\bmod h$ is zero or one. The segment from the corresponding base endpoint to $(a,h)$ has lattice length $h$ and contains a lattice point in its relative interior. That point must be on the boundary of $D$, so the entire segment belongs to a face, contradicting maximality of $m$. Otherwise $m=h=2$ and $a$ is even. A shear sends the top vertex to $(0,2)$. The row at height one already contains $[0,1]$ and cannot extend on either side without making an integer interior. The bottom edge is exactly $[0,2]$. Any other top vertex would enlarge the middle row by taking its midpoint with a bottom endpoint. All vertices have integer heights, so $D$ is exactly the doubled coordinate triangle.
+
+\emph{Excluding the doubled triangle.}
+If $q\in A$, the fibre over $q$ contains a fixed point of $P$ and $y_j$. Its unbounded length in the single remaining coordinate contradicts the observer condition. Hence $q$ is a vertex outside $A$. Relabel the triangle by an integral affine symmetry to make $q=(0,0)$. Both $(2,0)$ and $(0,2)$ occur in $\operatorname{pr}X$. As $A$ is two-dimensional and avoids the origin, $\operatorname{pr}X$ contains $(1,0)$ or $(0,1)$. Write that point as $v$, and take $(v,t),(2v,s_0)\in X$. The fibre over $v$ contains the entire interval from $t$ to $(b_j+s_0)/2$. Its length tends to infinity, again a contradiction. This proves the lemma.
+\end{proof}
+
+A width-one functional for $X\cup\{y\}$ takes both values on $X$ by full dimension. The lemma therefore gives Case~1 and the required finite exceptional set in the supporting-plane argument. In Case~2 each supporting slice has only finitely many observers by the planar argument above. In Case~6 the same reasoning leaves just the segment directions considered in Section~\ref{sec:case6b}.
+
+\paragraph{A direct normalization in Case~5.}
+Use the two width-one functionals as the first two coordinates, choosing signs so that the two segment layers are at coordinate zero. Their joint image on $X$ contains at least three corners of the unit square by full dimension. Any three corners have unimodular differences, so the linear part maps the integer lattice onto $\Z^2$. Lift a basis and adjoin a primitive generator of the kernel to complete the coordinates. The fibre over $(0,0)$ is nonempty, since otherwise both segments would be parallel to the kernel. It is a singleton for the same reason. Each of $(1,0),(0,1)$ has a singleton fibre, since the corresponding segment must reach that corner and cannot contain two distinct points there. Full dimension forces the fourth fibre to be nonempty. Subtract an integral affine function of the first two coordinates from the third to set the first three heights to zero. Complement both first coordinates. The remaining fibre now lies over $(0,0)$, is a consecutive integer interval by lattice convexity, and cannot consist of the single height zero. This is exactly $X_{a,b}$.
+
+\subsection*{How the formal proof removes the structural hypotheses}
+The final module \texttt{AHS10.lean} imports \texttt{Escape.lean} and the Fourier theory of the torus in Mathlib. It follows a finite-dimensional version of the preceding argument. We describe the differences because they affect which auxiliary results need to be checked.
+
+\paragraph{An open-set test for a family of lines.}
+Let $b_\alpha\in\Z^s$ be an infinite indexed family for which each nonzero integral linear form takes each fixed value only finitely often. With $\mathbb T=\R/\Z$, consider the circles
+\[
+ t\longmapsto (t,-tb_\alpha)\in\mathbb T^{s+1}.
+\]
+For every trigonometric polynomial the normalized integral along these circles agrees with the integral on the torus for all but finitely many indices. Indeed the character with frequency $(k,m)$ restricts to frequency $k-m\cdot b_\alpha$. For a nonconstant character this frequency is eventually nonzero. The assertion for a polynomial follows by linearity. For any nonempty open set choose a continuous nonnegative function supported there with integral $I>0$. Approximate it uniformly to within $I/3$ by a trigonometric polynomial. An avoiding circle would have polynomial integral of modulus at most $I/3$, whereas the torus integral has modulus at least $2I/3$. This proves \texttt{circuit\_hits}. Openness of the quotient map lifts the conclusion to every open set of real vectors $(t,z-tb_\alpha)$ with $z\in\Z^s$. An integer change of the representative of $t$ is absorbed into $z$.
+
+\paragraph{Successive coordinates.}
+If the hypothesis on linear forms fails, retain an infinite fibre and use B\'ezout's identity to turn that form, up to a nonzero integer factor, into a coordinate. Repeat on the remaining coordinates. The point of this order of operations is that no diagonal subsequence is needed. Write $q$ for any point with the fixed coordinates of the family. For $P=\conv X$ the open convex set
+\[
+  O=\{(1-t)u+tq : 0<t<1,\ u\in\operatorname{int} P\}
+\]
+has closure containing $P$ and $q$. The tube argument excludes every fibre through a lattice point of the fixed coordinates from $O$. In the absence of any fixed coordinate this already contradicts nonemptiness. Otherwise separate each excluded fibre from $O$. The separating functional vanishes in the free directions because the entire fibre lies in one closed halfspace. For one fixed coordinate this forces width one.
+
+\paragraph{Two fixed coordinates.}
+A supporting line or a separating line now exists at every planar lattice point. Normalize any pair of distinct projected points to $(0,0),(m,0)$ with $m>0$. For $m\ge 2$ the support at $(1,0)$ puts the projection on one side. A point at height at least two then forces the doubled triangle by the first-row test. In that triangle an observer projecting to an edge midpoint cannot escape in height, since the midpoint of the two fixed lifts of the endpoints lies in $P$. At a vertex the height bound in \texttt{Escape.lean} is $3M+2$ when the heights in $X$ have absolute value at most $M$. Thus in a putative counterexample every such pair has $m=1$.
+
+For $m=1$ the first-row test excludes absolute heights at least two, since one of the two diagonals would have lattice length at least two. If both adjacent rows occur, take $(a,1)$ and $(b,-1)$. Supports at $(0,0)$ and $(1,0)$ imply $0\le a+b\le 2$. Either even sum gives another long pair. Thus $a+b=1$ for every such choice, and $x-ay$ has width one. This finishes the proof of \texttt{finitely\_many\_wide\_observers}.
+
+\paragraph{From width to a certificate.}
+Suppose the theorem fails. An observer in $E(X)$ admitting a width-one direction exists by the preceding result. Its layer cannot span a plane. The singleton case gives a pyramid. Otherwise normalize the layer to the first axis with consecutive points $0,1$. If the other layer were collinear, the two-segment certificate would apply. Its transverse width is therefore positive. Width one gives the three-column prism after an integral shear. At larger width there must be infinitely many remaining observers off the bottom plane, by the parallel-line case. Take another observer there admitting a width-one direction, orienting its layer at level zero. Its coefficient along the axis is $0$ or $\pm1$. The value $0$ would make the two directions parallel by \texttt{long\_normal}, putting that observer on the spanning top layer. For coefficient $\pm1$ the original height and the new height, together with the transverse coordinate, give unimodular coordinates. The three singleton fibres and the remaining interval give $X_{a,b}$ as above. This exhausts the possibilities.
+
+The final declarations are \texttt{AuditC10.conjecture10} and \texttt{AuditC10.conjecture10\_local}. The former constructs an existential finite exterior witness. The latter proves equality both for the box supremum and for the supremum over finite exterior sets. Their only input is a finite set of integer triples with proofs of full dimension and lattice convexity. The two auxiliary hypotheses of the earlier formalization are absent from both signatures.
+
+
+\subsection*{AI Assistance Declaration}
+Large language model systems (Anthropic Claude and Google Gemini) were used for proof exploration, witness generation, Lean~4.35 formalization, adversarial internal auditing, and manuscript drafting. The original four modules were checked by the Lean kernel (during compilation and again by \texttt{leanchecker}) and by three independent external checkers (\texttt{nanoda\_bin}, \texttt{con-leche --verified}, and \texttt{con-ron --verified}), with zero \texttt{sorry} and only the standard axioms. The later development gives a formal route independent of the cited geometric classification. The human author assumes full responsibility for the manuscript.
+
+\smallskip
+\noindent\emph{Revision note.} OpenAI Codex assisted with the corrections and supplementary checks. The additional Lean proofs include direct certificates for non-hollow sets, two segments and pyramids, and the reduction to the remaining observers. The new module proves the main statement directly. The earlier external checks apply to the archived sources. The supplement includes its own compiler and \texttt{leanchecker} logs.
+
+\begin{thebibliography}{9}
+\bibitem{AHS2023}
+G.~Averkov, C.~Hojny, and M.~Schymura,
+\emph{Computational aspects of relaxation complexity: possibilities and limitations},
+Mathematical Programming \textbf{197}(2) (2023), 1173--1200 (arXiv:2105.12509).
+
+\bibitem{AS2022}
+G.~Averkov and M.~Schymura,
+\emph{Complexity of linear relaxations in integer programming},
+Mathematical Programming \textbf{194} (2022), 191--227 (arXiv:2003.07817).
+
+\bibitem{Hong2026Q19}
+J.-H.~Hong,
+\emph{Computing the relaxation complexity is strongly NP-hard in every fixed dimension $d \ge 3$},
+preprint, 2026.
+
+\bibitem{Hong2026Q21}
+J.-H.~Hong,
+\emph{Relaxation complexity is not within an additive constant of the hiding set bound in dimension three},
+preprint, 2026.
+
+\bibitem{Weltge2015}
+S.~Weltge,
+\emph{Sizes of linear descriptions in combinatorial optimization},
+PhD thesis, Otto-von-Guericke-Universit\"at Magdeburg, 2015.
+\end{thebibliography}
+
+\end{document}

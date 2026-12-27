@@ -1,0 +1,350 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\AuthorName}{Jae-Hwa Hong}
+\newcommand{\AuthorAddress}{Independent Researcher, Republic of Korea}
+\newcommand{\AuthorEmail}{entarohong@gmail.com}
+
+\setlength{\emergencystretch}{4em}
+\tolerance=1500
+\begin{document}
+
+\title[Maximum Stride Amplitude in Double Legendre Sums]{Maximum Stride Amplitude in Double Cumulative Sums\\of the Legendre Symbol}
+
+\author{\AuthorName}
+\address{\AuthorAddress}
+\email{\AuthorEmail}
+
+\date{First version December 20, 2026\quad Revised December 21, 2026}
+
+\subjclass[2020]{Primary 11L40; Secondary 11T24, 11F20}
+\keywords{Legendre symbol, character sums, Legendre paths, double cumulative sums, Fourier--Dedekind sums, formal verification}
+
+\begin{abstract}
+Let $p \equiv 1 \pmod 4$ be a prime and let $\chi(x) = \bigl(\frac{x}{p}\bigr)$ denote the Legendre symbol modulo~$p$ with $\chi(0) = 0$. For a nonzero stride $h \in (\Z/p\Z)^\times$, define the cumulative sum $S(x) = \sum_{n=0}^x \chi(n)$ ($0 \le x \le p - 1$, extended $p$-periodically), the double cumulative sum along stride~$h$ by $T_h(j) = \sum_{u=1}^j S(hu \bmod p)$, and its oscillation amplitude $K(p, h) = \max_{0 \le j < p} T_h(j) - \min_{0 \le j < p} T_h(j)$. We prove two results:
+\begin{enumerate}[label=(\arabic*)]
+\item For every prime $p \equiv 1 \pmod 4$ with $p \ge 13$, the amplitude $K(p, h)$ attains its maximum over $h \in (\Z/p\Z)^\times$ if and only if $h \equiv \pm 1 \pmod p$; for $p = 5$, all four nonzero strides tie at $K(5, h) = 1$.
+\item For every real $p$-periodic function $w : \Z/p\Z \to \R$ and forward difference $\Delta_a w(x) = w(x + a) - w(x)$,
+\[
+\Bigl|\sum_{x \bmod p} \chi(x) w(x)\Bigr| \le \frac{K(p, h)}{2} \sum_{x \bmod p} |\Delta_1 \Delta_h w(x)|,
+\]
+and for each fixed $h \in (\Z/p\Z)^\times$ the constant $K(p, h)/2$ is sharp even when $w$ is restricted to integer-valued functions.
+\end{enumerate}
+For instance, at $p = 13$ the amplitudes for $h = 1, 2, 3, 4, 5, 6$ are $5, 3, 3, 3, 2, 3$, so choosing stride $h = 5$ reduces the second-difference constant from $5/2$ to~$1$. Both theorems---combining the analytic Fourier/Dirichlet proof for all primes $p \ge 2601$ with a kernel-checked SWAR certificate verifier covering all $184$ primes $5 \le p \le 2600$ ($p \equiv 1 \pmod 4$)---are formally verified end-to-end in Lean~4.35.0.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+The global shape and extremal fluctuations of polygonal paths formed by partial sums of the Legendre symbol---often called \emph{Legendre paths}---have been extensively studied in analytic number theory; see, for instance, Hussain and Lamzouri~\cite{HL2024} for their limiting random Fourier series distribution, and Girstmair~\cite{Girstmair2003a,Girstmair2003b} and Tsukerman~\cite{Tsukerman2015} for Fourier expansions of related cotangent and Dedekind-type sums. For the maximum of character sums see Montgomery and Vaughan~\cite{MV1977} and Bober and Goldmakher~\cite{BoberGoldmakher2013}; for the largest values of Dedekind sums, Girstmair~\cite{Girstmair2017}; and for extremal initial sums of the Legendre symbol, MacMillan and Sondow~\cite{MacMillanSondow2017}.
+
+Let $p \equiv 1 \pmod 4$ be a prime, and let $\chi(x) = \bigl(\frac{x}{p}\bigr)$ be the quadratic Dirichlet character modulo~$p$ with $\chi(0) = 0$. Define the first cumulative sum on $\{0, 1, \dots, p - 1\}$ by
+\[
+S(x) = \sum_{n=0}^x \chi(n),
+\]
+and regard $S$ as a function on $\Z/p\Z$ via $x \bmod p$. Because $p \equiv 1 \pmod 4$, we have $\chi(-1) = 1$, $\sum_{n=0}^{p-1} \chi(n) = 0$, $S(0) = S(p - 1) = 0$, and the odd symmetry $S(p - 1 - x) = -S(x)$ for all $0 \le x \le p - 1$, which implies $\sum_{x \bmod p} S(x) = 0$.
+
+For any nonzero stride $h \in (\Z/p\Z)^\times$, define the double cumulative sum along stride~$h$ by
+\begin{equation}\label{eq:Th-def}
+T_h(j) = \sum_{u=1}^j S(hu \bmod p) \qquad (j \ge 0),
+\end{equation}
+where $T_h(0) = 0$. Because $\sum_{x \bmod p} S(x) = 0$ and $u \mapsto hu$ permutes $\Z/p\Z$, $T_h(j)$ is $p$-periodic in $j$ with $T_h(p) = T_h(0) = 0$ and $T_h(p - 1) = -S(0) = 0$. Define its oscillation amplitude
+\begin{equation}\label{eq:K-def}
+K(p, h) = \max_{0 \le j < p} T_h(j) - \min_{0 \le j < p} T_h(j).
+\end{equation}
+
+Our main theorem classifies the global maximizers of $K(p, h)$ across all nonzero strides for every prime $p \equiv 1 \pmod 4$, and establishes its sharp summation-by-parts duality with mixed second differences $\Delta_1 \Delta_h$. For fixed $h$ the least admissible constant equals $K(p,h)/2$. Maximizing this constant over strides selects the largest coefficient in that inequality. Minimizing it is a separate question, and the sum of absolute mixed differences also varies with $h$.
+
+\begin{theorem}[Unique maximizing stride up to sign]\label{thm:stride-max}
+Let $p \equiv 1 \pmod 4$ be prime and let $h \in (\Z/p\Z)^\times$.
+\begin{enumerate}[label=(\roman*)]
+\item If $p \ge 13$, then $K(p, h) \le K(p, 1)$, with equality if and only if $h \equiv \pm 1 \pmod p$.
+\item If $p = 5$, then $K(5, h) = 1$ for all four nonzero residues $h \in (\Z/5\Z)^\times$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Cyclic mixed-difference inequality and integer sharpness]\label{thm:duality}
+Let $p \equiv 1 \pmod 4$ be prime and let $h \in (\Z/p\Z)^\times$. For any function $w : \Z/p\Z \to \R$, writing $\Delta_a w(x) = w(x + a) - w(x)$, one has
+\begin{equation}\label{eq:duality-bound}
+\Bigl|\sum_{x \in \Z/p\Z} \chi(x) w(x)\Bigr| \le \frac{K(p, h)}{2} \sum_{x \in \Z/p\Z} |\Delta_1 \Delta_h w(x)|.
+\end{equation}
+Moreover, for every fixed $h \in (\Z/p\Z)^\times$, there exists an integer-valued function $w : \Z/p\Z \to \Z$ with $\sum_{x \in \Z/p\Z} |\Delta_1 \Delta_h w(x)| > 0$ attaining equality in~\eqref{eq:duality-bound}.
+\end{theorem}
+
+\begin{remark}[Attribution and scope]
+The real-valued upper bound~\eqref{eq:duality-bound} is an elementary mean-zero summation-by-parts identity; our contributions in Theorem~\ref{thm:duality} and Theorem~\ref{thm:stride-max} are the explicit periodic $\Z$-valued sharpness construction and the global classification showing that unit strides $h \equiv \pm 1 \pmod p$ strictly maximize $K(p, h)$ for every prime $p \equiv 1 \pmod 4$, $p \ge 13$. Figure~\ref{fig:p13-paths} illustrates the smallest strict case $p = 13$.
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=0.72,yscale=0.72]
+  % Grid
+  \draw[gray!28,very thin] (0,0) grid (13,5);
+  \draw[->,>=stealth,thick] (-0.3,0) -- (13.6,0) node[right,font=\scriptsize] {$j$};
+  \draw[->,>=stealth,thick] (0,-0.3) -- (0,5.5) node[above,font=\scriptsize] {$T_h(j)$};
+  \foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12,13} {
+    \node[below,font=\scriptsize] at (\x,0) {$\x$};
+  }
+  \foreach \y in {0,1,2,3,4,5} {
+    \node[left,font=\scriptsize] at (0,\y) {$\y$};
+  }
+  % T_1(j): solid blue, K(13,1) = 5
+  \draw[blue!75!black,very thick] (0,0)--(1,1)--(2,1)--(3,2)--(4,4)--(5,5)--(6,5)--(7,4)--(8,2)--(9,1)--(10,1)--(11,0)--(12,0)--(13,0);
+  \foreach \x/\y in {0/0,1/1,2/1,3/2,4/4,5/5,6/5,7/4,8/2,9/1,10/1,11/0,12/0,13/0} {
+    \fill[blue!75!black] (\x,\y) circle (0.10);
+  }
+  % T_5(j): dashed red, K(13,5) = 2
+  \draw[red!75!black,thick,dashed] (0,0)--(1,1)--(2,1)--(3,1)--(4,0)--(5,0)--(6,2)--(7,1)--(8,2)--(9,2)--(10,1)--(11,2)--(12,0)--(13,0);
+  \foreach \x/\y in {0/0,1/1,2/1,3/1,4/0,5/0,6/2,7/1,8/2,9/2,10/1,11/2,12/0,13/0} {
+    \filldraw[fill=white,draw=red!75!black,thick] (\x,\y) circle (0.09);
+  }
+  % Amplitude markers
+  \draw[<->,>=stealth,thick,blue!75!black] (5.5,0) -- (5.5,5);
+  \node[right,font=\scriptsize,blue!75!black] at (5.55,3.5) {$K(13,1)=5$};
+  \draw[<->,>=stealth,thick,red!75!black] (9.45,0) -- (9.45,2);
+  \node[right,font=\scriptsize,red!75!black] at (9.5,2.45) {$K(13,5)=2$};
+  % Legend
+  \draw[blue!75!black,very thick] (9.5,4.7) -- (10.5,4.7);
+  \fill[blue!75!black] (10,4.7) circle (0.09);
+  \node[right,font=\scriptsize] at (10.6,4.7) {$T_1(j)$ (unit stride)};
+  \draw[red!75!black,thick,dashed] (9.5,4.15) -- (10.5,4.15);
+  \filldraw[fill=white,draw=red!75!black,thick] (10,4.15) circle (0.08);
+  \node[right,font=\scriptsize] at (10.6,4.15) {$T_5(j)$ (minimum)};
+\end{tikzpicture}
+\caption{Exact double cumulative Legendre sums $T_1(j)$ and $T_5(j)$ for $p = 13$. Unit stride $h = 1$ attains the maximum amplitude $K(13, 1) = 5$, while stride $h = 5$ minimizes the amplitude to $K(13, 5) = 2$, reducing the sharp second-difference constant in Theorem~\ref{thm:duality} from $5/2$ to~$1$.}\label{fig:p13-paths}
+\end{figure}
+
+\section{Cyclic Differences, Symmetries, and Proof of Theorem~\ref{thm:duality}}\label{sec:duality}
+
+Using backward differences $\nabla_a f(x) = f(x) - f(x - a)$ on $\Z/p\Z$, notice first that $\nabla_1 S(x) = \chi(x)$ for all $x \in \Z/p\Z$ (at $x = 0$, $S(0) - S(p - 1) = 0 - 0 = \chi(0)$). Likewise, viewing $T_h$ on $\Z/p\Z$, we have $\nabla_1 T_h(j) = S(hj)$. Substituting $v = p - u$ and using $S(-y) = -S(y - 1)$ together with $T_h(p - 1) = 0$ gives $T_{-h}(j) = -T_h(p - 1 - j)$, so $K(p, -h) = K(p, h)$. (One also has the inversion symmetry $K(p, h^{-1}) = K(p, h)$, verified in \texttt{StrideDefs.lean} as \texttt{LegendreStride.K\_inv}.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:duality}]
+Define $G : \Z/p\Z \to \Z$ by $G(x) = T_h(h^{-1} x)$, so that $\nabla_h G(x) = T_h(h^{-1} x) - T_h(h^{-1} x - 1) = S(x)$ and $\nabla_1 \nabla_h G = \nabla_1 S = \chi$. By discrete summation by parts ($\sum_x (\nabla_a f)(x) g(x) = -\sum_x f(x) (\Delta_a g)(x)$), applied twice,
+\[
+\sum_{x \in \Z/p\Z} \chi(x) w(x)
+= \sum_{x \in \Z/p\Z} (\nabla_1 \nabla_h G)(x)\, w(x)
+= \sum_{x \in \Z/p\Z} G(x) F(x),
+\qquad F = \Delta_1 \Delta_h w.
+\]
+Since $\sum_{x \in \Z/p\Z} F(x) = 0$, let $M_+ = \max_x G(x)$ and $M_- = \min_x G(x)$, so $M_+ - M_- = K(p, h)$ (as $x \mapsto h^{-1} x$ is a bijection on $\Z/p\Z$). Subtracting the constant $(M_+ + M_-)/2$ gives
+\[
+\Bigl|\sum_{x \in \Z/p\Z} \chi(x) w(x)\Bigr|
+= \Bigl|\sum_{x \in \Z/p\Z} \Bigl(G(x) - \frac{M_+ + M_-}{2}\Bigr) F(x)\Bigr|
+\le \frac{K(p, h)}{2} \sum_{x \in \Z/p\Z} |F(x)|,
+\]
+proving~\eqref{eq:duality-bound}.
+
+For sharpness over $\Z$, choose $a, b \in \Z/p\Z$ with $G(a) = M_+$ and $G(b) = M_-$. Because $\nabla_1 \nabla_h G = \chi \not\equiv 0$, $G$ is nonconstant, so $M_+ > M_-$ and $a \ne b$. Let $r \in \{1, \dots, p - 1\}$ be the unique representative of $b - a \pmod p$. Define $v : \Z/p\Z \to \Z$ by
+\[
+v(x) = \begin{cases}
+p - r & \text{if } x \in \{a + 1, a + 2, \dots, a + r\} \pmod p, \\
+-r & \text{otherwise.}
+\end{cases}
+\]
+Then $\sum_{x \in \Z/p\Z} v(x) = r(p - r) + (p - r)(-r) = 0$. Since $h \in (\Z/p\Z)^\times$ generates the additive group $\Z/p\Z$, setting $w(0) = 0$ and $w((j + 1)h) = w(jh) + v(jh)$ for $0 \le j < p$ defines a single-valued function $w : \Z/p\Z \to \Z$ satisfying $\Delta_h w = v$. Direct inspection of the indicator step gives
+\[
+F(x) = \Delta_1 v(x) = v(x + 1) - v(x) = p(\delta_a(x) - \delta_b(x)).
+\]
+Hence $\sum_{x \in \Z/p\Z} |F(x)| = 2p > 0$, while
+\[
+\sum_{x \in \Z/p\Z} \chi(x) w(x) = \sum_{x \in \Z/p\Z} G(x) F(x) = p\bigl(G(a) - G(b)\bigr) = p\,K(p, h) = \frac{K(p, h)}{2} \sum_{x \in \Z/p\Z} |F(x)|,
+\]
+attaining equality in~\eqref{eq:duality-bound}.
+\end{proof}
+
+\section{Fourier Expansion for Large Primes ($p \ge 2601$)}\label{sec:fourier}
+
+\emph{Why unit stride wins.} In Fourier space, integrating twice attaches two cosecant weights $a_i \approx 1/i$ and $a_{|hi|_p} \approx 1/|hi|_p$ to the $i$-th frequency mode. At unit stride $h \equiv \pm 1 \pmod p$, both factors align identically along the diagonal ($|hi|_p = i$), producing the coherent sum $\sum_{2 \nmid i} \chi(i)/i^2 \ge 0.8157$ (bounded cleanly via a nonnegative finite Dirichlet convolution with Liouville's function). Any non-unit stride $h \not\equiv \pm 1 \pmod p$ permutes frequencies off the diagonal, forcing rearrangement decay below $0.7832 < 0.8157$ for every prime $p \ge 2601$.
+
+Assume throughout Sections~\ref{sec:fourier}--\ref{sec:upper} that $p \equiv 1 \pmod 4$ is a prime with $p \ge 2601$ (note that $2601 = 51^2$ is composite; the smallest such prime is $2609$), and put $q = (p - 1)/2 \ge 1300$. Write $e(x) = \exp(2\pi i x / p)$ and define the finite Fourier transform $\widehat{f}(k) = \sum_{x \bmod p} f(x) e(-kx)$. Let $\tau = \widehat{\chi}(1) = \sum_{x \bmod p} \chi(x) e(-x)$ be the quadratic Gauss sum; since $p \equiv 1 \pmod 4$, one has $\tau^2 = p$ and $|\tau| = \sqrt{p}$ (classically $\tau = +\sqrt{p}$, though only $|\tau| = \sqrt{p}$ and $\tau \in \R$ are needed for all amplitude bounds below), and $\widehat{\chi}(k) = \chi(k)\tau$ for every $k \not\equiv 0 \pmod p$.
+
+Applying the discrete Fourier transform to $\nabla_1 S = \chi$ and $\nabla_1 T_h(j) = S(hj)$ gives, for every $i \not\equiv 0 \pmod p$,
+\begin{equation}\label{eq:That}
+\widehat{T}_h(hi) = \frac{\tau \chi(i)}{\bigl(1 - e(-hi)\bigr)\bigl(1 - e(-i)\bigr)}.
+\end{equation}
+For each $1 \le i \le q$, let $j = j(i) = |hi|_p \in \{1, \dots, q\}$ denote the absolute value of the least-absolute residue of $hi$ modulo~$p$, and set
+\[
+a_i = \frac{\pi}{p} \csc \frac{\pi i}{p}, \qquad B_h = \frac{\pi^2}{p^{3/2}}\, K(p, h).
+\]
+By Fourier inversion, for any $u, v \in \Z/p\Z$ with $\delta = u - v$,
+\[
+T_h(u) - T_h(v) = \frac{1}{p} \sum_{i \not\equiv 0 \pmod p} \widehat{T}_h(hi)\, e(hiv)\bigl(e(hi\delta) - 1\bigr).
+\]
+Since $|1 - e(-x)| = 2|\sin(\pi x/p)|$, we have $|\widehat{T}_h(hi)| = \frac{\sqrt{p}}{4|\sin(\pi hi/p)|\,|\sin(\pi i/p)|} = \frac{p^{5/2}}{4\pi^2} a_i a_j$ and $|e(hi\delta) - 1| = 2|\sin(\pi j\delta/p)|$. Pairing $+i$ and $-i$ for $1 \le i \le q$ (contributing a factor $2 \cdot \frac{1}{4} \cdot 2 = 1$) and maximizing over $\delta \in \Z$ yields the upper envelope
+\begin{equation}\label{eq:Bh-upper-env}
+B_h \le \max_{\delta \in \Z} \sum_{i=1}^q a_i a_j \Bigl|\sin \frac{\pi j\delta}{p}\Bigr|.
+\end{equation}
+At unit stride $h = 1$, evaluating the exact difference between $p - 1$ and $q - 1$ and pairing $\pm i$ gives
+\begin{equation}\label{eq:B1-exact}
+\frac{\pi^2}{p^{3/2}}\bigl|T_1(p - 1) - T_1(q - 1)\bigr|
+= \Bigl|\sum_{i=1}^q \chi(i) a_i^2 \,\frac{1 - (-1)^i \cos(\pi i / p)}{2}\Bigr|.
+\end{equation}
+
+\section{Lower Bound for $B_1$ and Upper Bound for $B_h$ ($h \not\equiv \pm 1$, $p \ge 2601$)}\label{sec:upper}
+
+\subsection{Lower bound at $h = 1$}
+For $0 < x \le \pi/2$, the elementary inequalities $x - \sin x \le x^3 / 6$ and $\sin x \ge 2x / \pi$ imply
+\[
+0 \le a_i - \frac{1}{i} \le \frac{\pi^3 i}{12 p^2} \le \frac{\pi^3}{24 p} < \frac{4}{3p} \qquad (1 \le i \le q).
+\]
+In~\eqref{eq:B1-exact}, put $c_i = \frac{1}{2}(1 - (-1)^i \cos(\pi i / p))$. Replacing $a_i^2 c_i$ by the odd-integer weight $\mathbf{1}_{2 \nmid i}\, i^{-2}$ incurs a total error across $1 \le i \le q$ bounded above by $(\frac{\pi^3}{12} + \frac{\pi^6}{1152} + \frac{\pi^2}{8}) p^{-1} < 0.0018$ for $p \ge 2601$.
+
+To bound the finite odd character sum $\sum_{1 \le n \le q,\, 2 \nmid n} \chi(n)/n^2$ from below without requiring infinite series rearrangements, let $\lambda(n)$ be Liouville's function and $\mu(n)$ be the M\"obius function, and restrict Dirichlet convolution $*$ to odd positive integers weighted by $n^{-2}$: put $F_w(n) = \mathbf{1}_{2 \nmid n}\chi(n)/n^2$, $M_w(n) = \mathbf{1}_{2 \nmid n}\mu(n)^2/n^2$, and $L_w(n) = \mathbf{1}_{2 \nmid n}\lambda(n)/n^2$. Since $(M_w * L_w)(1) = 1$ and $(M_w * L_w)(n) = 0$ for $n > 1$, we have $F_w = (F_w * M_w) * L_w$. Because $\chi$ is completely multiplicative with values in $\{-1, 0, 1\}$, the multiplicative function $g_w = F_w * M_w$ satisfies $g_w(\ell^e) \ge 0$ on every odd prime power $\ell^e$, hence $g_w(m) \ge 0$ for all $m \ge 1$. Write $A(x)=\sum_{k\le x}L_w(k)$. For every $x\ge1$,
+\[
+ A(x)\ge1-\sum_{3\le n\le x}\frac{1}{n(n-1)}\ge\frac12.
+\]
+Consequently $\sum_{n\le q}F_w(n)=\sum_{m\le q}g_w(m)A(\lfloor q/m\rfloor)\ge A(q)$, since $g_w(1)=1$. Only the term $m=1$ needs a sharper estimate. Exact rational summation gives $A(200)>0.8225$, and for $q\ge200$ the absolute tail through $q$ is bounded by $\sum_{n=201}^q 1/(n(n-1))\le1/200$. Thus
+\[
+\sum_{\substack{1 \le n \le q \\ 2 \nmid n}} \frac{\chi(n)}{n^2} \ge 0.8225 - \frac{1}{200} = 0.8175 \qquad (q \ge 1300),
+\]
+and therefore
+\begin{equation}\label{eq:B1-lower}
+B_1 \ge 0.8175 - 0.0018 = 0.8157 > \frac{\pi^2}{12} - 0.012 > 0.8104.
+\end{equation}
+
+\subsection{Upper bound for $h \not\equiv \pm 1 \pmod p$}
+Write $H_m = \sum_{k=1}^m 1/k$. In~\eqref{eq:Bh-upper-env}, replacing $a_i a_j$ by $(ij)^{-1}$ for the bijection $i \mapsto j(i)$ on $\{1, \dots, q\}$ with weights $|\sin(\pi j\delta / p)| \le 1$ adds at most $\frac{\pi^3}{12p} H_q + (\frac{\pi^3}{24p})^2 q < 0.0093$ for $p \ge 2601$.
+
+Set $M = 36$. If $(i, j), (i', j') \in \{1, \dots, M\}^2$ satisfy $j \equiv \varepsilon h i$ and $j' \equiv \varepsilon' h i' \pmod p$ with $\varepsilon, \varepsilon' \in \{\pm 1\}$, then $p$ divides $\varepsilon j i' - \varepsilon' j' i$, while $|\varepsilon j i' - \varepsilon' j' i| \le 2M^2 = 2592 < 2601 \le p$. Hence $\varepsilon j i' - \varepsilon' j' i = 0$, so every point $(i, j(i)) \in \{1, \dots, M\}^2$ is a positive integer multiple of a single primitive vector $(a, b) \in \Z_{\ge 1}^2$.
+\begin{itemize}
+\item \emph{Case $ab = 1$:} Then $(a, b) = (1, 1)$, forcing $h \equiv \pm 1 \pmod p$.
+\item \emph{Case: no point in $\{1, \dots, M\}^2$, or $ab \ge 3$:} The interior contribution ($i \le M$ and $j \le M$) is at most $\frac{1}{3} \sum_{r=1}^{36} r^{-2} \le 1.6176 / 3 = 0.5392$. By Abel summation (rearrangement against distinct positive integers), each of the two tails $i > M$ and $j > M$ contributes at most $\sum_{r=1}^q \frac{1}{(M + r)r} \le \frac{H_{36}}{36}$ with $H_{36} \le 4.1746$. Hence
+\[
+B_h \le 0.5392 + \frac{2 \cdot 4.1746}{36} + 0.0093 < 0.7805 < 0.8157 \le B_1.
+\]
+\item \emph{Case $ab = 2$:} Then $h \equiv \pm 2$ or $\pm 2^{-1} \pmod p$. Since $p \equiv 1 \pmod 4$, $q = (p - 1)/2 \ge 1300$ is even, so $q / 2 \ge 650 \ge 2$. Indexing by $r = i$ (when $h \equiv \pm 2$) or $r = j$ (when $h \equiv \pm 2^{-1}$), the paired coordinate is $|2r|_p$. For $1 \le r \le q / 2$ we have $|2r|_p = 2r$; putting $t = |\cos x| \in [0, 1]$ for the corresponding phase $x$, the first two terms $r = 1, 2$ satisfy
+\[
+|\sin x| + \frac{|\sin 2x|}{4}
+= \sqrt{1 - t^2}\Bigl(1 + \frac{t}{2}\Bigr)
+\le \Bigl(1 - \frac{t^2}{2}\Bigr)\Bigl(1 + \frac{t}{2}\Bigr)
+\le 1 + \frac{t(1 - t)}{2} \le \frac{9}{8},
+\]
+saving $1/8$ below $1 + 1/4 = 5/4$, so the head $1 \le r \le q/2$ contributes at most $\frac{1}{2}(\frac{\pi^2}{6} - \frac{1}{8}) = \frac{\pi^2}{12} - \frac{1}{16} < 0.7600$. On the tail $q/2 < r \le q$, we have $1/r < 2/q$ and $|2r|_p = p - 2r$ runs over distinct odd integers in $\{1, \dots, q - 1\}$, contributing at most $2H_q / q < 0.0139$. Thus
+\[
+B_h < 0.7600 + 0.0139 + 0.0093 = 0.7832 < 0.8157 \le B_1.
+\]
+\end{itemize}
+Therefore $K(p, h) < K(p, 1)$ for every prime $p \equiv 1 \pmod 4$ with $p \ge 2601$ and every $h \not\equiv 0, \pm 1 \pmod p$.
+
+\section{Finite Prime Range ($5 \le p \le 2600$) and End-to-End Lean~4 Verification}\label{sec:finite-lean}
+
+For the remaining $184$ primes $5 \le p \le 2600$ with $p \equiv 1 \pmod 4$:
+\begin{itemize}
+\item At $p = 5$, direct evaluation gives $K(5, 1) = K(5, 2) = K(5, 3) = K(5, 4) = 1$.
+\item For all $183$ primes $13 \le p \le 2600$ with $p \equiv 1 \pmod 4$, we verify $K(p, h) < K(p, 1)$ for all $h \not\equiv 0, \pm 1 \pmod p$ both by standalone exact integer computation ($110{,}092$ pairs $1 \le h \le (p-1)/2$ across $5 \le p \le 2600$, canonical headerless ASCII table \texttt{p,h,K} SHA-256 \texttt{2166989580c5585d...}) and inside the Lean~4.35.0 kernel via a proved-sound SWAR (SIMD-within-a-register) certificate checker (\texttt{StrideSwar.lean} and \texttt{StrideCerts01.lean}--\texttt{StrideCerts10.lean}).
+\end{itemize}
+In \texttt{StrideSwar.lean}, for each prime $p$ and primitive root $g \bmod p$, a single natural number packs $p - 1$ sixteen-bit lanes tracking $y_m + T_{g^m}(j)$ simultaneously across all strides $h = g^m$ ($0 \le m < p - 1$); the cumulative legendre table (checked via Euler's criterion), discrete-logarithm permutation, generator completeness, window bounds, and complete prime coverage on $[5, 2600]$ (\texttt{cover\_ok}, proved with zero axioms) are all verified directly by \texttt{decide +kernel} (with zero \texttt{native\_decide}), and \texttt{std\_sound} proves that passing the certificate check implies $K(p, h) < K(p, 1)$ for all $h \notin \{0, 1, -1\}$. Combining \texttt{theorem1\_finite} ($13 \le p \le 2600$) with \texttt{theorem1\_large} ($p \ge 2601$) completes Theorem~\ref{thm:stride-max}.
+
+\begin{remark}[Companion non-periodic boundary inequality]
+For non-periodic finite intervals modulo~$5$ with $w(N) = w(N + 1) = 0$, dropping cyclicity introduces an explicit left boundary term: the companion module \texttt{TwistFiveVerified.lean} proves
+\[
+\Bigl|2 \sum_{0 \le i < N} \chi_5(i) w(i) - \bigl(w(0) - w(1)\bigr)\Bigr| \le \sum_{0 \le i < N} |w(i) - 2w(i + 1) + w(i + 2)|,
+\]
+with equality at $N = 4$ and $w = \mathbf{1}_{\{2,3\}}$.
+\end{remark}
+
+\subsection*{Formal verification summary}
+All $20$ modules of the \texttt{LegendreStride} Lean~4.35.0 formalization (Table~\ref{tab:lean}), together with the companion module \texttt{TwistFiveVerified.lean}, compile cleanly under \texttt{lean -DwarningAsError=true}, pass \texttt{leanchecker --tstack=400000}, and pass the independent external Rust proof checker \texttt{nanoda\_bin} ($34{,}698$ declarations across all $29$ audited root theorems, including all ten SWAR certificate shards \texttt{StrideCerts01}--\texttt{StrideCerts10}), using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}). Two additional soundness-proved external kernels, \texttt{con-leche --verified} and \texttt{con-ron --verified}, independently accept \texttt{TwistFiveVerified.lean} ($4{,}355$ declarations) and all $25$ non-table root declarations of \texttt{LegendreStride} ($33{,}042$ declarations: the entire analytic proof for $p \ge 2601$, Theorem~\ref{thm:duality} and its sharpness, SWAR checker soundness \texttt{core\_sound}/\allowbreak\texttt{std\_sound}, prime-range coverage \texttt{cover\_ok}/\allowbreak\texttt{finite\_list}, \texttt{theorem1\_five}, and \texttt{example13}); the ten $41{,}488$-bit packed SWAR data shards \texttt{certs01\_ok}--\texttt{certs10\_ok} rely on big-integer \texttt{Nat.shiftLeft}/\allowbreak\texttt{Nat.shiftRight} kernel primitives (supported in Lean~4, \texttt{leanchecker}, and \texttt{nanoda\_bin}, whereas \texttt{con-leche}/\allowbreak\texttt{con-ron} pin only \texttt{add/sub/\allowbreak mul/div/\allowbreak mod/beq/ble} and unfold bit shifts by Peano unary recursion) and are cross-checked by standalone exact Python arithmetic over all $110{,}092$ pairs.
+
+\begin{table}[ht]
+\centering
+\caption{Lean~4.35.0 formal verification modules for Theorems~\ref{thm:stride-max} and~\ref{thm:duality}.}\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\toprule
+Module(s) & Principal verified declarations \\
+\midrule
+\texttt{StrideDefs.lean} & \texttt{LegendreStride.theorem2\_bound}, \texttt{theorem2\_sharp\_int}, \texttt{K\_neg}, \texttt{K\_inv} \\
+\texttt{StrideFourier.lean}, \texttt{StrideFourier2.lean} & \texttt{tau\_sq}, \texttt{chi\_hat}, \texttt{fourier\_T}, \texttt{bound1}~\eqref{eq:Bh-upper-env}, \texttt{formula2}~\eqref{eq:B1-exact}, \texttt{K1\_lower} \\
+\texttt{StrideLiouville.lean}, \texttt{StrideLower.lean} & \texttt{conv\_ineq}, \texttt{Lam200}, \texttt{B1\_lower}~\eqref{eq:B1-lower} ($p \ge 2601$) \\
+\texttt{StrideUpper.lean} & \texttt{collinear}, \texttt{interior\_cases}, \texttt{nine\_eighths}, \texttt{Bh\_upper}, \texttt{theorem1\_large} \\
+\texttt{StrideSwar.lean}, \texttt{StrideCerts01..10.lean} & \texttt{core\_sound}, \texttt{std\_sound}, \texttt{certs01\_ok}--\texttt{certs10\_ok} ($183$ primes $13 \le p \le 2600$) \\
+\texttt{StrideTheorem1.lean}, \texttt{StrideExample13.lean} & \texttt{Swar.cover\_ok}, \texttt{theorem1\_finite}, \texttt{theorem1}, \texttt{theorem1\_five}, \texttt{example13} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Data and code availability}
+All $21$ Lean~4.35.0 source files (\texttt{Stride*.lean} and \texttt{TwistFiveVerified.lean}), certificate generation and verification scripts, and the SHA-256 manifest are archived in the companion artifact package (\texttt{03\_\allowbreak SL2F5\_\allowbreak Spin\_\allowbreak and\_\allowbreak Legendre\_\allowbreak Stride\_\allowbreak Full\_\allowbreak Lean}).
+
+\subsection*{Competing interests}
+The author declares no competing financial or non-financial interests.
+
+\subsection*{AI usage disclosure}
+During the preparation of this research and manuscript, large language model systems (Anthropic Claude and Google Gemini) were used for mathematical exploration, proof drafting, Lean~4 formalization (including the finite Dirichlet-convolution lower bound and the SWAR kernel certificate checker), verification scripting, adversarial auditing, and LaTeX typesetting. Every Lean~4 theorem in Table~\ref{tab:lean} was independently compiled from scratch and verified by the Lean~4.35.0 kernel, \texttt{leanchecker}, and \texttt{nanoda\_bin} (with all $25$ analytic, duality, soundness, and coverage declarations also verified by \texttt{con-leche --verified} and \texttt{con-ron --verified}) using standard axioms only. The written exposition, definition alignment, literature comparisons, and priority statements remain the responsibility of the human author and are submitted for standard independent peer review.
+
+\smallskip
+\noindent\emph{Revision note.} OpenAI Codex assisted with the corrections and supplementary checks. The supplementary Lean file proves the telescoping lower bound on every positive prefix from the first two weights and the termwise estimate. The earlier external checks apply to the archived sources. The supplement includes its own Lean compilation log.
+
+\begin{thebibliography}{99}
+
+\bibitem{BoberGoldmakher2013}
+J.~W.~Bober and L.~Goldmakher,
+\emph{The distribution of the maximum of character sums},
+Mathematika \textbf{59} (2013), no.~2, 427--442.
+
+\bibitem{Girstmair2003a}
+K.~Girstmair,
+\emph{Generalized Dedekind sums, correlation of $L$-series, and the Galois module of $\cot(\pi/N)\cot(m\pi/N)$},
+Acta Arith.\ \textbf{107} (2003), no.~1, 69--89.
+
+\bibitem{Girstmair2003b}
+K.~Girstmair,
+\emph{Zones of large and small values for Dedekind sums},
+Acta Arith.\ \textbf{109} (2003), no.~3, 299--308.
+
+\bibitem{Girstmair2017}
+K.~Girstmair,
+\emph{The largest values of Dedekind sums},
+Int.\ J.\ Number Theory \textbf{13} (2017), no.~6, 1579--1583.
+
+\bibitem{HL2024}
+A.~Hussain and Y.~Lamzouri,
+\emph{The limiting distribution of Legendre paths},
+J.\ \'Ec.\ polytech.\ Math.\ \textbf{11} (2024), 589--611; arXiv:2304.13025.
+
+\bibitem{MacMillanSondow2017}
+K.~MacMillan and J.~Sondow,
+\emph{Initial sums of the Legendre symbol: is $\min + \max \ge 0$?},
+Springer Proc.\ Math.\ Stat., Springer, Cham, 2017, pp.~205--213; doi:10.1007/978-3-319-68032-3\_14.
+
+\bibitem{MV1977}
+H.~L.~Montgomery and R.~C.~Vaughan,
+\emph{Exponential sums with multiplicative coefficients},
+Invent.\ Math.\ \textbf{43} (1977), no.~1, 69--82.
+
+\bibitem{Tsukerman2015}
+E.~Tsukerman,
+\emph{Fourier--Dedekind sums and an extension of Rademacher reciprocity},
+Ramanujan J.\ \textbf{37} (2015), no.~2, 421--460; arXiv:1307.5542.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1760 @@
+{
+  "AuditQ20.Ports.checked": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.packing": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.forced_toll": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.available": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.mem_slice": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.charge": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.internal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.exact_menu": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.exact_lattice": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.midpoint": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.only_mid": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.off_ink": [
+    "propext"
+  ],
+  "AuditQ20.Ports.blank_rule": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.of_network": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.to_network": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.pad_network": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.network_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.sample_len": [
+    "propext"
+  ],
+  "AuditQ20.Ports.sample_at": [
+    "propext"
+  ],
+  "AuditQ20.Ports.samples_none": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Row.lengths": [
+    "propext"
+  ],
+  "AuditQ20.Ports.of_row": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.mk_row": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.of_run": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.mk_run": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.panel_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.vertical": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.horizontal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.fanning": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.joining": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.seed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.checkBit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.gap.trans": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.fades.trans": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Row.split": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.fill_row": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.fill_out": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.pass_row": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.pass_out": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.left_run": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.left_out": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.right_run": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.right_out": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.stretch_pass": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.stretch_out": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.stretch_run": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.stretch_inv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.shifts.withLeft": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.toRight": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.toLeft": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.sizes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.height": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.stretched": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Plan.flat": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.port_one": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.port_zero": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.port_last": [
+    "propext"
+  ],
+  "AuditQ20.Ports.port_first": [
+    "propext"
+  ],
+  "AuditQ20.Ports.port_length": [
+    "propext"
+  ],
+  "AuditQ20.Ports.pair_run": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.pair_inv": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.length_out": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Plan.right_draw": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.left_draw": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.complete": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.sound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.network": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.to_lattice": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_right": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Plan.do_copy": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_merge": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_init": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Plan.do_test": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.rt1": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Plan.rt2": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Plan.rt3": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Plan.rt4": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Plan.rt5": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Plan.rt6": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Plan.rt7": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Plan.do_flip": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_dup": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_widen": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_pick": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_endcaps": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_widen_rev": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_NAND": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.rt8": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Plan.nand_exact": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_parity": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_first": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_last": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_cross": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.trailing_cost": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.trailing_act": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_discard": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.do_requireBit": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.wires_eq": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Plan.length_code": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Plan.pull_head": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.pull_next": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.pull_act": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.drain_act": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.pin_action": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.prepare_action": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Gates.builds": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Gates.close_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.costs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.pull_cost": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.drain_cost": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.prepare_cost": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Gates.build_cost": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Gates.close_cost": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.produce_proper": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.reduction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.total_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.extent_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.bounded_radius": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.produce_small": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.explicit_size": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.iterate_cap": [
+    "propext"
+  ],
+  "AuditQ20.Machine.W.int_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.W.pos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.W.ll": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.W.rr": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.W.len": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.W.app": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.W.lookup": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.W.list_append": [
+    "propext"
+  ],
+  "AuditQ20.Machine.W.list_len": [
+    "propext"
+  ],
+  "AuditQ20.Machine.W.list_look": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Exec.cost": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Exec.input": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Exec.output": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Poly.pow": [
+    "propext"
+  ],
+  "AuditQ20.Machine.Fast.cap_in": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.cap": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.eq": [
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.thenDo": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.pair": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.W.nat_size": [
+    "propext"
+  ],
+  "AuditQ20.Machine.Op.bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.prim": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.use": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.input": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.konst": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.L": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.R": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.branch": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.tree": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.congIn": [
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.useAt": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.cond": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.not": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.and": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.isLeaf": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.cat": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.len": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.item": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.numCap": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.plus": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.times": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.lt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.same": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.minus": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.inc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.dec": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.singleton": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.double": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Poly.val": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Poly.nat": [
+    "propext"
+  ],
+  "AuditQ20.Machine.Poly.childList": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.fold": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.split": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.loop": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.W.list_max": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.tab": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.from_entries": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.replicate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.map": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Exec.unique": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.flag_and": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.sumFin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.allFin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.zadd": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.zsub": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.zmul": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.zdiv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.zmod": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.zlt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.zeq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.zle": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.leN": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.znat": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.ndiv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.nmod": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.nmin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.nmax": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.npow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.W.subSize": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.tuple": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Machine.Fast.filtered": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.sz_header": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.sz_tree": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.debt_trailing": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.debt_pull": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.debt_prepare": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Plan.debt_drain": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Gates.debt_build": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeHead": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeSeq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeLeft": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeRight": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeTrailing": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeWires": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeDrain": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.pullCode_eq": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writePull": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.chooseForms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.inlets_size": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writePin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writePrepare": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Gates.word_est": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Box.input_bound": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Box.output_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeGates": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.code_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writePlan": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.read_size": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.code_lower": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writePrice": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.canvas_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.cells_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.fastTable": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.sheet_size": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeRep": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeAppend": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeMove": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writePairLine": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeKeepL": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeKeepR": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Page.decreasing": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Page.input_cost": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Page.image_cost": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Page.getArgs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Page.splitPage": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Page.getPanels": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.sheetCat": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writePage": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeRows": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.readCells": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.masterView": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.atInput": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.height": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.widthP": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.heightP": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.cell": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.side": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.sides_match": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.matching": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.tolls": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.limit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.field": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.look_ofFn": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.fastDelta": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.relief": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.roofZ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.radiusN": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.coarseZ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.surface": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.scan_point": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.View.limN": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.readDigit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.injectList": [
+    "propext"
+  ],
+  "AuditQ20.Ports.injectPoint": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Instance.injectWord": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writePoints": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.writeInstance": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.compile_spec": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.from_circuits": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.fixed_size": [
+    "propext"
+  ],
+  "AuditQ20.Ports.fixed_spec": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Family.fill_spec": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Family.fill_code": [
+    "propext"
+  ],
+  "AuditQ20.Ports.Family.from_bits": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Family.wireBits": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Family.fill_time": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.Instance.optimum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.hard_points": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.question20": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.cast_form": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.form_succ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.form_mix": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.form_symm": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.hit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.unit_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.unit_form": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.form_squash": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.eliminate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.form_back": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.cast_squash": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.cast_back": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.squash_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.back_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.cutoff_pos": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.findPivot": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.bounded_separate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.embed_lift": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.rate_cast": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.aff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.within_lift": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.form_linearity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.hull_in": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.outside": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.normal_surj": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.good_plain": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.test_Z": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.marks_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.choose_cut": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.node_spec": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.scalar_sum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.unique_tie": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.farther": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.corners_exact": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.flat_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.live_of_cut": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.enlarge": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.wall_exists": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.walls_exact": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.distinct_walls": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.maximal_face": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.face_touches": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.irredundant": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.bit_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.Answers.ofTest": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.Answers.iffOf": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.Answers.neg": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.Answers.both": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.Answers.imp": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.Answers.leZ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.Answers.ltZ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.Answers.eqZ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.Answers.forallF": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.Answers.existsF": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.readBounded": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.readChoices": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.readNormal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadVec.through": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadVec.atIndex": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadVec.coord": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadVec.equal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.readSumZ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadVec.rateF": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadList.through": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadList.length": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadList.atIndex": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadList.all_pts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadList.liveF": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadList.submarks": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadList.winnerF": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadList.nodeF": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadList.toV": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.ReadList.toH": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.mem_wall": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.correctV": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.correctH": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.box_fits": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.describe": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.all_times": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.strong_all": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Representation.journal_question20": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Ports.gap.refl": [],
+  "AuditQ20.Ports.fades.refl": [],
+  "AuditQ20.Ports.fades.append": [],
+  "AuditQ20.Ports.Rule.raise": [],
+  "AuditQ20.Ports.Row.raise": [],
+  "AuditQ20.Ports.Run.raise": [],
+  "AuditQ20.Ports.Run.append": [],
+  "AuditQ20.Ports.Run.split": [],
+  "AuditQ20.Ports.Row.append": [],
+  "AuditQ20.Ports.idle_succ": [],
+  "AuditQ20.Ports.idle_end": [],
+  "AuditQ20.Ports.port_erase": [],
+  "AuditQ20.Ports.shifts.pre": [],
+  "AuditQ20.Ports.tail_row": [],
+  "AuditQ20.Ports.Plan.do_left": [],
+  "AuditQ20.Ports.Plan.do_seq": [],
+  "AuditQ20.Ports.Plan.re_act": [],
+  "AuditQ20.Ports.Plan.re_cost": [],
+  "AuditQ20.Machine.Cap.mono": [],
+  "AuditQ20.Machine.Cap.compose": [],
+  "AuditQ20.Machine.Poly.base": [],
+  "AuditQ20.Machine.Poly.con": [],
+  "AuditQ20.Machine.Poly.le": [],
+  "AuditQ20.Machine.Poly.add": [],
+  "AuditQ20.Machine.Poly.mul": [],
+  "AuditQ20.Machine.Poly.subst": [],
+  "AuditQ20.Machine.Fast.subst": [],
+  "AuditQ20.Machine.Fast.rebase": [],
+  "AuditQ20.Machine.W.flag_size": [],
+  "AuditQ20.Machine.W.pair_sz": [],
+  "AuditQ20.Machine.Poly.pair": [],
+  "AuditQ20.Machine.Fast.ringZ": [],
+  "AuditQ20.Ports.Plan.re_tree": [],
+  "AuditQ20.Ports.Plan.re_debt": [],
+  "AuditQ20.Ports.Box.cases_word": []
+}

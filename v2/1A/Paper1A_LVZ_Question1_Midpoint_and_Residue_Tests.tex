@@ -1,0 +1,832 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Flt}{Flt}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Tslow}{T_{\mathrm{slow}}}
+
+\setlength{\emergencystretch}{4em}
+\tolerance=1500
+\begin{document}
+
+\title[Midpoint Condition and Residue Tests in MICP]{The Midpoint Condition, Exact Chromatic Thresholds, and Residue Tests in Mixed-Integer Convex Representability}
+
+\newcommand{\AuthorName}{Jae-Hwa Hong}
+\newcommand{\AuthorAddress}{Independent Researcher, Republic of Korea}
+\newcommand{\AuthorEmail}{entarohong@gmail.com}
+
+\author{\AuthorName}
+\address{\AuthorAddress}
+\email{\AuthorEmail}
+
+\date{First version December 20, 2026\quad Revised December 21, 2026}
+
+\subjclass[2020]{Primary 90C11, 90C25; Secondary 52A20, 11H06}
+\keywords{Mixed-integer convex programming, mixed-integer convex representability, midpoint lemma, chromatic thresholds, residue tests, Khinchine flatness theorem}
+
+\begin{abstract}
+We give a negative answer to Question~1 in Section~7 of Lubin, Vielma, and Zadik (\emph{Math.\ Oper.\ Res.}\ \textbf{47} (2022), no.~1, 720--749; arXiv:1706.05135v3, p.~33) on the class of compact star-shaped planar sets, and we establish a sharp chromatic and residue-test hierarchy for the same family of staircase sets:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Compact midpoint counterexample (Theorem~\ref{thm:q1}).} There exists a compact star-shaped set $S \subset [0,1]^2$ that admits a two-coloring in which every midpoint of same-color points belongs to $S$ (so every forbidden-midpoint family has cardinality at most $2$, attained sharply), yet admits no mixed-integer convex representation (MICP-R) with finitely many integer variables.
+\item \emph{Closed interior weight intervals (Theorems~\ref{thm:all-bands} and~\ref{thm:two-color}).} There exists a single compact star-shaped set $T \subset [0,1]^2$ with midpoint bound~$2$ and no MICP-R such that for every $\delta > 0$ there exist $n \in \N$ and a coloring $c : T \to \{1,\dots,n\}$ safe simultaneously for all weights in $[\delta, 1-\delta]$ (quantifier order $\forall\delta\,\exists c$, not $\exists c\,\forall\delta$). Conversely, for any fixed $\delta > 0$, a compact star-shaped subset $X_\delta \subseteq T$ with no MICP-R admits a \emph{two-coloring} safe on $[\delta, 1-\delta]$.
+\item \emph{Exact tip-to-whole chromatic law and rationality-free all-$d$ impossibility (Theorem~\ref{thm:stair}).} For any contracting scale sequence ($t_0 = 1$, $0 < 2t_{i+1} \le t_i$), constant step-height factor $0 < h \le 1$, and weight parameter $1/2 \le L < 1$, tip $k$-colorability on $[1-L, L]$ holds if and only if $h \ge F_L(t_{i+k}/t_i)$ for all $i$ (reducing to the single test $h \ge F_L(t_k)$ when $t_{i+j} \le t_i t_j$), finite colorability holds if and only if $h > L$, and for $L < h < 1$ the minimum color count of the entire set exceeds the tip minimum by exactly one. Moreover, for $0 < h < 1$ and every finite $d \ge 0$, no convex set $C \subseteq \R^{2+d}$ (closed or not) represents the staircase. For compact $X(h)$ this all-$d$ non-representability also follows directly from the characterization of Xu, Wei, and Yu (arXiv:2612.03152v2, Theorem~2.1 and Proposition~2.5, which likewise do not require closedness); we give an independent self-contained proof.
+\item \emph{Insufficiency of the all-denominator residue test (Theorem~\ref{thm:slow}, Lemma~\ref{lem:L}, and Corollary~\ref{cor:slow-all-d}).} With exponentially decaying losses $\ell_i = 2^{-(i+3)}$, the compact star-shaped set $\Tslow \subset [0,1]^2$ passes the residue test $R(\Tslow, d)$ for every $d \ge 1$---using at most $m$ colors, and indeed at most $\lfloor \log_2 m \rfloor + 2$ colors, on the band $[1/m, 1-1/m]$ for every $m \ge 2$---yet is not a finite union of convex sets and admits no finite-dimensional MICP-R. Non-representability for $d=1$ is elementary; for general $d \ge 1$ it also follows from the characterization of Xu, Wei, and Yu (arXiv:2612.03152v2, Theorem~2.1), and we give an independent inductive lattice argument via Khinchine's flatness theorem.
+\end{enumerate}
+All main results---Theorems~\ref{thm:q1}--\ref{thm:slow}, Proposition~\ref{prop:quant-order}, Lemma~\ref{lem:L}, and Corollary~\ref{cor:slow-all-d} (without assuming closedness of the lifted convex set and allowing an arbitrary real vector space of continuous auxiliary variables)---have been formally verified in Lean~4.35.0 and independently re-checked by \texttt{leanchecker} and three external kernel checkers (\texttt{nanoda\_bin}, \texttt{con-leche}, and \texttt{con-ron}); for Lemma~\ref{lem:L}, the Lean proof uses a direct torus-pigeonhole induction while Section~\ref{sec:slow} presents an independent written proof via Khinchine's flatness theorem.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Definitions, and Residue Tests}\label{sec:intro}
+
+Understanding which subsets of Euclidean space can be modeled in mixed-integer convex programming (MICP) is a foundational problem in mathematical optimization. Following Lubin, Vielma, and Zadik~\cite{LVZ2022}, let us recall the exact definition of representability.
+
+\begin{definition}[MICP representability; {\cite[Definition~1.1, p.~2]{LVZ2022}}]\label{def:micpr}
+A set $X \subseteq \R^2$ is \emph{mixed-integer convex representable} (MICP-R) if there exist nonnegative integers $p, d \in \Z_{\ge 0}$ and a closed convex set $K \subseteq \R^2 \times \R^d \times \R^p$ such that
+\begin{equation}\label{eq:micpr}
+x \in X \iff \exists z \in \Z^d,\ \exists y \in \R^p,\quad ((x,z), y) \in K.
+\end{equation}
+\end{definition}
+
+\begin{remark}[Notation and hypotheses]\label{rem:notation}
+In~\cite[p.~7]{LVZ2022}, the authors define $\N = \{1, 2, \dots\}$ and write $n, p, d \in \N$ in Definition~1.1, while writing $d, p \in \Z_+ = \{0, 1, 2, \dots\}$ in Theorem~4.1 (p.~8). Throughout this paper we write $\N = \{0, 1, 2, \dots\}$ for indexing sequences and allow $p, d \in \Z_{\ge 0}$ in Definition~\ref{def:micpr}. All real points $x \in \R^2$ are tested and integer witnesses $z \in \Z^d$ are unbounded. Moreover, our impossibility proofs hold without assuming $K$ is closed and when $\R^p$ is replaced by an arbitrary real vector space $F$. (For convenience we interchange the order of the continuous and integer auxiliary blocks relative to~\cite{LVZ2022}.)
+\end{remark}
+
+A subset $R \subseteq X$ is called a \emph{$w$-strongly nonconvex} (or \emph{forbidden-midpoint}) family~\cite[Definition~4.2, p.~11]{LVZ2022} if $|R| = w$ and $(p+q)/2 \notin X$ for all distinct $p, q \in R$. The Midpoint Lemma~\cite[Lemma~4.1, p.~12]{LVZ2022} shows that any MICP-R of $X$ using $d$ integer variables satisfies $|R| \le 2^d$, i.e., $d \ge \lceil \log_2 w \rceil$. In Section~7 of~\cite[p.~33]{LVZ2022}, the authors ask:
+
+\begin{quote}
+\emph{Question~1.} ``The `midpoint lemma' (Lemma~4.1) developed a simple necessary condition for MICP representability. Is it also a sufficient condition?''
+\end{quote}
+
+The question concerns families of distinct points whose pairwise midpoints all lie outside $X$. A single pair with a missing midpoint precludes convexity, but it need not preclude mixed-integer convex representability. Our example bounds the size of every such family by two, including families with no prior finiteness assumption, yet rules out every finite number of integer variables.
+
+The Midpoint Lemma arises from parity of integer witnesses modulo~$2$. Its natural higher-denominator generalization is the residue test.
+
+\begin{definition}[Residue test $R(X, d)$]\label{def:residue}
+Let $X \subseteq \R^2$ and $d \in \Z_{\ge 0}$. For an integer $m \ge 2$, a coloring $c : X \to \{1, \dots, m^d\}$ is called \emph{$m$-grid safe} if whenever $p, q \in X$ satisfy $c(p) = c(q)$, every rational convex combination
+\[
+\Bigl(1 - \frac{k}{m}\Bigr)p + \frac{k}{m}q \qquad (0 \le k \le m)
+\]
+belongs to $X$. We say that $X$ \emph{passes the residue test $R(X, d)$} if for every integer $m \ge 2$ there exists an $m$-grid safe coloring of $X$ using at most $m^d$ colors. Similarly, for $\delta \in (0, 1/2]$, we say that a coloring $c : X \to \{1, \dots, n\}$ is \emph{safe on $[\delta, 1-\delta]$} if whenever $c(p) = c(q)$, the entire segment $\{ap + (1-a)q : \delta \le a \le 1-\delta\}$ is contained in $X$.
+\end{definition}
+
+\begin{lemma}[Necessity of the residue test]\label{lem:res-nec}
+Let $F$ be a real vector space, let $d \in \Z_{\ge 0}$, and let $K \subseteq (\R^2 \times \R^d) \times F$ be convex. If $X = \{x \in \R^2 : \exists z \in \Z^d,\,\exists y \in F,\,((x,z),y) \in K\}$, then $X$ passes $R(X, d)$. In particular, if $X$ contains $N$ points such that every pair admits a forbidden division $(1 - k/m)p + (k/m)q \notin X$ ($1 \le k \le m-1$), then $N \le m^d$.
+\end{lemma}
+
+\begin{proof}
+Fix $m \ge 2$. For each $x \in X$, choose one witness pair $(z(x), y(x)) \in \Z^d \times F$ such that $((x, z(x)), y(x)) \in K$, and define $c(x) \in (\Z/m\Z)^d$ by reducing each coordinate of $z(x)$ modulo~$m$. Since $|(\Z/m\Z)^d| = m^d$, this uses at most $m^d$ colors.
+
+If $p, q \in X$ satisfy $c(p) = c(q)$, then for every coordinate $r \in \{1, \dots, d\}$ we have $m \mid (z(q)_r - z(p)_r)$. Write $z(q)_r - z(p)_r = m \alpha_r$ with $\alpha_r \in \Z$. For any integer $k$ with $0 \le k \le m$, put $\lambda = k/m \in [0,1]$ and define $w_r = z(p)_r + k \alpha_r \in \Z$. Then
+\[
+w_r = z(p)_r + \frac{k}{m}(z(q)_r - z(p)_r) = (1 - \lambda)z(p)_r + \lambda z(q)_r.
+\]
+By convexity of $K$, the point
+\[
+\bigl(((1-\lambda)p + \lambda q,\, w),\, (1-\lambda)y(p) + \lambda y(q)\bigr)
+\]
+belongs to $K$, so $(1-\lambda)p + \lambda q \in X$. The final assertion follows by the pigeonhole principle: no two of the $N$ points can share the same color.
+\end{proof}
+
+\subsection*{Context and related work}
+For arbitrary nonclosed sets, Question~1 admits an elementary descriptive-set-theoretic negative answer: the open unit disk together with a non-Borel subset of its boundary is convex (by strict convexity of the circle), hence satisfies the midpoint condition trivially, yet is non-Borel, whereas every set satisfying~\eqref{eq:micpr} is $\sigma$-compact (intersecting the closed set $K$ with closed boxes $[-R, R]^{2+d+p}$ for $R \in \Z_{\ge 1}$ before projecting). Focusing on \emph{compact star-shaped planar sets} rules out such topological pathologies and provides a direct geometric obstruction.
+
+Notice also the crucial distinction between missing \emph{segments} and missing \emph{midpoints}: in the work of Cibulka, Korbel\'a\v{r}, Kyn\v{c}l, M\'esz\'aros, Stola\v{r}, and Valtr~\cite{CKMSV2014}, forbidden segments obstruct convexity and finite convex covers; in our constructions $S$, $T$, $X_\delta$, and $\Tslow$ (Sections~\ref{sec:q1}--\ref{sec:two-color} and~\ref{sec:slow}), every pair of distinct tips in the set has its midpoint inside the set while admitting forbidden convex combinations outside the set.
+
+Finally, Question~2 of~\cite[p.~33]{LVZ2022}---characterizing compact MICP-R sets via finite unions of compact convex sets---was recently resolved by Xu, Wei, and Yu~\cite[Theorem~2.1]{XWY2026}. Our Theorems~\ref{thm:q1}--\ref{thm:slow} address Question~1 and the residue-test hierarchy, which~\cite{XWY2026} does not consider; these are the new contributions of this paper. Non-representability in every dimension of our compact staircases, which admit no finite convex cover, also follows from~\cite[Theorem~2.1]{XWY2026}; its key step~\cite[Proposition~2.5]{XWY2026} already allows a non-closed lifted convex set and makes no rationality assumption. We nevertheless include self-contained all-$d$ proofs (Theorem~\ref{thm:stair}(iv) and Corollary~\ref{cor:slow-all-d}) that are independent of~\cite{XWY2026}.
+
+\subsection*{Reader's roadmap and notation guide}
+All five compact star-shaped constructions in this paper share the same staircase template~\eqref{eq:staircase} inside the unit square $B = [0,1]^2$, differing only in how rapidly the step-height losses vanish (Table~\ref{tab:staircase-roadmap}).
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of the planar staircase constructions analyzed in this paper.}\label{tab:staircase-roadmap}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Set (ref.) & Step heights $h_i$ & Tests passed & Color count & Obstruction / limit \\
+\midrule
+$S$ (Thm.~\ref{thm:q1}) & $\frac{5}{8}t_i^2$ & Midpoint ($m=2$) & $2$ (sharp) & Fails $m=3$ ($N \le 3^d$) \\
+$T$ (Thm.~\ref{thm:all-bands}) & $(1 - 4/m_{k(i)})t_i^2$ & Every fixed $[\delta,1-\delta]$ & $N(\delta)+2$ & $\exists c\,\forall\delta$ fails (Prop.~\ref{prop:quant-order}) \\
+$X_\delta$ (Thm.~\ref{thm:two-color}) & $T \cap (P \cup \{x \le t_N\})$ & Prescribed $[\delta,1-\delta]$ & $2$ & Fails $m_D$ ($D=N+d$) \\
+$X(ht_i^2)$ (Thm.~\ref{thm:stair}) & $h t_i^2$ ($0<h<1$) & Exact $h \ge F_L(t_{n+k}/t_n)$ & $\chi_{\mathrm{tip}}+1$ & All $d \ge 0$, no closure/$\Q$ \\
+$\Tslow$ (Thm.~\ref{thm:slow}) & $(1 - 2^{-(i+3)})t_i^2$ & All $R(\Tslow, d)$, $d \ge 1$ & $\lfloor\log_2 m\rfloor + 2$ & All $d \ge 0$ (Cor.~\ref{cor:slow-all-d}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To prevent symbol collisions across sections, we keep the following notation fixed:
+\begin{itemize}
+\item $B = [0,1]^2$ denotes the ambient unit square, whereas $B_i = A_{2i} = 5q_{2i}+4$ denotes the negative Pell denominator defining the horizontal scale $t_i = 9/B_i$ in~\eqref{eq:pell-scale};
+\item $P = \{(x,y) \in \R^2 : x^2 \le y\}$ is the convex parabolic cap, $E_i = \{x \le t_i,\ y \ge h_i\}$ is the $i$-th upper-left step, and $v_i = (t_i, h_i)$ is the $i$-th staircase tip;
+\item $K \subseteq (\R^2 \times \R^d) \times F$ denotes the lifted convex set (not assumed closed in our impossibility proofs), with $d$ integer variables and continuous auxiliary variables in a real vector space $F$.
+\end{itemize}
+
+\subsection*{Organization}
+Section~\ref{sec:scales} constructs the negative Pell scale sequence and establishes compactness, star-shapedness, submultiplicativity, and the window exclusion lemma for our staircases $X(h)$. Section~\ref{sec:q1} proves Theorem~\ref{thm:q1} (sharp two-color counterexample to Question~1). Section~\ref{sec:bands} proves Theorem~\ref{thm:all-bands} (passing every fixed interior interval $[\delta, 1-\delta]$). Section~\ref{sec:two-color} proves Theorem~\ref{thm:two-color} (two colors for any prescribed $[\delta, 1-\delta]$). Section~\ref{sec:stair} proves Theorem~\ref{thm:stair} (exact tip-to-whole chromatic shift and rationality-free all-$d$ impossibility for constant step-height ratio $h$). Section~\ref{sec:slow} proves Theorem~\ref{thm:slow}, Lemma~\ref{lem:L}, and Corollary~\ref{cor:slow-all-d} (insufficiency of the all-denominator residue test $R(X, d)$ for every $d \ge 1$). Section~\ref{sec:declarations} summarizes the formal verification status and states disclosures.
+
+\section{Negative Pell Scales and Compact Star-Shaped Staircases}\label{sec:scales}
+
+Define a sequence $(r_j, q_j) \in \Z^2$ for $j \ge 0$ by
+\[
+(r_0, q_0) = (1, 1), \qquad
+(r_{j+1}, q_{j+1}) = (3r_j + 2q_j,\ 4r_j + 3q_j).
+\]
+Set $A_j = 5q_j + 4$ (so $A_0 = 9$, $A_1 = 39$, $A_2 = 209$, $A_3 = 1199$, $A_4 = 6969, \dots$), put $B_i = A_{2i}$ for $i \ge 0$, and define the scale sequence
+\begin{equation}\label{eq:pell-scale}
+t_i = \frac{9}{B_i} = \frac{9}{A_{2i}} \qquad (i \ge 0).
+\end{equation}
+
+\begin{proposition}[Properties of the negative Pell scale]\label{prop:pell}
+For all $i, j, k \ge 0$:
+\begin{enumerate}[label=(\roman*)]
+\item $r_j \ge 1$, $q_j \ge 1$, $q_j^2 + 1 = 2r_j^2$, and $(q_j)_{j \ge 0}$ is strictly increasing with $A_j \ge 2^j$.
+\item $t_0 = 1$, $t_i > 0$, $\lim_{i \to \infty} t_i = 0$, and $10t_j \le t_i$ whenever $i < j$.
+\item The sequence $B_i = A_{2i}$ satisfies $B_0 = 9$, $B_1 = 209$, and
+\begin{equation}\label{eq:B-rec}
+B_{i+2} = 34B_{i+1} - B_i - 128.
+\end{equation}
+\item The consecutive ratios $t_{i+1}/t_i = B_i / B_{i+1}$ are non-increasing, and the scale is submultiplicative: $t_{i+j} \le t_i t_j$ for all $i, j \ge 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Positivity and strict monotonicity of $(q_j)$ follow immediately by induction from $q_{j+1} = 4r_j + 3q_j > q_j$. For the Pell identity, $q_0^2 - 2r_0^2 = -1$ and
+\[
+q_{j+1}^2 - 2r_{j+1}^2 = (4r_j + 3q_j)^2 - 2(3r_j + 2q_j)^2 = q_j^2 - 2r_j^2 = -1.
+\]
+For the growth bound, $A_0 = 9 \ge 1 = 2^0$, and $A_{j+1} = 5(4r_j + 3q_j) + 4 = 20r_j + 15q_j + 4 \ge 10q_j + 8 = 2A_j \ge 2^{j+1}$.
+
+(ii) Clearly $t_0 = 9/A_0 = 1$, $t_i > 0$, and $0 < t_i \le 9 \cdot 2^{-2i} \to 0$. Two steps of the recurrence give
+\begin{equation}\label{eq:two-step}
+(r_{k+2}, q_{k+2}) = (17r_k + 12q_k,\ 24r_k + 17q_k).
+\end{equation}
+Hence
+\[
+A_{k+2} - 10A_k = (120r_k + 85q_k + 4) - (50q_k + 40) = 120r_k + 35q_k - 36 > 0,
+\]
+since $r_k, q_k \ge 1$. For any $i < j$, we have $2i + 2 \le 2j$, so monotonicity of $(A_k)$ yields $10B_i = 10A_{2i} \le A_{2i+2} \le A_{2j} = B_j$, which rearranges to $10t_j \le t_i$.
+
+(iii) From~\eqref{eq:two-step}, $(r_{2i}, q_{2i})^\top$ evolves by the matrix $M = \bigl(\begin{smallmatrix} 17 & 12 \\ 24 & 17 \end{smallmatrix}\bigr)$, which has $\operatorname{tr}(M) = 34$ and $\det(M) = 17^2 - 12 \cdot 24 = 1$. By the Cayley--Hamilton theorem, $M^2 - 34M + I = 0$, so $q_{2i+4} = 34q_{2i+2} - q_{2i}$. Multiplying by $5$ and adding $4$ gives
+\[
+B_{i+2} = 5q_{2i+4} + 4 = 34(5q_{2i+2} + 4) - (5q_{2i} + 4) - 32 \cdot 4 = 34B_{i+1} - B_i - 128.
+\]
+Direct evaluation gives $B_0 = 9$, $B_1 = 5(41) + 4 = 209$, and $B_2 = 34(209) - 9 - 128 = 6969$.
+
+(iv) Note that $B_0 B_2 - B_1^2 = 9 \cdot 6969 - 209^2 = 62721 - 43681 = 19040 > 0$. By~\eqref{eq:B-rec}, for every $i \ge 0$,
+\begin{align*}
+(B_{i+1} B_{i+3} - B_{i+2}^2) - (B_i B_{i+2} - B_{i+1}^2)
+&= B_{i+1}(34B_{i+2} - B_{i+1} - 128) - B_{i+2}^2 - B_i B_{i+2} + B_{i+1}^2 \\
+&= B_{i+2}(34B_{i+1} - B_i - B_{i+2}) - 128B_{i+1} \\
+&= 128(B_{i+2} - B_{i+1}) > 0,
+\end{align*}
+since $B_{i+2} \ge 10B_{i+1} > B_{i+1}$. By induction, $B_{i+1}^2 \le B_i B_{i+2}$ for all $i \ge 0$, so
+\[
+\frac{t_{i+2}}{t_{i+1}} = \frac{B_{i+1}}{B_{i+2}} \le \frac{B_i}{B_{i+1}} = \frac{t_{i+1}}{t_i}.
+\]
+Thus $i \mapsto t_{i+1}/t_i$ is non-increasing. Submultiplicativity $t_{i+j} \le t_i t_j$ now follows by induction on $j$: the base case $j = 0$ is $t_i \le t_i t_0 = t_i$, and for the inductive step,
+\[
+\frac{t_{i+j+1}}{t_{i+j}} \le \frac{t_{j+1}}{t_j}
+\implies t_{i+j+1} \le \frac{t_{i+j}}{t_j} t_{j+1} \le t_i t_{j+1}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Scale separation thresholds]\label{rem:scale-thresholds}
+The geometric arguments in Sections~\ref{sec:q1}, \ref{sec:bands}, \ref{sec:two-color}, and~\ref{sec:slow} use only the properties $t_0 = 1$, $t_i > 0$, $t_i \to 0$, and $10t_j \le t_i$ for $i < j$ (so they apply equally to any geometric sequence $t_i = r^i$ with $0 < r \le 1/10$). In the proof of Theorem~\ref{thm:q1}, the algebraic step $s^2 + u^2 \ge 8su$ holds whenever $0 < u/s \le 4 - \sqrt{15} \approx 0.127$ (and under $0 < u \le s$, holds if and only if $u/s \le 4 - \sqrt{15}$, so this threshold is sharp for that inequality under contraction, though we do not claim it is the exact threshold for Theorem~\ref{thm:q1} itself). By contrast, $r = 1/2$ does \emph{not} suffice for Theorem~\ref{thm:q1}: for $t_i = 2^{-i}$ and $h_i = \frac{5}{8}t_i^2$, the three tips $v_0 = (1, 5/8)$, $v_1 = (1/2, 5/32)$, and $v_2 = (1/4, 5/128)$ have pairwise midpoints
+\[
+\frac{v_0+v_1}{2} = \Bigl(\frac{3}{4}, \frac{25}{64}\Bigr),\qquad
+\frac{v_0+v_2}{2} = \Bigl(\frac{5}{8}, \frac{85}{256}\Bigr),\qquad
+\frac{v_1+v_2}{2} = \Bigl(\frac{3}{8}, \frac{25}{256}\Bigr),
+\]
+all three of which lie strictly outside $X(h)$ (as $x > t_{i+1}$, $y < h_i$, and $y < x^2$ in each case), giving a forbidden-midpoint family of size at least~$3$. Only Theorem~\ref{thm:stair} in Section~\ref{sec:stair} operates under the weaker contraction hypothesis $0 < 2t_{i+1} \le t_i$ (i.e., $0 < r \le 1/2$).
+\end{remark}
+
+For any positive strictly decreasing sequence $(t_i)_{i \ge 0}$ with $t_0 = 1$ and $t_i \to 0$, and any strictly decreasing sequence $(h_i)_{i \ge 0}$ with $0 < h_i \le t_i^2$, define inside the unit square $B = [0,1]^2$:
+\[
+P = \{(x, y) \in \R^2 : x^2 \le y\}, \qquad
+E_i = \{(x, y) \in \R^2 : x \le t_i,\ y \ge h_i\},
+\]
+and the staircase set
+\begin{equation}\label{eq:staircase}
+X(h) = B \cap \Bigl(P \cup \bigcup_{i \ge 0} E_i\Bigr),
+\end{equation}
+with \emph{tips} $v_i = (t_i, h_i) \in X(h)$ for each $i \ge 0$ (see Figure~\ref{fig:staircase}).
+
+\begin{proposition}[Compactness, star-shapedness, and window exclusion]\label{prop:basic-stair}
+For any such sequences $(t_i)$ and $(h_i)$:
+\begin{enumerate}[label=(\roman*)]
+\item The set $X(h)$ satisfies the closed representation
+\begin{equation}\label{eq:closed-rep}
+X(h) = B \cap \Bigl(P \cup \bigcap_{i \ge 0} \bigl(\{x \le t_{i+1}\} \cup \{y \ge h_i\}\bigr)\Bigr).
+\end{equation}
+In particular, $X(h)$ is compact.
+\item If $p \in X(h)$ and $q \in B$ satisfy $q_1 \le p_1$ and $q_2 \ge p_2$, then $q \in X(h)$. Consequently, $X(h)$ is star-shaped about $(0,1)$.
+\item \emph{(Window exclusion.)} If $(x,y) \in \R^2$ and $i \ge 0$ satisfy
+\begin{equation}\label{eq:window-excl}
+t_{i+1} < x, \qquad y < h_i, \qquad y < x^2,
+\end{equation}
+then $(x,y) \notin X(h)$. In particular, when $10t_j \le t_i$ for all $i < j$, the condition $t_i/10 < x$, $y < h_i$, $y < x^2$ forces $(x,y) \notin X(h)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Note that $(0,0) \in P$ lies in both sides of~\eqref{eq:closed-rep} (though not in $\bigcup_i E_i$, since $h_i > 0$). For the forward inclusion, suppose $(x,y) \in E_j$ and fix any $i \ge 0$. If $j \le i$, then $y \ge h_j \ge h_i$; if $j > i$, then $j \ge i+1$, so $x \le t_j \le t_{i+1}$. Hence $(x,y)$ lies in the intersection on the right-hand side of~\eqref{eq:closed-rep}.
+
+For the reverse inclusion, suppose $(x,y) \in B$ lies in the intersection and $(x,y) \notin P$. Since $x \ge 0$ and $y \ge 0$, we cannot have $x = 0$ (as $0^2 \le y$ would put $(x,y) \in P$), so $x > 0$. Because $t_i \to 0$, there exists a smallest index $i \ge 0$ such that $t_{i+1} < x$. By minimality of $i$ (and $x \le 1 = t_0$ when $i = 0$), we have $x \le t_i$. Applying the $i$-th disjunction and ruling out $x \le t_{i+1}$ gives $y \ge h_i$, so $(x,y) \in E_i$.
+
+Each set $P$ and $\{x \le t_{i+1}\} \cup \{y \ge h_i\}$ is closed, so the right-hand side of~\eqref{eq:closed-rep} is a closed subset of the compact box $B$, hence compact.
+
+(ii) If $p \in P$, then $0 \le q_1 \le p_1$ gives $q_1^2 \le p_1^2 \le p_2 \le q_2$, so $q \in P$. If $p \in E_i$, then $q_1 \le p_1 \le t_i$ and $q_2 \ge p_2 \ge h_i$, so $q \in E_i$. For any $p \in X(h)$ and $\lambda \in [0,1]$, the point $q = (1-\lambda)p + \lambda(0,1)$ lies in $B$ and satisfies $q_1 = (1-\lambda)p_1 \le p_1$ and $q_2 = (1-\lambda)p_2 + \lambda \ge p_2$, hence $q \in X(h)$.
+
+(iii) The inequality $y < x^2$ excludes $P$. For any $j \le i$, monotonicity of $(h_k)$ gives $y < h_i \le h_j$, excluding $E_j$. For any $j > i$, monotonicity of $(t_k)$ gives $t_j \le t_{i+1} < x$, excluding $E_j$. When $10t_j \le t_i$ for $i < j$, we have $t_{i+1} \le t_i/10$, giving the final assertion.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=5.8]
+  % Unit square B = [0,1]^2
+  \fill[gray!10] (0,0) rectangle (1,1);
+  % Forbidden window for i=0: t_1 < x, y < h_0, y < x^2
+  \fill[yellow!22] (0.10,0) -- (0.79057,0) -- (0.79057,0.625) -- plot[domain=0.79057:0.10,samples=35] (\x,{\x*\x}) -- cycle;
+  % Step E_0 \ P (blue class)
+  \fill[blue!18] (0.79057,0.625) -- (1,0.625) -- (1,1) -- plot[domain=1:0.79057,samples=20] (\x,{\x*\x}) -- cycle;
+  % Step E_1 \ P (blue class)
+  \fill[blue!18] (0.07906,0.00625) -- (0.10,0.00625) -- (0.10,0.01) -- plot[domain=0.10:0.07906,samples=10] (\x,{\x*\x}) -- cycle;
+  % Parabolic cap P cap B (red class)
+  \fill[red!14] (0,1) -- (0,0) -- plot[domain=0:1,samples=50] (\x,{\x*\x}) -- cycle;
+  % Boundaries
+  \draw[thick] (0,0) rectangle (1,1);
+  \draw[red!70!black,thick] plot[domain=0:1,samples=50] (\x,{\x*\x});
+  \draw[blue!70!black,thick] (0.79057,0.625) -- (1,0.625) -- (1,1);
+  \draw[blue!70!black,thick] (0.07906,0.00625) -- (0.10,0.00625) -- (0.10,0.01);
+  % Window guide lines
+  \draw[dotted,gray!70!black] (0.10,0) -- (0.10,0.625);
+  \draw[dotted,gray!70!black] (0.10,0.625) -- (0.79057,0.625);
+  % Star-shapedness rays from (0,1)
+  \draw[dashed,gray!60!black] (0,1) -- (1,0.625);
+  \draw[dashed,gray!60!black] (0,1) -- (0.10,0.00625);
+  % Chord [v_0, v_1]
+  \draw[thick,dashed] (0.10,0.00625) -- (1,0.625);
+  % Key points
+  \fill[black] (0,1) circle (0.013);
+  \node[above left,font=\scriptsize] at (0,1) {$(0,1)$};
+  \fill[blue!75!black] (1,0.625) circle (0.014);
+  \node[right,font=\scriptsize] at (1,0.625) {$v_0 = (1, \tfrac{5}{8})$};
+  \fill[blue!75!black] (0.10,0.00625) circle (0.014);
+  \node[below right,font=\scriptsize] at (0.11,0.00625) {$v_1$};
+  % Midpoint m = (0.55, 0.315625) > 0.3025 = 0.55^2 (inside P!)
+  \fill[red!75!black] (0.55,0.315625) circle (0.014);
+  \node[above left,font=\scriptsize,red!70!black] at (0.55,0.32) {$m = \frac{v_0+v_1}{2} \in P$};
+  % Trisection point w = (0.70, 0.41875) < 0.49 = 0.70^2 (outside X(h)!)
+  \draw[black,very thick] (0.686,0.40475) -- (0.714,0.43275);
+  \draw[black,very thick] (0.686,0.43275) -- (0.714,0.40475);
+  \node[below right,font=\scriptsize] at (0.70,0.41) {$w = \frac{2v_0+v_1}{3} \notin X(h)$};
+  % Region labels
+  \node[font=\footnotesize,red!70!black] at (0.28,0.68) {$P \cap B$ (red)};
+  \node[font=\scriptsize,blue!70!black] at (0.90,0.85) {$E_0$};
+  \node[font=\scriptsize,black!75] at (0.52,0.12) {forbidden window};
+  \node[font=\scriptsize,black!75] at (0.52,0.06) {$\{t_1 < x,\ y < h_0,\ y < x^2\}$};
+  \node[font=\scriptsize] at (0.86,0.97) {$y = x^2$};
+  \node[below,font=\scriptsize] at (0.10,0) {$t_1$};
+  \node[below,font=\scriptsize] at (1,0) {$t_0 = 1$};
+  \node[left,font=\scriptsize] at (0,0.625) {$h_0$};
+  \node[left,font=\scriptsize] at (0,0.02) {$0$};
+\end{tikzpicture}
+\caption{Exact geometry of the staircase $X(h) = B \cap (P \cup \bigcup_i E_i)$ for Theorem~\ref{thm:q1} ($h_i = \frac{5}{8}t_i^2$), plotted at the scale-separation threshold $t_0 = 1$, $t_1 = 0.10 = t_0/10$ (the negative Pell sequence has the even smaller ratio $t_1 = 9/209 \approx 0.043$). To scale, the midpoint $m = (0.55, 0.315625)$ lies strictly inside the red parabolic cap $P$ (since $0.55^2 = 0.3025 < 0.315625$), ensuring the two-coloring is midpoint-safe, while the trisection point $w = (0.70, 0.41875)$ falls strictly inside the shaded forbidden window below $y = x^2$ (since $0.70^2 = 0.49 > 0.41875$), obstructing every finite-dimensional MICP-R.}\label{fig:staircase}
+\end{figure}
+
+\section{A Sharp Two-Color Midpoint Counterexample}\label{sec:q1}
+
+\begin{theorem}[Negative answer to Question~1 on compact star-shaped planar sets]\label{thm:q1}
+Let $(t_i)_{i \ge 0}$ be the negative Pell scale~\eqref{eq:pell-scale}, let $h_i = \frac{5}{8} t_i^2$, and set $S = X(h)$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $S$ is compact and star-shaped about $(0,1)$.
+\item There is a two-coloring of $S$ such that the midpoint of any two same-color points belongs to $S$. In particular, every forbidden-midpoint family $R \subseteq S$ has $|R| \le 2$.
+\item The bound $2$ is sharp: the points $(1, 5/8)$ and $(1/2, 1/4)$ belong to $S$, while their midpoint $(3/4, 7/16)$ lies outside $S$.
+\item For every $d \in \Z_{\ge 0}$, every real vector space $F$, and every convex set $K \subseteq (\R^2 \times \R^d) \times F$, any subset of $S$ represented by $K$ that contains the first $N$ tips $v_0, \dots, v_{N-1}$ satisfies $N \le 3^d$. In particular, $S$ admits no MICP-R with finitely many integer variables, and is not a finite union of convex sets.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $10t_j \le t_i$ for $i < j$ by Proposition~\ref{prop:pell}(ii), we have $h_j = \frac{5}{8}t_j^2 \le \frac{5}{800}t_i^2 < \frac{5}{8}t_i^2 = h_i$ and $0 < h_i \le t_i^2$, so (i) follows from Proposition~\ref{prop:basic-stair}.
+
+(ii) Color $P \cap B$ red and $S \setminus P$ blue. Since $P \cap B$ is convex, the midpoint of any two red points lies in $P \cap B \subseteq S$. Now let $p, q \in S \setminus P$ be blue, so $p \in E_i$ and $q \in E_j$ for some $i, j \ge 0$. If $i = j$, then $(p+q)/2 \in E_i \cap B \subseteq S$ by convexity of $E_i \cap B$. Otherwise assume without loss of generality that $i < j$, and write $s = t_i$ and $u = t_j$, so $0 < u \le s/10$. Then $s^2 + u^2 - 8su = (s - 4u)^2 - 15u^2 \ge (6u)^2 - 15u^2 = 21u^2 > 0$, whence $5(s^2 + u^2) \ge 4(s + u)^2$. The midpoint $m = (p+q)/2 \in B$ satisfies
+\[
+0 \le m_1 \le \frac{s+u}{2}, \qquad
+m_2 \ge \frac{h_i + h_j}{2} = \frac{5}{16}(s^2 + u^2) \ge \frac{(s+u)^2}{4} \ge m_1^2,
+\]
+so $m \in P \cap B \subseteq S$. Therefore any forbidden-midpoint family injects into the two color classes and has size at most~$2$.
+
+(iii) We have $(1, 5/8) = v_0 \in S$ and $(1/2, 1/4) \in P \cap B \subseteq S$ since $(1/2)^2 = 1/4$. Their midpoint $(3/4, 7/16)$ satisfies $3/4 > 1/10 = t_0/10$, $7/16 < 5/8 = h_0$, and $7/16 < 9/16 = (3/4)^2$, so $(3/4, 7/16) \notin S$ by Proposition~\ref{prop:basic-stair}(iii).
+
+(iv) For any indices $i < j$, let $s = t_i$ and $u = t_j \le s/10$, and consider the trisection point $w = (2v_i + v_j)/3$. Its coordinates satisfy
+\[
+w_1 = \frac{2s+u}{3} > \frac{2}{3}s > \frac{s}{10}, \qquad
+w_2 = \frac{5}{24}(2s^2 + u^2) < \frac{5}{24}(3s^2) = \frac{5}{8}s^2 = h_i,
+\]
+and since $u \le s/10$,
+\[
+w_2 = \frac{5}{24}(2s^2 + u^2) \le \frac{5}{24}\Bigl(2 + \frac{1}{100}\Bigr)s^2 = \frac{1005}{2400}s^2 < \frac{4}{9}s^2 < \Bigl(\frac{2s+u}{3}\Bigr)^2 = w_1^2.
+\]
+By Proposition~\ref{prop:basic-stair}(iii), $w \notin S$. Applying Lemma~\ref{lem:res-nec} with $m = 3$ to the tips $\{v_0, \dots, v_{N-1}\}$ yields $N \le 3^d$. Since $S$ contains infinitely many tips, no finite $d$ suffices. Finally, no convex subset of $S$ can contain two distinct tips $v_i, v_j$ (as it would contain $(2v_i + v_j)/3 \notin S$), so $S$ is not a finite union of convex sets.
+\end{proof}
+
+\section{Passing Every Fixed Interior Weight Interval}\label{sec:bands}
+
+Theorem~\ref{thm:q1} rules out the midpoint condition alone (weight $1/2$). One might ask whether requiring finite colorings safe on arbitrarily wide closed intervals $[\delta, 1-\delta] \subset (0,1)$ enforces MICP representability. The next theorem answers this in the negative.
+
+\begin{theorem}[All closed interior weight intervals]\label{thm:all-bands}
+There exists a single compact star-shaped set $T \subset [0,1]^2$ with maximum forbidden-midpoint family size~$2$ and no finite-dimensional MICP-R such that
+\begin{equation}\label{eq:all-bands-quant}
+\forall \delta \in (0, 1/2] \quad \exists n \in \Z_{\ge 1} \quad \exists c : T \to \{1, \dots, n\},
+\end{equation}
+where $c$ is safe on $[\delta, 1-\delta]$ (i.e., $c(p) = c(q)$ implies $\{ap + (1-a)q : \delta \le a \le 1-\delta\} \subseteq T$). In particular, for any prescribed integer $M \ge 2$, taking $\delta = 1/M$ yields a single finite coloring safe for every proper rational weight with denominator at most $M$.
+\end{theorem}
+
+\begin{proof}
+Let $(t_i)_{i \ge 0}$ be the negative Pell scale~\eqref{eq:pell-scale}. For each $d \in \N$, define
+\[
+m_d = 32(d+1), \qquad J_d = m_d^{d+1} + 1,
+\]
+note that $(J_d)_{d \ge 0}$ is strictly increasing with $J_d \to \infty$, and define
+\[
+k(i) = \min\{d \in \N : i < J_d\}, \qquad \ell_i = \frac{4}{m_{k(i)}}, \qquad h_i = (1 - \ell_i)t_i^2.
+\]
+Clearly $k(i)$ is non-decreasing with $k(i) \to \infty$, so $\ell_i$ is non-increasing with $0 < \ell_i \le 4/m_0 = 1/8$ and $\lim_{i \to \infty} \ell_i = 0$. Consequently, $\frac{7}{8}t_i^2 \le h_i < t_i^2$. For any $i < j$, $t_j \le t_i/10$ gives
+\[
+h_j < t_j^2 \le \frac{1}{100}t_i^2 < \frac{7}{8}t_i^2 \le h_i,
+\]
+so $(h_i)$ is strictly decreasing. Define $T = X(h)$. By Proposition~\ref{prop:basic-stair}, $T$ is compact and star-shaped about $(0,1)$.
+
+\emph{Coloring on $[\delta, 1-\delta]$.} Fix $\delta \in (0, 1/2]$. Since $\ell_i \to 0$, choose $N \in \N$ such that $\ell_i \le \delta^2/2$ for all $i \ge N$. (For $\delta = 1/2$, we have $\delta^2/2 = 1/8 = \ell_0$, so $N = 0$ suffices, giving $2$ colors and hence midpoint bound~$2$.) Partition (with overlaps resolved arbitrarily) the points of $T$ into $N+2$ color classes:
+\[
+\mathcal{C}_{\mathrm{cap}} = P \cap B, \qquad
+\mathcal{C}_i = E_i \cap B \ (0 \le i < N), \qquad
+\mathcal{C}_{\mathrm{tail}} = B \cap \bigcup_{i \ge N} E_i.
+\]
+Assign each $p \in T$ the color of one class containing $p$. If $p, q$ belong to $\mathcal{C}_{\mathrm{cap}}$, to the same $\mathcal{C}_i$, or to the same step $E_i$ within $\mathcal{C}_{\mathrm{tail}}$, then convexity of that piece preserves the entire segment $[p, q]$ inside $T$.
+
+Suppose now that $p \in E_i \cap B$ and $q \in E_j \cap B$ with $N \le i < j$. Let $a \in [\delta, 1-\delta]$ and put $b = 1 - a \in [\delta, 1-\delta]$. Writing $s = t_i$ and $u = t_j \le s/10$, we have $\ell_i, \ell_j \le \delta^2/2 \le ab/2$, $u^2 \le s^2$, and
+\[
+(s - u)^2 \ge \Bigl(\frac{9}{10}s\Bigr)^2 = \frac{81}{100}s^2 > \frac{1}{2}s^2.
+\]
+Hence
+\[
+a\ell_i s^2 + b\ell_j u^2 \le (a + b)\frac{ab}{2}s^2 = \frac{ab}{2}s^2 \le ab(s - u)^2 = as^2 + bu^2 - (as + bu)^2.
+\]
+Rearranging yields $(as + bu)^2 \le a(1-\ell_i)s^2 + b(1-\ell_j)u^2 = ah_i + bh_j$. Since $p_1 \le s$, $q_1 \le u$, $p_2 \ge h_i$, $q_2 \ge h_j$, and $ap + bq \in B$, we obtain
+\[
+(ap_1 + bq_1)^2 \le (as + bu)^2 \le ah_i + bh_j \le ap_2 + bq_2,
+\]
+so $ap + bq \in P \cap B \subseteq T$. Thus the $(N+2)$-coloring is safe on $[\delta, 1-\delta]$.
+
+For sharpness of the midpoint bound~$2$, notice that at $\delta = 1/2$ we may take $N = 0$ (giving a two-coloring), while the points $v_0 = (1, 7/8) \in T$ and $q = (3/4, 9/16) \in P \cap B \subseteq T$ have midpoint $(v_0 + q)/2 = (7/8, 23/32)$. Since $7/8 > 1/10 = t_0/10$, $23/32 < 28/32 = 7/8 = h_0$, and $23/32 = 46/64 < 49/64 = (7/8)^2$, Proposition~\ref{prop:basic-stair}(iii) implies $(v_0 + q)/2 \notin T$. Hence the maximum forbidden-midpoint family size in $T$ is exactly~$2$.
+
+\emph{Non-representability.} Fix any proposed $d \in \N$, and consider the first $J_d$ tips $v_0, \dots, v_{J_d - 1}$. Let $b = 1/m_d$ and $a = 1 - b$. For any indices $0 \le i < j < J_d$, we have $k(i) \le d$, so $m_{k(i)} \le m_d$ and $\ell_i = 4/m_{k(i)} \ge 4b$. Consider $w = a v_i + b v_j$. Its coordinates satisfy
+\[
+w_1 = (1-b)t_i + bt_j > (1-b)t_i \ge \frac{31}{32}t_i > \frac{t_i}{10},
+\]
+\[
+w_2 = (1-b)h_i + bh_j < h_i = (1-\ell_i)t_i^2 \le (1-4b)t_i^2 < (1-2b+b^2)t_i^2 = (1-b)^2 t_i^2 < w_1^2.
+\]
+By Proposition~\ref{prop:basic-stair}(iii), $w \notin T$. Since $w = (1 - 1/m_d)v_i + (1/m_d)v_j$ is a forbidden division of denominator $m_d$ for every pair among the $J_d$ tips, Lemma~\ref{lem:res-nec} forces $J_d \le m_d^d$, contradicting $J_d = m_d^{d+1} + 1 > m_d^d$. Hence $T$ admits no MICP-R with $d$ integer variables (nor even any represented subset of $T$ containing the first $J_d$ tips).
+\end{proof}
+
+\begin{proposition}[Essentiality of the quantifier order in Theorem~\ref{thm:all-bands}]\label{prop:quant-order}
+The reversed quantifier statement---that there exist $n \in \Z_{\ge 1}$ and a single coloring $c : T \to \{1, \dots, n\}$ safe on $[\delta, 1-\delta]$ for \emph{every} $\delta \in (0, 1/2]$---is false.
+\end{proposition}
+
+\begin{proof}
+Suppose $c : T \to \{1, \dots, n\}$ were safe on $[\delta, 1-\delta]$ for every $\delta > 0$. By the pigeonhole principle, there exist indices $i < j$ such that $c(v_i) = c(v_j)$. Put $s = t_i$, $u = t_j \le s/10$, and choose $b \in (0, \min(\ell_i/2, 1/2))$. Setting $\delta = b$, safety of $c$ requires $w = (1-b)v_i + b v_j \in T$. However, $w_1 > (1-b)s > s/2 > s/10$, $w_2 < h_i$, and since $b \le \ell_i/2$ implies $1 - \ell_i \le 1 - 2b < (1-b)^2$, we have
+\[
+w_2 < h_i = (1-\ell_i)s^2 < (1-b)^2 s^2 < w_1^2.
+\]
+By Proposition~\ref{prop:basic-stair}(iii), $w \notin T$, a contradiction.
+\end{proof}
+
+\section{Two Colors Suffice for Any Prescribed Finite Battery}\label{sec:two-color}
+
+If we fix the weight interval $[\delta, 1-\delta]$ first and choose the set second, only \emph{two} colors are needed.
+
+\begin{theorem}[Two-color counterexample for any fixed interval]\label{thm:two-color}
+For every $\delta \in (0, 1/2]$, there exists a compact star-shaped set $X_\delta \subseteq T$ (where $T$ is the set of Theorem~\ref{thm:all-bands}) that admits no finite-dimensional MICP-R and yet admits a \emph{two-coloring} safe simultaneously for all weights in $[\delta, 1-\delta]$. In particular, for any integer $M \ge 2$ fixed in advance, there is a compact star-shaped non-MICP-R set admitting a two-coloring safe for every proper rational weight with denominator at most~$M$.
+\end{theorem}
+
+\begin{proof}
+Given $\delta \in (0, 1/2]$, choose $N \in \N$ as in the proof of Theorem~\ref{thm:all-bands} so that $\ell_i \le \delta^2/2$ for all $i \ge N$, and define
+\[
+X_\delta = T \cap \bigl(P \cup \{(x,y) \in \R^2 : x \le t_N\}\bigr).
+\]
+Since $P \cup \{x \le t_N\}$ is closed and closed under moving left or up (if $q_1 \le p_1$ and $q_2 \ge p_2$, then $p_1 \le t_N \implies q_1 \le t_N$), $X_\delta$ is compact and star-shaped about $(0,1)$ by Proposition~\ref{prop:basic-stair}.
+
+\emph{Two-coloring.} Color $P \cap B$ red and $X_\delta \setminus P$ blue. Any blue point $p \in X_\delta \setminus P$ lies in some $E_i$ and satisfies $p_1 \le t_N$. If $i < N$, then $p_2 \ge h_i > h_N$ and $p_1 \le t_N$, so $p \in E_N$ as well. Hence every blue point belongs to $E_i \cap B$ for some $i \ge N$. The exact calculation in the proof of Theorem~\ref{thm:all-bands} shows that for any two blue points $p, q$ and any $a \in [\delta, 1-\delta]$, the combination $ap + (1-a)q$ belongs to $P \cap B \subseteq X_\delta$ (when they lie in distinct steps $i < j$ with $i \ge N$) or to $E_i \cap B \cap \{x \le t_N\} \subseteq X_\delta$ (when they lie in the same step $E_i$). Red points are closed under convexity in $P \cap B \subseteq X_\delta$. Thus the two-coloring is safe on $[\delta, 1-\delta]$.
+
+\emph{Non-representability.} Fix any proposed rank $d \in \N$. Set $D = N + d$ and $m = m_D = 32(D+1)$. Note that $m \ge 32(N+1) \ge N + 2$, $m^D \ge m^d \ge 1$, and $(m^D - 1)(m - 1) \ge 0$ (valid for all $D \ge 0$, including $D = 0$), so $m + m^D \le m^{D+1} + 1$ and therefore
+\[
+N + m^d < m + m^D \le m^{D+1} + 1 = J_D.
+\]
+Hence the $m^d + 1$ tips $v_N, v_{N+1}, \dots, v_{N+m^d}$ all lie in $X_\delta$ (since $t_i \le t_N$ for $i \ge N$) and have indices strictly below $J_D$. By the obstruction proved in Theorem~\ref{thm:all-bands}, for every pair $N \le i < j \le N + m^d$, the division $(1 - 1/m)v_i + (1/m)v_j$ lies outside $T$ and hence outside $X_\delta$. By Lemma~\ref{lem:res-nec}, this forces $m^d + 1 \le m^d$, a contradiction.
+\end{proof}
+
+\section{Exact Tip-to-Whole Chromatic Law and All-$d$ Non-Representability}\label{sec:stair}
+
+We now analyze constant step-height staircases $h_i = h t_i^2$ ($0 < h \le 1$) under the weaker contraction hypothesis
+\begin{equation}\label{eq:weak-scale}
+t_0 = 1, \qquad t_i > 0, \qquad 2t_{i+1} \le t_i \qquad (i \ge 0).
+\end{equation}
+Notice that~\eqref{eq:weak-scale} implies $(t_i)$ is strictly decreasing, $t_i \le 2^{-i} \to 0$, and $t_i \le 1$. Fix a weight bound $1/2 \le L < 1$, and define the gap function
+\begin{equation}\label{eq:gap-def}
+\gamma(h, a, q) = \bigl(a + (1-a)q\bigr)^2 - h\bigl(a + (1-a)q^2\bigr),
+\end{equation}
+together with the rational threshold function
+\[
+F_L(q) = \frac{(L + (1-L)q)^2}{L + (1-L)q^2}.
+\]
+Thus $\gamma(h, L, q) \le 0 \iff h \ge F_L(q)$.
+
+Write $\mathrm{TipPaint}(t, h, L, k)$ if there is a coloring $f : \N \to \{1, \dots, k\}$ of the tips $\{v_i\}$ such that whenever $i < j$ and $f(i) = f(j)$, we have $av_i + (1-a)v_j \in X(h)$ for all $a \in [1-L, L]$. Write $\mathrm{WholePaint}(t, h, L, c)$ if there is a coloring $f : X(h) \to \{1, \dots, c\}$ safe on $[1-L, L]$ for all pairs $p, q \in X(h)$.
+
+\begin{lemma}[Algebraic properties of $\gamma$]\label{lem:gap}
+For any $h \le 1$, $0 \le L \le 1$, and $0 \le p \le q \le 1$:
+\begin{enumerate}[label=(\roman*)]
+\item If $1 - L \le a \le L$, then $\gamma(h, a, q) \le \gamma(h, L, q)$.
+\item $\gamma(h, L, p) \le \gamma(h, L, q)$.
+\item For any $x > 0$ and $y, a \in \R$,
+\[
+\gamma(h, a, y/x)\,x^2 = (ax + (1-a)y)^2 - \bigl(a(hx^2) + (1-a)(hy^2)\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Direct expansion verifies the polynomial identities
+\begin{align*}
+\gamma(h, L, q) - \gamma(h, a, q) &= (L - a)(1 - q)\bigl((L + a - 1)(1 - q) + (1 - h)(1 + q)\bigr), \\
+\gamma(h, L, q) - \gamma(h, L, p) &= (1 - L)(q - p)\bigl(L(2 - p - q) + (1 - h)(p + q)\bigr).
+\end{align*}
+Since every factor on the right-hand side is nonnegative under the stated hypotheses, (i) and (ii) follow. Identity~(iii) follows by clearing denominators.
+\end{proof}
+
+\begin{theorem}[Exact tip-to-whole chromatic law and all-$d$ impossibility]\label{thm:stair}
+Let $(t_i)_{i \ge 0}$ satisfy~\eqref{eq:weak-scale}, let $0 < h \le 1$, and let $1/2 \le L < 1$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Pair and tip coloring criteria.)} For $i < j$, the segment $\{av_i + (1-a)v_j : 1-L \le a \le L\}$ lies in $X(h)$ if and only if $\gamma(h, L, t_j/t_i) \le 0$ (equivalently, if and only if the single point $Lv_i + (1-L)v_j$ lies in $X(h)$). For every integer $k \ge 1$,
+\[
+\mathrm{TipPaint}(t, h, L, k) \iff \forall n \in \N,\quad h \ge F_L\bigl(t_{n+k}/t_n\bigr).
+\]
+If moreover $(t_i)$ is submultiplicative ($t_{i+j} \le t_i t_j$), this collapses to the single inequality $h \ge F_L(t_k)$. Without requiring submultiplicativity, there exists $k \ge 1$ with $\mathrm{TipPaint}(t, h, L, k)$ if and only if $h > L$.
+\item \emph{(Negative Pell exact boundary.)} For the negative Pell scale $t_i = 9/B_i$ of~\eqref{eq:pell-scale} and every integer $k \ge 1$,
+\[
+\mathrm{TipPaint}(t, h, L, k) \iff (LB_k + 9(1-L))^2 \le h\bigl(LB_k^2 + 81(1-L)\bigr).
+\]
+\item \emph{(Exact whole-set chromatic shift.)} One has $\mathrm{WholePaint}(t, h, L, 1)$ if and only if $h = 1$. Whenever $0 < h < 1$ and $k \ge 1$,
+\[
+\mathrm{WholePaint}(t, h, L, k+1) \iff \mathrm{TipPaint}(t, h, L, k).
+\]
+In particular, whenever $L < h < 1$, the minimum color counts satisfy $\chi_{\mathrm{whole}}(X(h)) = \chi_{\mathrm{tip}}(X(h)) + 1$.
+\item \emph{(Rationality-free all-$d$ non-representability.)} If $0 < h < 1$, then for every $d \in \Z_{\ge 0}$ and every convex set $C \subseteq \R^{2+d}$ (with no rationality or closedness assumption), $X(h) \ne \{x \in \R^2 : \exists z \in \Z^d,\ (x, z) \in C\}$. Consequently, $X(h)$ admits no MICP-R with finitely many integer variables and any continuous auxiliary real vector space $F$.
+\end{enumerate}
+\end{theorem}
+
+\emph{Geometric intuition for the $+1$ whole-set shift.} Reserve one color for the convex cap $P\cap B$. Give each remaining point the color of a chosen step containing it. Two points assigned to the same step stay in that convex step. For distinct same-colored steps, the gap estimate for the two tips puts every permitted weighted average in $P\cap B$. Conversely, $h\le L$ already rules out every finite coloring of the tips. For $L<h<1$ and $k\ge1$, if the threshold fails for some $n$ with $m=n+k$, the entire window $v_n,\ldots,v_m$ is pairwise incompatible. A further point $u=(s_0,s_0^2)$ with $s_0=\frac65 t_m$ is incompatible with each of those tips by the inequalities below. The resulting $k+2$ points require distinct colors.
+
+\begin{proof}
+(i) Fix $i < j$ and consider the point $w = Lv_i + (1-L)v_j$. Since $1 - L > 0$ and $t_j < t_i$, we have $w_2 < ht_i^2 = h_i$ and
+\[
+w_1 = Lt_i + (1-L)t_j > \frac{1}{2}t_i \ge t_{i+1}.
+\]
+By Proposition~\ref{prop:basic-stair}(iii) (since $w \in B$), $w \in X(h)$ if and only if $w \in P$, i.e., $w_1^2 - w_2 \le 0$. By Lemma~\ref{lem:gap}(iii), this is equivalent to $\gamma(h, L, t_j/t_i) \le 0$. Conversely, if $\gamma(h, L, t_j/t_i) \le 0$, then Lemma~\ref{lem:gap}(i) and~(iii) show that $av_i + (1-a)v_j \in P \cap B \subseteq X(h)$ for all $a \in [1-L, L]$.
+
+For the $k$-coloring characterization: if $\mathrm{TipPaint}(t, h, L, k)$ holds with coloring $f$, then for any $n \in \N$, the $k+1$ indices $n, n+1, \dots, n+k$ must contain $i < j$ with $f(i) = f(j)$. Then $t_{n+k}/t_n \le t_j/t_i \le 1$, so Lemma~\ref{lem:gap}(ii) yields $\gamma(h, L, t_{n+k}/t_n) \le \gamma(h, L, t_j/t_i) \le 0$. Conversely, if $\gamma(h, L, t_{n+k}/t_n) \le 0$ for all $n$, assign each index $i$ color $i \bmod k$. Whenever $i < j$ share a color modulo~$k$, we have $j \ge i + k$, so $t_j/t_i \le t_{i+k}/t_i$, and Lemma~\ref{lem:gap}(ii) gives $\gamma(h, L, t_j/t_i) \le \gamma(h, L, t_{i+k}/t_i) \le 0$.
+
+Under submultiplicativity, $t_{i+k}/t_i \le t_k = t_k/t_0$, so Lemma~\ref{lem:gap}(ii) collapses all inequalities $\gamma(h, L, t_{i+k}/t_i) \le 0$ to the single test $\gamma(h, L, t_k) \le 0$.
+
+For finite colorability: if $\mathrm{TipPaint}(t, h, L, k)$ holds for some $k \ge 1$, then $\gamma(h, L, t_k) \le 0$. Rewriting
+\[
+\gamma(h, L, q) = (L - h)\bigl(L + (1-L)q^2\bigr) + L(1-L)q(2 - q) + \bigl((1-L)q\bigr)^2,
+\]
+and observing $0 < t_k \le 1$, we see that $h \le L$ would force $\gamma(h, L, t_k) > 0$, a contradiction. Hence $h > L$. Conversely, if $h > L$, note first by induction on $k$ using~\eqref{eq:weak-scale} that $(k+1)t_{i+k} \le t_i$ for all $i, k \ge 0$, so $q = t_{i+k}/t_i$ satisfies $0 < q \le 1$ and $kq \le 1$. Choose an integer $k > 3/(L(h-L))$. Then $3q \le 3/k < L(h-L)$, and using $L + (1-L)q \le L + q$ together with $q^2 \le q$ and $L < 1$, we get
+\begin{align*}
+\gamma(h, L, q) &\le (L+q)^2 - h\bigl(L + (1-L)q^2\bigr) \\
+&\le L^2 + 2Lq + q^2 - hL \\
+&< -L(h-L) + 3q < 0.
+\end{align*}
+Hence $\mathrm{TipPaint}(t, h, L, k)$ holds.
+
+(ii) This follows immediately from (i), Proposition~\ref{prop:pell}(iv), and Lemma~\ref{lem:gap}(iii) with $x = B_k$, $y = 9$.
+
+(iii) \emph{Case $c = 1$.} If $h = 1$, then every step $E_i$ lies in $P$ (since $x \le t_i$ and $y \ge t_i^2$ imply $x^2 \le y$), so $X(1) = P \cap B$ is convex and $1$-colorable. Conversely, suppose $0 < h < 1$ and $\mathrm{WholePaint}(t, h, L, 1)$ holds. If $h \le L$, then restricting to the tips contradicts (i). Suppose $L < h < 1$, and set
+\[
+s_0 = \Bigl(1 + \frac{1-h}{2}\Bigr)t_1.
+\]
+Since $2t_1 \le 1$ and $h > L \ge 1/2$ (so $0 < 1-h < 1/2$), we have $0 < s_0 < \frac{5}{4}t_1 \le 1$, so $u = (s_0, s_0^2) \in P \cap B \subseteq X(h)$. Let $w = (1-L)u + Lv_1$, which must belong to $X(h)$. However:
+\begin{itemize}
+\item $w_1^2 - w_2 = L(1-h)t_1^2\bigl(1 - \frac{1}{4}(1-L)(1-h)\bigr) > 0$, excluding $P$;
+\item for $i = 0$, we have $t_1^2 \le 1/4$, $s_0^2 \le \frac{25}{16}t_1^2$, $1 - L \le 1/2$, and $h > L \ge 1/2$, so
+\[
+w_2 = (1-L)s_0^2 + Lht_1^2 \le \frac{25}{32}t_1^2 + \frac{1}{4}h \le \frac{25}{128} + \frac{1}{4}h < \frac{1}{4} + \frac{1}{4}h < \frac{1}{2}h + \frac{1}{4}h = \frac{3}{4}h < h = h_0,
+\]
+excluding $E_0$;
+\item for $i \ge 1$, since $s_0 > t_1$ and $1-L > 0$, we have $w_1 > t_1 \ge t_i$, excluding $E_i$.
+\end{itemize}
+Thus $w \notin X(h)$, a contradiction.
+
+\emph{Case $c = k+1$ ($k \ge 1$, $0 < h < 1$).} For the reverse implication, assume $\mathrm{TipPaint}(t, h, L, k)$ holds with coloring $f_t : \N \to \{1, \dots, k\}$. Color $P \cap B$ with color~$0$; for each $p \in X(h) \setminus P$, choose one index $i(p)$ with $p \in E_{i(p)}$ and assign color $f_t(i(p)) \in \{1, \dots, k\}$. Two points of color~$0$ remain in the convex set $P \cap B$. Two points $p, q \in X(h) \setminus P$ of the same color satisfy $f_t(i(p)) = f_t(i(q))$. If $i(p) = i(q)$, convexity of $E_{i(p)} \cap B$ keeps the entire segment inside $X(h)$. If $i(p) < i(q)$, then for every $a \in [1-L, L]$, Lemma~\ref{lem:gap}(i) and~(iii) give
+\[
+(ap_1 + (1-a)q_1)^2 \le (at_{i(p)} + (1-a)t_{i(q)})^2 \le ah_{i(p)} + (1-a)h_{i(q)} \le ap_2 + (1-a)q_2,
+\]
+placing $ap + (1-a)q \in P \cap B \subseteq X(h)$; the case $i(q) < i(p)$ is symmetric since $1-a \in [1-L, L]$.
+
+For the forward implication, assume $\mathrm{WholePaint}(t, h, L, k+1)$ holds with coloring $f : X(h) \to \{0, \dots, k\}$. If $h \le L$, restricting to the tips contradicts (i). Thus $L < h < 1$. Suppose for contradiction that $\mathrm{TipPaint}(t, h, L, k)$ fails. By (i), there exists $n \in \N$ such that $\gamma(h, L, t_m/t_n) > 0$, where $m = n + k \ge 1$. Put $q = t_m/t_n \le t_{n+1}/t_n \le 1/2$, and observe $t_m \le t_1 \le 1/2$. Set
+\[
+s_0 = \frac{6}{5}t_m \in (0, 3/5], \qquad u = (s_0, s_0^2) \in P \cap B \subseteq X(h).
+\]
+We claim that the $k+2$ points $\{v_n, v_{n+1}, \dots, v_m, u\}$ receive pairwise distinct colors under $f$, contradicting that $f$ uses only $k+1$ colors:
+\begin{itemize}
+\item \emph{Two tips $v_{n+a}, v_{n+b}$ ($0 \le a < b \le k$):} We have $q = t_m/t_n \le t_{n+b}/t_{n+a} \le 1$, so Lemma~\ref{lem:gap}(ii) gives $\gamma(h, L, t_{n+b}/t_{n+a}) \ge \gamma(h, L, q) > 0$. By (i), $f(v_{n+a}) \ne f(v_{n+b})$.
+\item \emph{Tip $v_m$ and $u$:} Consider $w = (1-L)u + Lv_m$. If $f(u) = f(v_m)$, then $w \in X(h)$. However, $\gamma(h, L, q) > 0$ rewrites as
+\[
+(1 - h)\bigl(L + (1-L)q^2\bigr) > L(1-L)(1-q)^2.
+\]
+Since $1 - L \le L$ and $q \le 1/2$, we have $L + (1-L)q^2 \le \frac{5}{4}L$ and $(1-q)^2 \ge \frac{1}{4}$, so $1 - h > \frac{1}{5}(1-L) > \frac{1}{25}(1-L)$. Hence
+\[
+w_1^2 - w_2 = L\Bigl((1-h) - \frac{1-L}{25}\Bigr)t_m^2 > 0,
+\]
+excluding $P$. For any $i \ge m$, $w_1 = (1-L)s_0 + Lt_m > t_m \ge t_i$, excluding $E_i$. For any $i \le m-1$, we have $t_i \ge t_{m-1} \ge 2t_m$, so $h_i \ge 4ht_m^2$, whereas
+\[
+w_2 = (1-L)\frac{36}{25}t_m^2 + Lht_m^2 \le \Bigl(\frac{18}{25} + h\Bigr)t_m^2 < 4ht_m^2
+\]
+(as $h > L \ge 1/2$ gives $3h > 3/2 > 18/25$), excluding $E_i$. Thus $w \notin X(h)$, contradiction.
+\item \emph{Tip $v_j$ ($n \le j < m$) and $u$:} Let $r = t_m/t_j$. Since $j + 1 \le m$, we have $2t_m \le t_j$, so $0 < r \le 1/2$. Also $t_j \le t_n$ gives $q \le r$, so Lemma~\ref{lem:gap}(ii) implies $\gamma(h, L, r) \ge \gamma(h, L, q) > 0$, i.e.,
+\[
+(1-h)\bigl(L + (1-L)r^2\bigr) > L(1-L)(1-r)^2.
+\]
+Consider the polynomial identity
+\begin{equation}\label{eq:poly-ratio}
+4\bigl(5 - 18r + 30r^2 - 18r^3\bigr) = 5 + 3(1-2r) + 3(1-2r)^2 + 9(1-2r)^3,
+\end{equation}
+which is strictly positive for $0 \le r \le 1/2$, and implies
+\[
+(1-r)^2 - \Bigl(1 - \frac{6}{5}r\Bigr)^2(1 + r^2) = \frac{r}{50}\bigl(5 + 3(1-2r) + 3(1-2r)^2 + 9(1-2r)^3\bigr) > 0
+\]
+for $0 < r \le 1/2$. Using $L + (1-L)r^2 \le L(1 + r^2)$ (since $1-L \le L$), we obtain
+\[
+(1-h)L(1+r^2) \ge (1-h)(L + (1-L)r^2) > L(1-L)(1-r)^2 > L(1-L)\Bigl(1 - \frac{6}{5}r\Bigr)^2(1+r^2),
+\]
+so $1 - h > (1-L)(1 - \frac{6}{5}r)^2$. Therefore, for $w = (1-L)u + Lv_j$, writing $s_0 = \frac{6}{5}r t_j$,
+\[
+w_1^2 - w_2 = L\Bigl((1-h) - (1-L)\Bigl(1 - \frac{6}{5}r\Bigr)^2\Bigr)t_j^2 > 0,
+\]
+excluding $P$. For any $i \le j$, we have $s_0 \le \frac{3}{5}t_j$, so $s_0^2 \le \frac{9}{25}t_j^2 < \frac{1}{2}t_j^2 < ht_j^2$, giving $w_2 < h_j \le h_i$ and excluding $E_i$. For any $i > j$, we have $t_i \le t_{j+1} \le t_j/2 \le Lt_j < (1-L)s_0 + Lt_j = w_1$, excluding $E_i$. Hence $w \notin X(h)$, so $f(u) \ne f(v_j)$.
+\end{itemize}
+This contradiction completes the proof of (iii).
+
+(iv) Suppose $C \subseteq \R^2 \times \R^d$ is convex and $X(h) = \{x \in \R^2 : \exists z \in \Z^d,\ (x,z) \in C\}$. Since $0 < h < 1$, pick an integer $m > 1/(1-h)$. Then $m \ge 2$, and setting $L = 1 - 1/m$ gives $1/2 \le L < 1$ and $h \le L$. Choose for each tip $v_i$ an integer witness $z_i \in \Z^d$ with $(v_i, z_i) \in C$, and color $v_i$ by $z_i \bmod m \in (\Z/m\Z)^d$ (using at most $M_c = m^d \ge 1$ colors). Whenever $i < j$ receive the same color, $m \mid (z_j - z_i)$, so $w_z = z_i + (z_j - z_i)/m = Lz_i + (1-L)z_j$ belongs to $\Z^d$. By convexity of $C$, $(Lv_i + (1-L)v_j, w_z) \in C$, hence $Lv_i + (1-L)v_j \in X(h)$. By (i), this implies $\mathrm{TipPaint}(t, h, L, M_c)$ and therefore $h > L$, contradicting $h \le L$.
+
+Finally, if $K \subseteq (\R^2 \times \R^d) \times F$ is convex and represents $X(h)$ as in~\eqref{eq:micpr} with continuous auxiliary variables in a real vector space $F$, then its linear projection $C = \{(x, z) \in \R^2 \times \R^d : \exists y \in F,\ ((x,z), y) \in K\}$ is convex and has the exact same integer-slice projection $X(h)$, yielding the same contradiction.
+\end{proof}
+
+\begin{example}[Explicit thresholds for the negative Pell scale]\label{ex:pell-chrom}
+Take $L = 1/2$ and the negative Pell scale $t_i = 9/B_i$ with $B_0 = 9$, $B_1 = 209$, $B_2 = 6969$. Theorem~\ref{thm:stair}(ii) gives the exact thresholds
+\[
+F_{1/2}(t_1) = \frac{(209+9)^2}{2(209^2+81)} = \frac{11881}{21881} \approx 0.54298, \qquad
+F_{1/2}(t_2) = \frac{(6969+9)^2}{2(6969^2+81)} = \frac{1352569}{2698169} \approx 0.50129.
+\]
+Hence:
+\begin{itemize}
+\item at $h = 5/8 = 0.625 > F_{1/2}(t_1)$, we have $\chi_{\mathrm{tip}} = 1$ and $\chi_{\mathrm{whole}} = 2$ (recovering the two-coloring of Theorem~\ref{thm:q1});
+\item at $h = 53/100 = 0.53 \in (F_{1/2}(t_2), F_{1/2}(t_1))$, we have $\chi_{\mathrm{tip}} = 2$ and $\chi_{\mathrm{whole}} = 3$;
+\item at $h = 1/2$, no finite coloring of either the tips or the whole set exists.
+\end{itemize}
+\end{example}
+
+\begin{remark}[Relation to Xu, Wei, and Yu]\label{rem:xwy-stair}
+For compact $X(h)$ ($0 < h < 1$), non-representability under Definition~\ref{def:micpr} follows directly from Theorem~2.1 of~\cite{XWY2026}, since $X(h)$ is not a finite union of compact convex sets. The decomposition behind it~\cite[Proposition~2.5]{XWY2026} does not require the lifted convex set to be closed, so it applies to the convex set obtained from any representation~\eqref{eq:micpr} by projecting out the continuous variables~$y$, which need not be closed. Theorem~\ref{thm:stair}(iv) gives an independent self-contained proof.
+\end{remark}
+
+\section{Insufficiency of the All-Denominator Residue Test}\label{sec:slow}
+
+Theorem~\ref{thm:all-bands} left open whether a single compact star-shaped planar set can pass the \emph{entire} residue test $R(X, d)$ for every $d \ge 1$---using at most $m^d$ colors for every denominator $m \ge 2$ simultaneously---and still fail to be MICP-representable. We resolve this affirmatively using exponentially decaying losses.
+
+Let $(t_i)_{i \ge 0}$ be the negative Pell scale~\eqref{eq:pell-scale}, and set
+\begin{equation}\label{eq:slow-def}
+\ell_i = 2^{-(i+3)}, \qquad h_i = (1 - \ell_i)t_i^2, \qquad \Tslow = X(h).
+\end{equation}
+Since $0 < \ell_i \le 1/8$, $(\ell_i)$ is strictly decreasing, and $10t_j \le t_i$ for $i < j$, we have $\frac{7}{8}t_i^2 \le h_i < t_i^2$ and $h_j < h_i$ for all $i < j$.
+
+\begin{theorem}[Insufficiency of the all-denominator residue test]\label{thm:slow}
+The set $\Tslow$ defined in~\eqref{eq:slow-def} satisfies:
+\begin{enumerate}[label=(\roman*)]
+\item $\Tslow$ is compact and star-shaped about $(0,1)$.
+\item For every integer $m \ge 2$ and every $N \in \N$ with $m \le 2^{N+1}$, there is an $(N+2)$-coloring of $\Tslow$ safe on $[1/m, 1-1/m]$. Consequently, for every $m \ge 2$, the band $[1/m, 1-1/m]$ admits a safe coloring with at most $m$ colors, and also with at most $\lfloor \log_2 m \rfloor + 2$ colors (which is strictly smaller than $m$ for all $m \ge 5$). In particular, $\Tslow$ passes $R(\Tslow, d)$ for every $d \ge 1$.
+\item \emph{(Window exclusion for convex combinations.)} For any $i \in \N$, any $q = (q_1, q_2) \in \R^2$ with $q_1 \ge 0$ and $q_2 < h_i$, and any $b \in (0, \ell_i/2]$, we have $(1-b)v_i + bq \notin \Tslow$.
+\item $\Tslow$ is not a finite union of convex sets, and admits no convex lift with $d = 1$ integer variable (closed or not, with arbitrary continuous auxiliary real vector space $F$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) This follows immediately from Proposition~\ref{prop:basic-stair}.
+
+(ii) As shown in the proof of Theorem~\ref{thm:all-bands}, for any $\delta \in (0, 1/2]$ and any $N \in \N$ such that $\ell_i \le \delta(1-\delta)/2$ for all $i \ge N$, the $(N+2)$-coloring formed by $P \cap B$, $E_0 \cap B, \dots, E_{N-1} \cap B$, and $B \cap \bigcup_{i \ge N} E_i$ is safe on $[\delta, 1-\delta]$ (because $a, b \in [\delta, 1-\delta]$ with $a+b=1$ satisfy $ab \ge \delta(1-\delta)$, since $(a-\delta)(b-\delta) \ge 0$ rearranges to $ab \ge \delta(a+b) - \delta^2 = \delta(1-\delta)$).
+
+Now take $\delta = 1/m$ with $m \ge 2$, and suppose $m \le 2^{N+1}$. For every $i \ge N$,
+\[
+\ell_i \le \ell_N = 2^{-(N+3)} = \frac{1}{4 \cdot 2^{N+1}} \le \frac{1}{4m} \le \frac{m-1}{2m^2} = \frac{1}{2}\cdot\frac{1}{m}\Bigl(1 - \frac{1}{m}\Bigr),
+\]
+where $\frac{1}{4m} \le \frac{m-1}{2m^2}$ reduces to $m \le 2(m-1)$, i.e., $m \ge 2$. This yields a safe $(N+2)$-coloring on $[1/m, 1-1/m]$.
+\begin{itemize}
+\item Choosing $N = m - 2$ gives $m \le 2^{m-1} = 2^{N+1}$ (as $k < 2^k$ for all $k \ge 0$, applied to $k = m-1$), yielding a safe coloring with $m$ colors. Since $m \le m^d$ for every $d \ge 1$ and the endpoints $k = 0, m$ of the grid lie trivially in $\Tslow$ while all interior grid points $k/m$ ($1 \le k \le m-1$) lie in $[1/m, 1-1/m]$, $\Tslow$ passes $R(\Tslow, d)$ for every $d \ge 1$.
+\item Choosing $N = \lfloor \log_2 m \rfloor$ gives $m < 2^{N+1}$, yielding a safe coloring with $\lfloor \log_2 m \rfloor + 2$ colors (giving $3, 3, 4$ colors at $m = 2, 3, 4$, and strictly fewer than $m$ colors for all $m \ge 5$).
+\end{itemize}
+
+(iii) Let $w = (1-b)v_i + bq$. Since $b \le \ell_i/2 \le 1/16$ and $q_1 \ge 0$, we have
+\[
+w_1 = (1-b)t_i + bq_1 \ge \frac{15}{16}t_i > \frac{t_i}{10}.
+\]
+Since $b > 0$ and $q_2 < h_i$, we have $w_2 = (1-b)h_i + bq_2 < h_i$. Finally, since $1 - \ell_i \le 1 - 2b \le (1-b)^2$ and $q_1 \ge 0$,
+\[
+w_2 < h_i = (1-\ell_i)t_i^2 \le \bigl((1-b)t_i\bigr)^2 \le \bigl((1-b)t_i + bq_1\bigr)^2 = w_1^2.
+\]
+By Proposition~\ref{prop:basic-stair}(iii), $w \notin \Tslow$.
+
+(iv) For any $i < j$, applying (iii) with $q = v_j$ (as $t_j > 0$ and $h_j < h_i$) and $b = \ell_i/2$ shows $(1-b)v_i + bv_j \notin \Tslow$. Hence no convex subset of $\Tslow$ contains two distinct tips, so $\Tslow$ cannot be covered by finitely many convex sets.
+
+Now suppose $K \subseteq (\R^2 \times \R^1) \times F$ is convex and represents $\Tslow$ with $d = 1$ integer variable. Choose for each tip $v_i$ a witness $(w_i, y_i) \in \Z \times F$ with $((v_i, w_i), y_i) \in K$.
+\begin{itemize}
+\item If $w_i = w_j$ for some $i < j$, set $b = \ell_i/2$. Then $(1-b)w_i + bw_j = w_i \in \Z$, so convexity of $K$ places $(1-b)v_i + bv_j \in \Tslow$, contradicting~(iii).
+\item Otherwise $i \mapsto w_i$ is injective. Since $(w_0 - 16, w_0 + 16)$ contains only finitely many integers, there exists $k \ge 1$ such that $|D| \ge 16$, where $D = w_k - w_0$. Put $b = 1/|D| \in (0, 1/16] = (0, \ell_0/2]$. Then
+\[
+(1-b)w_0 + bw_k = w_0 + \frac{D}{|D|} = w_0 + \operatorname{sgn}(D) \in \Z.
+\]
+By convexity of $K$, $(1-b)v_0 + bv_k \in \Tslow$, again contradicting~(iii). \qedhere
+\end{itemize}
+\end{proof}
+
+To extend non-representability of $\Tslow$ from $d = 1$ to \emph{all} finite $d \ge 0$ independently of~\cite{XWY2026} (whose Theorem~2.1 also yields this extension), we prove an integer-hull lemma via Khinchine's flatness theorem~\cite{Khinchine1948,KL1988}. Intuitively, if the shrunk convex hull $D = z_0 + \eta_0(\conv\{z_k : k \ge 1\} - z_0)$ avoids $\Z^d$ despite spanning all of $\R^d$, Khinchine's flatness theorem forces $D$---and therefore the entire sequence $\{z_k : k \ge 1\}$---to have bounded integer width along a single nonzero integral linear functional $f \in (\Z^d)^*$. By the pigeonhole principle, infinitely many terms $z_{n_j}$ collapse into a single affine hyperplane $\{f(x) = c\}$ of rank $d - 1$, where the induction hypothesis takes over.
+
+\begin{lemma}[Shrinking integer-hull lemma]\label{lem:L}
+For every $d \in \Z_{\ge 0}$, every sequence $z : \N \to \Z^d$, and every sequence of positive radii $\eta : \N \to (0, \infty)$, there exist an index $i \in \N$, finitely supported probability weights $(\mu_k)_{k > i}$ ($\mu_k \ge 0$, $\sum_{k > i} \mu_k = 1$), and a step size $s \in (0, \eta_i]$ such that
+\[
+z_i + s\Bigl(\sum_{k > i} \mu_k z_k - z_i\Bigr) \in \Z^d.
+\]
+\end{lemma}
+
+\begin{proof}
+We proceed by strong induction on $d$. First, if some value repeats---say $z_j = z_i$ for $j > i$---then taking $\mu = \delta_j$ and $s = \eta_i$ gives $z_i \in \Z^d$. Assume therefore that $z$ is injective. This immediately rules out $d = 0$, since $\Z^0$ is a singleton.
+
+Suppose now $d \ge 1$ and the claim holds for all nonnegative integers strictly less than $d$. Put $C = \conv\{z_k : k \ge 1\}$ and $D = z_0 + \eta_0(C - z_0)$. If $D \cap \Z^d \ne \varnothing$, choose any point $p \in D \cap \Z^d$. Then $p = z_0 + \eta_0(\sum_{k \ge 1} \mu_k z_k - z_0)$ for some finitely supported probability weights $\mu$ on $\{k \ge 1\}$, so taking $i = 0$ and $s = \eta_0$ concludes the proof.
+
+Assume therefore that $D \cap \Z^d = \varnothing$ (in particular, $z_0 \notin C$). We distinguish two cases according to the affine hull $A = \aff(C) = \aff\{z_k : k \ge 1\}$.
+
+\medskip
+\noindent\emph{Case 1: $A \ne \R^d$.} Since $A$ is spanned by integer points, the subgroup $\Lambda = (A - z_1) \cap \Z^d$ is a saturated subgroup of $\Z^d$ whose real span is the proper subspace $A - z_1$. Hence $\Lambda$ is a free abelian group of rank $r = \dim_\R(A - z_1) < d$. Let $b_1, \dots, b_r$ be a $\Z$-basis of $\Lambda$, and define the affine bijection $\Psi : \R^r \xrightarrow{\sim} A$ by $\Psi(u) = z_1 + \sum_{j=1}^r u_j b_j$. Because $\Lambda$ is saturated, $\Psi$ restricts to a bijection $\Z^r \xrightarrow{\sim} A \cap \Z^d$ and preserves all affine combinations. Applying the induction hypothesis to the sequence $u_k = \Psi^{-1}(z_{k+1}) \in \Z^r$ ($k \ge 0$) with radii $\tilde{\eta}_k = \eta_{k+1}$ gives $i'$, finitely supported probability weights on $\{k' > i'\}$, and $s \in (0, \eta_{i'+1}]$; applying $\Psi$ and reindexing $i = i' + 1$, $k = k' + 1$ completes Case~1.
+
+\medskip
+\noindent\emph{Case 2: $A = \R^d$.} Choose $m_0 \ge 1$ large enough that $\{z_1, \dots, z_{m_0}\}$ contains $d+1$ affinely independent points. For each $m \ge m_0$, define the compact convex polytope
+\[
+K_m = \conv\{z_0 + \eta_0(z_k - z_0) : 1 \le k \le m\}.
+\]
+The sequence $(K_m)_{m \ge m_0}$ satisfies:
+\begin{enumerate}[label=(\alph*)]
+\item $K_{m_0}$ has nonempty interior, so there exist $p \in \R^d$ and $\rho > 0$ such that the closed Euclidean ball $\overline{B}(p, \rho)$ is contained in $K_{m_0} \subseteq K_m$ for every $m \ge m_0$;
+\item $K_m \subseteq K_{m+1} \subseteq D$, so $K_m \cap \Z^d = \varnothing$ for every $m \ge m_0$;
+\item $\bigcup_{m \ge m_0} K_m = D$ (since every element of $C$ is a finite convex combination of $\{z_k : k \ge 1\}$).
+\end{enumerate}
+By Khinchine's flatness theorem~\cite{Khinchine1948,KL1988}, there is a constant $\Flt(d) > 0$ depending only on $d$ such that every compact convex body in $\R^d$ disjoint from $\Z^d$ admits a nonzero integral linear functional $f \in (\Z^d)^* \setminus \{0\}$ whose width satisfies
+\[
+w(K_m, f) = \sup_{x \in K_m} f(x) - \inf_{x \in K_m} f(x) \le \Flt(d).
+\]
+For each $m \ge m_0$, pick such a functional $f_m \in (\Z^d)^* \setminus \{0\}$. Since $\overline{B}(p, \rho) \subseteq K_m$, we have
+\[
+2\rho \|f_m\|_2 \le w(K_m, f_m) \le \Flt(d).
+\]
+Thus all $f_m$ lie in the finite set $\{f \in (\Z^d)^* \setminus \{0\} : \|f\|_2 \le \Flt(d)/(2\rho)\}$. By the pigeonhole principle, there is a single $f \in (\Z^d)^* \setminus \{0\}$ such that $w(K_m, f) \le \Flt(d)$ for infinitely many $m \ge m_0$. Because $(K_m)$ is nested with union $D$, any two points $x, y \in D$ belong to a common $K_m$ for infinitely many $m$, whence $|f(x) - f(y)| \le \Flt(d)$ for all $x, y \in D$. Scaling back yields
+\[
+w(C, f) = \frac{w(D, f)}{\eta_0} \le \frac{\Flt(d)}{\eta_0}.
+\]
+Therefore the integer set $\{f(z_k) : k \ge 1\} \subseteq \Z$ is bounded, hence finite. By the pigeonhole principle, there exist an integer $c \in \Z$ and a strictly increasing sequence $1 \le n_0 < n_1 < n_2 < \cdots$ such that $f(z_{n_j}) = c$ for all $j \ge 0$, i.e., every $z_{n_j}$ lies in the affine hyperplane $H = \{x \in \R^d : f(x) = c\}$.
+
+Because $f \in (\Z^d)^* \setminus \{0\}$, the kernel lattice $\Lambda' = \ker(f) \cap \Z^d$ is a saturated free abelian subgroup of $\Z^d$ of rank $d - 1$. Choosing a $\Z$-basis $b'_1, \dots, b'_{d-1}$ of $\Lambda'$, the affine map $\Psi'(u) = z_{n_0} + \sum_{\ell=1}^{d-1} u_\ell b'_\ell$ is an affine bijection $\R^{d-1} \xrightarrow{\sim} H$ restricting to $\Z^{d-1} \xrightarrow{\sim} H \cap \Z^d$. Applying the induction hypothesis to $u_j = (\Psi')^{-1}(z_{n_j}) \in \Z^{d-1}$ ($j \ge 0$) with radii $\tilde{\eta}_j = \eta_{n_j}$ yields an index $j$, finitely supported probability weights on $\{\ell > j\}$, and $s \in (0, \eta_{n_j}]$ such that $u_j + s(\sum_{\ell > j} \mu_\ell u_\ell - u_j) \in \Z^{d-1}$. Mapping back by $\Psi'$, setting $i = n_j$, and assigning weight $\mu_\ell$ to $k = n_\ell$ (noting $n_\ell > n_j = i$ for all $\ell > j$) and $0$ elsewhere completes the induction.
+\end{proof}
+
+\begin{corollary}[All-$d$ non-representability of $\Tslow$]\label{cor:slow-all-d}
+For every finite $d \in \Z_{\ge 0}$, every real vector space $F$, and every convex set $K \subseteq (\R^2 \times \R^d) \times F$, the set $\Tslow$ is not represented by $K$ in the sense of~\eqref{eq:micpr}. In particular, $\Tslow$ admits no finite-dimensional MICP-R.
+\end{corollary}
+
+\begin{proof}
+Suppose for contradiction that $K$ represents $\Tslow$. For each $k \in \N$, choose $(z_k, y_k) \in \Z^d \times F$ such that $((v_k, z_k), y_k) \in K$. Apply Lemma~\ref{lem:L} to $(z_k)$ with radii $\eta_k = \ell_k / 2 > 0$. This gives $i \in \N$, finitely supported probability weights $(\mu_k)_{k > i}$, and $s \in (0, \ell_i/2]$ such that
+\[
+z' = (1 - s)z_i + s \sum_{k > i} \mu_k z_k \in \Z^d.
+\]
+Note that $0 < s \le \ell_i/2 \le 1/16 < 1$. Define
+\[
+q = \sum_{k > i} \mu_k v_k \in \R^2, \qquad y' = (1 - s)y_i + s \sum_{k > i} \mu_k y_k \in F.
+\]
+By convexity of $K$ (applied first to the finite convex combination over $k > i$, and then with weights $1-s$ and $s$), we obtain $(((1-s)v_i + sq, z'), y') \in K$, whence $(1-s)v_i + sq \in \Tslow$. On the other hand, since $t_k > 0$ and $h_k \le h_{i+1} < h_i$ for all $k > i$, the coordinates of $q$ satisfy $q_1 = \sum_{k > i} \mu_k t_k > 0$ and $q_2 = \sum_{k > i} \mu_k h_k \le h_{i+1} < h_i$. This contradicts Theorem~\ref{thm:slow}(iii).
+\end{proof}
+
+\section{Formal Verification Summary and Declarations}\label{sec:declarations}
+
+\subsection*{Formal verification summary}
+Table~\ref{tab:verification} records the exact formalization mapping for every numbered statement in this paper across the $18$ Lean~4.35.0 modules for this paper bundled in the companion artifact package (\texttt{01\_MICP\_\allowbreak Questions\_1\_\allowbreak and\_3\_Full\_Lean}). Every module was compiled from scratch under \texttt{lean -DwarningAsError=true}, replayed with \texttt{leanchecker --tstack=400000}, and exported via \texttt{lean4export} to three independent external proof checkers (\texttt{nanoda\_bin}, \texttt{con-leche --verified}, and \texttt{con-ron --verified}), using only the standard foundational axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}.
+
+\begin{table}[ht]
+\centering
+\caption{Lean~4.35.0 formal verification of the results in this manuscript.}\label{tab:verification}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.69\textwidth}@{}}
+\toprule
+Manuscript statement & Principal Lean~4 declarations (modules) \\
+\midrule
+Lemma~\ref{lem:res-nec} & \texttt{SlowColors.residue\_necessary}, \texttt{Paper1A.residue\_necessary}, \texttt{forbidden\_count} \\
+Prop.~\ref{prop:pell}, Rem.~\ref{rem:scale-thresholds} & \texttt{PellMid.t\_sep}, \texttt{Stair.Pell.prop\_2\_1\_iii}, \texttt{sub}, \texttt{P1A.rem22\_iff\_of\_le}, \texttt{Half.remark\_2\_2\_c} \\
+Prop.~\ref{prop:basic-stair} & \texttt{StairGen.prop\_2\_3} (\texttt{Paper1AStair.lean}), \texttt{PellMid.compact}, \texttt{star}, \texttt{hole} \\
+Theorem~\ref{thm:q1} & \texttt{PellMid.question\_one\_negative}, \texttt{prefix\_lower}, \texttt{P1AQ1.theorem\_3\_1\_iii} \\
+Theorem~\ref{thm:all-bands}, Prop.~\ref{prop:quant-order} & \texttt{PellWide.all\_bands\_negative}, \texttt{Paper1A.max\_forbidden\_family\_eq\_two}, \texttt{reversed\_quantifier\_false} \\
+Theorem~\ref{thm:two-color} & \texttt{PellTail.two\_color\_counterexample}, \texttt{two\_color\_grid}, \texttt{Paper1A.theorem\_5\_1\_wide} \\
+Lemma~\ref{lem:gap}, Theorem~\ref{thm:stair} & \texttt{Stair.theorem\_6\_2\_i}, \texttt{Pell.exact\_test\_F}, \texttt{whole\_one\_iff}, \texttt{whole\_succ\_iff}, \texttt{chi\_whole\_eq}, \texttt{compact\_X}, \texttt{star\_X}, \texttt{no\_micp\_representation}, \texttt{no\_micp\_representation\_wide} \\
+Example~\ref{ex:pell-chrom} & \texttt{Stair.Pell.F\_examples}, \texttt{chi\_examples}, \texttt{half\_no\_finite}, \texttt{P1AQ1.recover\_theorem\_3\_1} \\
+Theorem~\ref{thm:slow} & \texttt{SlowColors.residue\_test\_insufficient}, \texttt{log\_colors}, \texttt{window}, \texttt{P1ASlow.theorem\_7\_1\_ii\_log} \\
+Lemma~\ref{lem:L} & \texttt{LemmaL.lemmaL\_weights}, \texttt{LemmaL.lemmaL} (\texttt{MICPLemmaL.lean}) \\
+Corollary~\ref{cor:slow-all-d} & \texttt{SlowColors.no\_integer\_lift}, \texttt{residue\_test\_insufficient\_all\_d} (\texttt{SlowAllD.lean}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Methodological notes on proof paths}
+Two points of comparison between the written text and the Lean~4 development deserve explicit mention:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Lemma~\ref{lem:L}:} The statement \texttt{LemmaL.lemmaL\_weights} matches Lemma~\ref{lem:L} verbatim for all $d \ge 0$. Because Khinchine's flatness theorem is not currently formalized in \texttt{Mathlib} v4.35.0, \texttt{MICPLemmaL.lean} proves Lemma~\ref{lem:L} by an elementary self-contained induction combining free-$\Z$-module rank reduction on rational affine flats with a torus-pigeonhole symmetry lemma on open shift semigroups. Section~\ref{sec:slow} presents the independent geometric proof via Khinchine's flatness theorem for human readers.
+\item \emph{Unformalized contextual remarks:} Only the descriptive-set-theoretic non-Borel remark in Section~\ref{sec:intro} and external literature comparisons lie outside the Lean~4 formalization.
+\end{enumerate}
+
+\subsection*{Data and code availability}
+The complete self-contained Lean~4.35.0 source files ($18$ modules for this paper), automated verification script, external proof-checker logs, and SHA-256 manifest are archived in the companion artifact package (\texttt{01\_MICP\_\allowbreak Questions\_1\_\allowbreak and\_3\_Full\_Lean}).
+
+\subsection*{Competing interests}
+The author declares no competing financial or non-financial interests.
+
+\subsection*{AI usage disclosure}
+During the preparation of this research and manuscript, large language model systems (Anthropic Claude and Google Gemini) were used for mathematical exploration, proof drafting, Lean~4 formalization, automated verification scripting, adversarial internal auditing, and LaTeX typesetting. Every Lean~4 declaration summarized in Table~\ref{tab:verification} was independently compiled from scratch and verified by the Lean~4.35.0 kernel, \texttt{leanchecker}, \texttt{nanoda\_bin}, \texttt{con-leche}, and \texttt{con-ron} using standard axioms only. The written exposition (including the alternative Khinchine-flatness proof of Lemma~\ref{lem:L}), definition alignment, literature comparisons, and priority statements remain the responsibility of the human author and are submitted for standard independent peer review.
+
+\smallskip
+\noindent\emph{Revision note.} OpenAI Codex assisted with the corrections and supplementary checks. The supplementary Lean checks prove segment containment within one step and the exact numerical inequalities for the missing midpoint. The earlier external checks apply to the archived sources. The supplement includes its own Lean compilation log.
+
+\begin{thebibliography}{99}
+
+\bibitem{CKMSV2014}
+J.~Cibulka, M.~Korbel\'a\v{r}, J.~Kyn\v{c}l, V.~M\'esz\'aros, R.~Stola\v{r}, and P.~Valtr,
+\emph{On three measures of non-convexity},
+Israel J.\ Math.\ \textbf{218} (2017), no.~1, 331--369; arXiv:1410.0407.
+
+\bibitem{KL1988}
+R.~Kannan and L.~Lov\'asz,
+\emph{Covering minima and lattice-point-free convex bodies},
+Ann.\ of Math.\ (2) \textbf{128} (1988), no.~3, 577--602.
+
+\bibitem{Khinchine1948}
+A.~Ya.~Khinchine,
+\emph{A quantitative formulation of the approximation theory of Kronecker},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{12} (1948), 113--122.
+
+\bibitem{LVZ2022}
+M.~Lubin, J.~P.~Vielma, and I.~Zadik,
+\emph{Mixed-integer convex representability},
+Math.\ Oper.\ Res.\ \textbf{47} (2022), no.~1, 720--749; arXiv:1706.05135v3.
+
+\bibitem{XWY2026}
+T.~Xu, L.~Wei, and K.~Yu,
+\emph{A characterization of compact mixed-integer convex representable sets},
+arXiv:2612.03152v2 (2026).
+
+\end{thebibliography}
+
+\end{document}

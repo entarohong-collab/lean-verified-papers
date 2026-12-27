@@ -1,0 +1,161 @@
+--- a/sources/v2/criteria_v2.py
++++ b/sources/v2/criteria_v2.py
+@@ -260,7 +260,27 @@
+     return active
+ 
+ 
+-def _build_sharpness(steps, outputs, depth):
++def _affine_witness(prev_rows, r):
++    """Find Bx >= 0, r.x < 0 on x[-1] = 1, using two homogeneous alternatives."""
++    e = (F(0),) * (len(r) - 1) + (F(1),)
++    rows = prev_rows + [e, tuple(-q for q in r)]
++    # On the same cone, require each of two weak inequalities to be strict.
++    # A positive sum of the two witnesses then makes both inequalities strict.
++    _, first = exact_conic_decompose(rows, r)
++    if first is None:
++        return None
++    if first[-1] == 0:
++        _, second = exact_conic_decompose(rows, tuple(-q for q in e))
++        if second is None:
++            return None
++        first = tuple(x + y for x, y in zip(first, second, strict=True))
++    check(first[-1] > 0, "affine normalization failed")
++    v = tuple(x / first[-1] for x in first)
++    check(dot(r, v) < 0 and all(dot(b, v) >= 0 for b in prev_rows), "invalid slice witness")
++    return v
++
++
++def _build_sharpness(steps, outputs, depth, affine=False):
+     """Automatically build an exact Farkas sharpness certificate proving depth - 1 is insufficient."""
+     if depth <= 0:
+         return None
+@@ -276,8 +296,11 @@
+         frontier = [(extend(r, a), [j] + w, oi) for r, w, oi in frontier for j, a in enumerate(steps)]
+     # frontier now holds all words of exact length == depth
+     for r, w, oi in frontier:
+-        c, farkas = exact_conic_decompose(prev_rows, r)
+-        if c is None and farkas is not None:
++        if affine:
++            farkas = _affine_witness(prev_rows, r)
++        else:
++            _, farkas = exact_conic_decompose(prev_rows, r)
++        if farkas is not None:
+             val = dot(r, farkas)
+             return dict(
+                 depth_insufficient=depth - 1,
+@@ -307,6 +330,12 @@
+         if c is None:
+             rows.append(g)
+             word_entries.append(dict(word=[], output_index=oi))
++
++    # A nonempty all-zero output family has a depth-zero certificate.
++    # Keep one actual zero row so that both the depth and the row format are defined.
++    if not rows:
++        rows.append(outputs[0])
++        word_entries.append(dict(word=[], output_index=0))
+ 
+     # Phase 1: Standard finite-word BFS with exact Simplex decomposition
+     def try_close(cur_rows, cur_word_entries, cur_rays):
+@@ -363,7 +392,7 @@
+             check(c is not None, "output cover lost")
+             out_covers.append([str(c.get(k, 0)) for k in range(len(all_rows))])
+         depth = max(len(ws["word"]) for ws in all_words)
+-        sharp = _build_sharpness(steps, outputs, depth) if (compute_sharpness and depth > 0 and len(steps) ** depth <= 4096) else None
++        sharp = _build_sharpness(steps, outputs, depth, "affine_biases" in problem or "output_offsets" in problem) if (compute_sharpness and depth > 0 and len(steps) ** depth <= 4096) else None
+         return dict(
+             kind="closed",
+             word_rows=all_words,
+--- a/sources/v2/emit_lean_v2.py
++++ b/sources/v2/emit_lean_v2.py
+@@ -40,6 +40,24 @@
+         "def safe (x : State) := 0 ≤ " + _expr(g),
+         "def test (x : State) :=\n  " + " ∧\n  ".join("0 ≤ " + _expr(r) for r in rows),
+     ]
++
++    if cert["kind"] == "closed" and not any(g):
++        # A constant output needs no state projections, simplification of step, or linarith.
++        lines = [line.replace(", x =>", ", _ =>") if "=> " in line and "x.z" not in line else line
++                 for line in lines[:-2]]
++        lines += [
++            "def safe (_x : State) := 0 ≤ (0 : ℝ)",
++            "def test (_x : State) := 0 ≤ (0 : ℝ)",
++            "theorem result (x : State) :",
++            "    (Paths.Always step safe x ↔ test x) ∧",
++            f"    (Paths.Always step safe x ↔ Paths.Through step safe {cert['depth']} x) := by",
++            "  have allw : Paths.Always step safe x := fun _ => le_refl _",
++            "  exact ⟨⟨fun _ => le_refl _, fun _ => allw⟩,",
++            "         ⟨fun _ w _ => allw w, fun _ => allw⟩⟩",
++            f"end {namespace}",
++            f"#print axioms {namespace}.result",
++        ]
++        return "\n".join(lines) + "\n"
+ 
+     if cert["kind"] == "closed":
+         lines += [
+@@ -87,9 +105,12 @@
+             d_prev = sh["depth_insufficient"]
+             wit = ", ".join(f"({x} : ℝ)" for x in sh["witness_state"])
+             fw_path = "[" + ",".join(".a" + str(x) for x in sh["failing_word"]) + "]"
++            affine = "affine_biases" in problem or "output_offsets" in problem
++            guard = f"x.z{n - 1} = 1 ∧ " if affine else ""
++            unit_proof = "rfl, " if affine else ""
+             lines += [
+-                f"theorem sharp : ∃ x : State, Paths.Through step safe {d_prev} x ∧ ¬ Paths.Always step safe x := by",
+-                f"  refine ⟨⟨{wit}⟩, ?_, ?_⟩",
++                f"theorem sharp : ∃ x : State, {guard}Paths.Through step safe {d_prev} x ∧ ¬ Paths.Always step safe x := by",
++                f"  refine ⟨⟨{wit}⟩, {unit_proof}?_, ?_⟩",
+                 "  · intro w hw",
+             ]
+             if d_prev == 0:
+--- a/sources/v2/replay_v2.py
++++ b/sources/v2/replay_v2.py
+@@ -183,6 +183,8 @@
+         d_prev = sh["depth_insufficient"]
+         check(kind == "closed" and d_prev == cert["depth"] - 1 and d_prev >= 0, "invalid sharpness depth")
+         x_sh = vec(sh["witness_state"], n)
++        if "affine_biases" in problem or "output_offsets" in problem:
++            check(x_sh[-1] == 1, "sharpness witness must lie on affine slice u=1")
+         # Check ALL words of length <= d_prev across ALL outputs are >= 0 on x_sh
+         frontier = [(outputs[oi], oi) for oi in range(len(outputs))]
+         for depth in range(d_prev + 1):
+--- a/sources/v3/replay_v3.py
++++ b/sources/v3/replay_v3.py
+@@ -121,6 +121,7 @@
+         n = len(Q_prob)
+         steps = [_read_mat(a, n) for a in A_raw]
+         Q = _read_mat(Q_prob, n)
++        check(any(Q[r][c] != -Q[c][r] for r in range(n) for c in range(n)), "quadratic_output form cannot be identically zero")
+         check(Q == _read_mat(cert["Q"], n), "Q mismatch")
+         alphas = [num(a) for a in cert["alphas"]]
+         check(len(alphas) == len(steps) and len(cert["step_sos"]) == len(steps), "step count mismatch")
+--- a/sources/v3/sos_engine.py
++++ b/sources/v3/sos_engine.py
+@@ -306,6 +306,8 @@
+ def certify_quadratic_cone(steps, Q, init=None):
+     """Certify homogeneous quadratic cone invariance x^T Q x >= 0 under arbitrary switching A_j,
+     finding alpha_j >= 0 such that A_j^T Q A_j - alpha_j Q is PSD (exact LDL^T SOS)."""
++    if all(Q[i][j] == -Q[j][i] for i in range(len(Q)) for j in range(len(Q))):
++        return None
+     if init is not None and quad_eval(Q, init) < 0:
+         return None
+     alphas = []
+--- a/unified_replay.py
++++ b/unified_replay.py
+@@ -825,6 +825,8 @@
+             d_prev = _strict_int(sh.get("depth_insufficient"), "depth_insufficient", 0)
+             check(d_prev == cert["depth"] - 1, "invalid sharpness depth")
+             x_sh = _strict_vec(sh.get("witness_state"), n, "sharpness.witness_state")
++            if "affine_biases" in problem or "output_offsets" in problem:
++                check(x_sh[-1] == 1, "sharpness witness must lie on affine slice u=1")
+             frontier = list(outputs)
+             for depth in range(d_prev + 1):
+                 for r in frontier:
+@@ -994,7 +996,7 @@
+         check(type(problem["quadratic_output"]) is list and len(problem["quadratic_output"]) > 0, "quadratic_output must be non-empty")
+         n = len(problem["quadratic_output"])
+         Q = _strict_square_mat(problem["quadratic_output"], n, "quadratic_output")
+-        check(any(Q[r][c] != 0 for r in range(n) for c in range(n)), "quadratic_output Q cannot be identically zero")
++        check(any(Q[r][c] != -Q[c][r] for r in range(n) for c in range(n)), "quadratic_output form cannot be identically zero")
+         steps = _strict_steps(problem.get("steps"), n)
+         init = _strict_vec(problem["initial"], n, "initial") if "initial" in problem else None
+         check(Q == _strict_square_mat(cert.get("Q"), n, "Q"), "Q mismatch")

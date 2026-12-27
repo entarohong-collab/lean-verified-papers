@@ -1,0 +1,60 @@
+{
+  "name": "ProofExtensions",
+  "sha256": "59f5f948c0bbc19b3882c7cc6e0dd75247b65c5ecb9e13d0a7e3ca1933d9dad2",
+  "version": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "deps": {
+    "Bridge": {
+      "lean": "d219c490416f4907b335218290dbaf9a26355b057e696295f76034e4ecf20330",
+      "olean": "6075126e5d317522a2f32b1b0f55af0958ef85d0c5f62f68cb4fbb6085e3b801"
+    },
+    "Core": {
+      "lean": "9ef05268a4c82f8319a944a2f2bba9a6125fe1d991a04788fe34c3357b9d75e0",
+      "olean": "fe8de3d5dfcfe217d875778856b32faf1cc72794ecf3dd273c334c46aab24a08"
+    },
+    "Tiles": {
+      "lean": "4d69d7b056a30b739f7c12292585b7728d248bdf315de50d95efffcc91a4df6b",
+      "olean": "a2a4a14369c0d048b1bada2295eff66e894bb6a093450e3d4399c5d375ab28d6"
+    },
+    "Defs": {
+      "lean": "5197a90700d41f50740cac3e8bbee365e62a7f91f307929ee8c7f852483f766a",
+      "olean": "47384a5967702550958f0012fd37b3f95a88a3a80fe4071b17f598786f726a4c"
+    },
+    "Main": {
+      "lean": "85ec7afefdfbc964c5e843fa099dc4ff157f3672cf958b31b46c3554d4b8d472",
+      "olean": "dea3249a442fcbff4c41cc720a55cec5ebf10e8f52486640448f09c18052b025"
+    },
+    "Parallel": {
+      "lean": "bb12fc0584641aa370686ae335e59f7df066f86977e48d62ad8a4c26eee62d9a",
+      "olean": "f2c22b75217c3aec54427c6aa2a5e708624a1cdf2343eb378180e329d2285f66"
+    },
+    "Prop9": {
+      "lean": "6e93b2cf3663e3e91280738ff3906c0b6c19b3c0022e20a4433e2a5ba326baf1",
+      "olean": "ecc7e4e004124bd807dc1d59e7a6616387c4111a7fae7a69f0dbd3c7b6104377"
+    }
+  },
+  "compile": {
+    "exit": 0,
+    "seconds": 610.6,
+    "log_sha256": "918993ed8eafeb12ce1eac3c06cf74e1a228f4c89b5f3e5a13a89a1f7c913ccd",
+    "command": [
+      "lean.exe",
+      "-j",
+      "1",
+      "-DwarningAsError=true",
+      "-o",
+      "ProofExtensions.olean",
+      "ProofExtensions.lean"
+    ]
+  },
+  "public_proofs": 79,
+  "olean_sha256": "0703babe382613acd719e650700c64ec6ceaa3851c22b24ffd705a505f762ede",
+  "checker": {
+    "exit": 0,
+    "seconds": 239.1,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command": [
+      "leanchecker.exe",
+      "ProofExtensions"
+    ]
+  }
+}

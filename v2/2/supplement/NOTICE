@@ -1,0 +1,34 @@
+Lean-Verified Papers
+Copyright 2026 Jae-Hwa Hong
+
+The manuscripts (all *.pdf and *.tex files) are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0);
+see LICENSE-CC-BY-4.0.txt.
+
+All other files (Lean sources, Python scripts, audit receipts and
+manifests) are licensed under the Apache License, Version 2.0;
+see LICENSE.
+
+The Lean sources build on Mathlib, which is licensed separately under
+the Apache License, Version 2.0, and is not included in this repository.
+
+unified_verifier
+Copyright 2026 Jae-Hwa Hong
+
+The accompanying paper (paper/Paper2_Unified_Exact_Positivity_Verifier.pdf
+and Paper2_Unified_Exact_Positivity_Verifier.tex) is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0);
+see LICENSE-CC-BY-4.0.txt.
+
+All other files are licensed under the Apache License, Version 2.0;
+see LICENSE.
+
+The Lean sources build on Mathlib, which is licensed separately under
+the Apache License, Version 2.0, and is not included in this repository.
+
+Companion repository with the mathematics papers that use this tool:
+https://github.com/entarohong-collab/lean-verified-papers
+
+Revision supplement, 21 December 2026.
+RevisionChecks.lean incorporates Paths and three examples, with new surrounding proofs and a common import list.
+The included patch and builder propose changes to the verifier and the two replayers. They operate on isolated copies.

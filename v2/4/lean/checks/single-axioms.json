@@ -1,0 +1,760 @@
+{
+  "AuditQ20.Bit.Flow.single": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.Flow.cat": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.enc_length": [
+    "propext"
+  ],
+  "AuditQ20.Bit.enc_nat": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.enc_ineg": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.aux_cons": [
+    "propext"
+  ],
+  "AuditQ20.Bit.aux_app": [
+    "propext"
+  ],
+  "AuditQ20.Bit.load_one": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.load_number": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.load_tree": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.grab_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.pourX_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.pourY_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.del_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.dup_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.swap_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.pair_put": [
+    "propext"
+  ],
+  "AuditQ20.Bit.join_ok": [
+    "propext"
+  ],
+  "AuditQ20.Bit.peel_ok": [
+    "propext"
+  ],
+  "AuditQ20.Bit.write_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.num_put": [
+    "propext"
+  ],
+  "AuditQ20.Bit.nat_put": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.num_view": [
+    "propext"
+  ],
+  "AuditQ20.Bit.unpair_left": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.unpair_right": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.rule_pair": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.choose_true": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.choose_false": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.num": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.eq": [
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.k": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.left": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.right": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.pair": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.cond": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.tag_put": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.tag_num": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.casesTag": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.test": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.atom": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.integer": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.negative": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.inc_ok": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.dec_ok": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.inc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.dec": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.nextN": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.predN": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.wheels_ok": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.spin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.iter": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.tally_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.abs_ok": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.abs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.negativeAbs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.neg": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.toNat": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.forward": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.back": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.plus": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.minus": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.lt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.same": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.multN": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.times": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.trial_next": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.trial_zero": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.trial_end": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.trial_bound": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.doubleN": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.quotPos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.quot": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.rem": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.cut_size": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.cut_len": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.cut_tag": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.len": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.item": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.rolls_bound": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.rev": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.cat": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.PF.op": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.on_fork": [
+    "propext"
+  ],
+  "AuditQ20.Bit.down_ok": [
+    "propext"
+  ],
+  "AuditQ20.Bit.ret_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.leaf": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.enter": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.after_one": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.another": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.after_two": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.descent_rule": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.traverse": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.sim_all": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.pf_of_fast": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.unary_eq": [
+    "propext"
+  ],
+  "AuditQ20.Bit.put_unique": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.ungroup_bits": [
+    "propext"
+  ],
+  "AuditQ20.Bit.recover": [
+    "propext"
+  ],
+  "AuditQ20.Bit.bit_injective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.bit_length": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.fold_nat": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.fold_neg": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.token_roundtrip": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.binary_roundtrip": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.accepted_encoding": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.list_injective": [
+    "propext"
+  ],
+  "AuditQ20.Bit.point_injective": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.packet_unique": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.instance_unique": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.turn_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.each_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.write_aux": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.expand_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.pack_ok": [
+    "propext"
+  ],
+  "AuditQ20.Bit.input_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.print_ok": [
+    "propext"
+  ],
+  "AuditQ20.Bit.output_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.to_bits": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.Trace.cat": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.places_self": [
+    "propext"
+  ],
+  "AuditQ20.Bit.no_empty": [
+    "propext"
+  ],
+  "AuditQ20.Bit.label_nil": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.E.trace": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.E.driver": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.col_top": [
+    "propext"
+  ],
+  "AuditQ20.Bit.space_inc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.empty_iff": [
+    "propext"
+  ],
+  "AuditQ20.Bit.empty_far": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.past": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.upd_spec": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.update_spec": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.alphabet_ok": [
+    "propext"
+  ],
+  "AuditQ20.Bit.unchanged": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.reaches.cat": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.stroke": [
+    "propext"
+  ],
+  "AuditQ20.Bit.stayInk": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.onTape_injective": [
+    "propext"
+  ],
+  "AuditQ20.Bit.finite_alphabet": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.finite_moves": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.halt_limit": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.unique_halt": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.band_raw": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.band_at": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.active_start": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.active_at": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.mark_at": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.active_next": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.finished_reel": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.rewind": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.progress": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.sweep_end": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.sweep": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.driver_step": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.Trace.simulation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.real_time": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.OnBits.standard": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.standard_of_fast": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.input_ok_of_proper": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.same_hull": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.target_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.describes_output": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.all_binary_reductions": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.hard_each": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.journal_standard": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.journal_hardness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Bit.one": [],
+  "AuditQ20.Bit.Flow.pad": [],
+  "AuditQ20.Bit.Flow.finish": [],
+  "AuditQ20.Bit.push_ok": [],
+  "AuditQ20.Bit.pop_ok": [],
+  "AuditQ20.Bit.pf": [],
+  "AuditQ20.Bit.atCap": [],
+  "AuditQ20.Bit.PF.src": [],
+  "AuditQ20.Bit.PF.dst": [],
+  "AuditQ20.Bit.PF.sub": [],
+  "AuditQ20.Bit.PF.input": [],
+  "AuditQ20.Bit.PF.comp": [],
+  "AuditQ20.Bit.tag_pair": [],
+  "AuditQ20.Bit.tag_nat": [],
+  "AuditQ20.Bit.PF.mass": [],
+  "AuditQ20.Bit.cut_succ": [],
+  "AuditQ20.Bit.cut_look": [],
+  "AuditQ20.Bit.rolls_succ": [],
+  "AuditQ20.Bit.rev_num": [],
+  "AuditQ20.Bit.rev_pair": [],
+  "AuditQ20.Bit.rev_twice": [],
+  "AuditQ20.Bit.popK_ok": [],
+  "AuditQ20.Bit.pushK_ok": [],
+  "AuditQ20.Bit.mapped_unique": [],
+  "AuditQ20.Bit.reaches.pad": [],
+  "AuditQ20.Bit.reaches.refl": []
+}

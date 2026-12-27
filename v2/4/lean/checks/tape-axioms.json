@@ -1,0 +1,269 @@
+{
+  "AuditQ20.Tape.run_app": [
+    "propext"
+  ],
+  "AuditQ20.Tape.valid_app": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.run_head": [
+    "propext"
+  ],
+  "AuditQ20.Tape.peek_base": [
+    "propext"
+  ],
+  "AuditQ20.Tape.peek_drop": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.show_append": [
+    "propext"
+  ],
+  "AuditQ20.Tape.show_len": [
+    "propext"
+  ],
+  "AuditQ20.Tape.show_size": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.emit_spec": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Checks.congr": [
+    "propext"
+  ],
+  "AuditQ20.Tape.check_bit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Checks.neg": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Checks.conj": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.check_true": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Test.change": [
+    "propext"
+  ],
+  "AuditQ20.Tape.Test.read": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Test.truth": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Test.neg": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.show_tandem": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Test.conj": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Test.disj": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Test.imp": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Test.iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Test.cond": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Test.host": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Test.every": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.series_ok": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.series_len": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.series_size": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Test.range": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.index_old": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.index_now": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Test.literal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Test.constant": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.byTests": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.TM.initial_cell": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.TM.previous_bounds": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.TM.cell_step": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.tap_ok": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.address_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.radix": [
+    "propext",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.address_inj": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.fill_ok": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.TM.start_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.TM.verify_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.Test.atBit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.testLit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.pickFast": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.TM.initial_fast": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.TM.output_fast": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.TM.target_fast": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.TM.step_fast": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.TM.fast_verify": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.clock_fast": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.extra_fast": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.uniform_of_tape": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.strong_from_tapes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.Tape.journal_from_tapes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "6": {
+    "previous_sha": "cd32a4ad75727f0bfb0abdad6bd4e627847e4e2a45cb8d9f74545491c1617baa",
+    "source_sha": "04e2b4dcb4e68fb204dc88ff3170c5a9375122625910c05b26ca189d4950a719",
+    "pdf_sha": "49848841350e3b836bd32343c7fc5dd727d9298c57a0a07b5d4e3f61730ac9b8",
+    "pages": 14,
+    "tex_warnings": [],
+    "underfull": 1,
+    "short": [],
+    "outside": [],
+    "undef": [],
+    "addendum_start": 9
+  }
+}

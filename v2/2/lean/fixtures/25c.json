@@ -1,0 +1,1 @@
+{"kind":"closed","word_rows":[{"word":[],"output_index":0},{"word":[1],"output_index":0}],"depth":1,"output_covers":[["1","0"]],"coefficients":[[["1","1"],["0","1"]],[["1","0"],["1","0"]]],"sharpness":{"depth_insufficient":0,"witness_state":["0","-1"],"failing_word":[0],"output_index":0,"value":"-1"},"stage":"Stage 1a (Real-Row Cone / Farkas / 1-Letter Ray)","elapsed_ms":3.16}

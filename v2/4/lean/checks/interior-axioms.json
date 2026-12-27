@@ -1,0 +1,17 @@
+{
+  "AuditQ20.integer_box_interior": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.lift_double_box": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "AuditQ20.explicit_interior": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

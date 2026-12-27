@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these results or formalizations, please cite the corresponding paper."
-title: "Lean-Verified Papers: seven mathematics manuscripts with Lean 4 verification packages"
+title: "Lean-Verified Papers: eight revised preprints with Lean 4 verification packages"
 type: software
 authors:
   - family-names: Hong
@@ -12,30 +12,33 @@ repository-code: "https://github.com/entarohong-collab/lean-verified-papers"
 license:
   - Apache-2.0
   - CC-BY-4.0
-version: "1.0.0"
-date-released: 2026-12-20
+version: "2.0.0"
+date-released: 2026-12-27
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25443145
-    description: "Paper 1A on Zenodo (PDF, LaTeX source, Lean package)"
+    value: 10.5281/zenodo.25443144
+    description: "Paper 1A on Zenodo (all versions)"
   - type: doi
-    value: 10.5281/zenodo.25443369
-    description: "Paper 1B on Zenodo (PDF, LaTeX source, Lean package)"
+    value: 10.5281/zenodo.25443368
+    description: "Paper 1B on Zenodo (all versions)"
   - type: doi
-    value: 10.5281/zenodo.25443853
-    description: "Paper 4 on Zenodo (PDF, LaTeX source, Lean package)"
+    value: 10.5281/zenodo.25444150
+    description: "Paper 2 on Zenodo (all versions)"
   - type: doi
-    value: 10.5281/zenodo.25443957
-    description: "Paper 5 on Zenodo (PDF, LaTeX source, Lean package)"
+    value: 10.5281/zenodo.25443507
+    description: "Paper 3A on Zenodo (all versions)"
   - type: doi
-    value: 10.5281/zenodo.25444063
-    description: "Paper 6 on Zenodo (PDF, LaTeX source, Lean package)"
+    value: 10.5281/zenodo.25443642
+    description: "Paper 3B on Zenodo (all versions)"
   - type: doi
-    value: 10.5281/zenodo.25443508
-    description: "Paper 3A on Zenodo (PDF, LaTeX source, Lean package)"
+    value: 10.5281/zenodo.25443852
+    description: "Paper 4 on Zenodo (all versions)"
   - type: doi
-    value: 10.5281/zenodo.25443643
-    description: "Paper 3B on Zenodo (PDF, LaTeX source, Lean package)"
+    value: 10.5281/zenodo.25443956
+    description: "Paper 5 on Zenodo (all versions)"
+  - type: doi
+    value: 10.5281/zenodo.25444062
+    description: "Paper 6 on Zenodo (all versions)"
 keywords:
   - Lean 4
   - formal verification
@@ -43,3 +46,4 @@ keywords:
   - relaxation complexity
   - representation theory
   - Legendre symbol
+  - positivity verification

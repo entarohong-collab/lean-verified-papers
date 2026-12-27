@@ -1,0 +1,5168 @@
+[
+  {
+    "file": "ProofExtensions.lean",
+    "line": 26,
+    "name": "AuditQ20.full_of_private",
+    "paper": "4",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 39,
+    "name": "AuditQ20.threshold",
+    "paper": "4",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 80,
+    "name": "AuditQ20.model_scope",
+    "paper": "4",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 123,
+    "name": "AuditQ20.blank_boundary",
+    "paper": "4",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 155,
+    "name": "AuditQ20.framed_threshold",
+    "paper": "4",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 342,
+    "name": "AuditQ20.routing_equivalence",
+    "paper": "4",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 398,
+    "name": "AuditQ20.routed_threshold",
+    "paper": "4",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 661,
+    "name": "AuditQ20.mask_equivalence",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 724,
+    "name": "AuditQ20.compiled_valid",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 734,
+    "name": "AuditQ20.raw_to_lattice",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 824,
+    "name": "AuditQ20.lift_span",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 842,
+    "name": "AuditQ20.output_valid",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 479,
+    "name": "AuditQ20.midMatch_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 501,
+    "name": "AuditQ20.pad_frame",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 509,
+    "name": "AuditQ20.pad_core",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 543,
+    "name": "AuditQ20.phi_bound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 554,
+    "name": "AuditQ20.lift_box",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 575,
+    "name": "AuditQ20.lift_size",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 600,
+    "name": "AuditQ20.padded_threshold",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 885,
+    "name": "AuditQ20.scan_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 905,
+    "name": "AuditQ20.search_spec",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 939,
+    "name": "AuditQ20.explicit_reduction",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1003,
+    "name": "AuditQ20.split_sat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1042,
+    "name": "AuditQ20.split_complete",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1054,
+    "name": "AuditQ20.split_cover",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1073,
+    "name": "AuditQ20.split_degrees",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1089,
+    "name": "AuditQ20.split_simple",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1112,
+    "name": "AuditQ20.triple_free",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1123,
+    "name": "AuditQ20.triple_sat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1170,
+    "name": "AuditQ20.named_cycle",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1202,
+    "name": "AuditQ20.split_arity",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1229,
+    "name": "AuditQ20.triple_arity",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1257,
+    "name": "AuditQ20.occurrence_form",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1269,
+    "name": "AuditQ20.occurrence_cover",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1288,
+    "name": "AuditQ20.occurrence_threshold",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 638,
+    "name": "AuditQ20.hit_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 768,
+    "name": "AuditQ20.relaxation_hull",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1327,
+    "name": "AuditC10.erase_inside",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1341,
+    "name": "AuditC10.hull_iff",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1404,
+    "name": "AuditC10.enclosed",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1414,
+    "name": "AuditC10.poly_of_latticeConvex",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1440,
+    "name": "AuditC10.finite_certificate",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1446,
+    "name": "AuditC10.local_eq",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1454,
+    "name": "AuditC10.positive_boxes",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1504,
+    "name": "AuditC10.exact_question",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1539,
+    "name": "AuditC10.convex_base0",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1552,
+    "name": "AuditC10.planar_test",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1584,
+    "name": "AuditC10.slice_certificate",
+    "paper": "6",
+    "already_in_first_addendum": true
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1632,
+    "name": "AuditC10.two_rows",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1802,
+    "name": "AuditC10.planar_finite",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1827,
+    "name": "AuditC10.slice_from_cost",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1856,
+    "name": "AuditC10.short_return",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1900,
+    "name": "AuditC10.bounded_observers",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1954,
+    "name": "AuditC10.interior_certificate",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1976,
+    "name": "AuditC10.interior_local",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 1993,
+    "name": "AuditC10.omit_one",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2311,
+    "name": "AuditC10.pyramid_spans",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2372,
+    "name": "AuditC10.pyramid_certificate",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2404,
+    "name": "AuditC10.pyramid_local",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2408,
+    "name": "AuditC10.pyramid_image",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2429,
+    "name": "AuditC10.affine_half",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2445,
+    "name": "AuditC10.tetrahedron_planes",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2471,
+    "name": "AuditC10.tetrahedron_certificate",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2515,
+    "name": "AuditC10.four_vertices",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2549,
+    "name": "AuditC10.two_segments",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2580,
+    "name": "AuditC10.observer_iff",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2586,
+    "name": "AuditC10.observer_transport",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2598,
+    "name": "AuditC10.observer_slice",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2604,
+    "name": "AuditC10.on_one_plane",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2656,
+    "name": "AuditC10.planes_finite",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2688,
+    "name": "AuditC10.axis_observer",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2754,
+    "name": "AuditC10.from_finite_rest",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2782,
+    "name": "AuditC10.long_normal",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2806,
+    "name": "AuditC10.slab_certificate",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2842,
+    "name": "AuditC10.dimension_map",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2854,
+    "name": "AuditC10.convex_map",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2861,
+    "name": "AuditC10.witness_map",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2886,
+    "name": "AuditC10.obstruction",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "ProofExtensions.lean",
+    "line": 2897,
+    "name": "AuditC10.obstruction_all_frames",
+    "paper": "6",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "Interior.lean",
+    "line": 12,
+    "name": "AuditQ20.integer_box_interior",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "Interior.lean",
+    "line": 91,
+    "name": "AuditQ20.lift_double_box",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "Interior.lean",
+    "line": 125,
+    "name": "AuditQ20.explicit_interior",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 99,
+    "name": "AuditQ20.Ports.checked",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 148,
+    "name": "AuditQ20.Ports.packing",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 175,
+    "name": "AuditQ20.Ports.forced_toll",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 188,
+    "name": "AuditQ20.Ports.available",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 234,
+    "name": "AuditQ20.Ports.mem_slice",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 245,
+    "name": "AuditQ20.Ports.charge",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 259,
+    "name": "AuditQ20.Ports.internal",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 291,
+    "name": "AuditQ20.Ports.exact_menu",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 325,
+    "name": "AuditQ20.Ports.exact_lattice",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 356,
+    "name": "AuditQ20.Ports.midpoint",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 364,
+    "name": "AuditQ20.Ports.only_mid",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 373,
+    "name": "AuditQ20.Ports.off_ink",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 376,
+    "name": "AuditQ20.Ports.blank_rule",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 404,
+    "name": "AuditQ20.Ports.of_network",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 581,
+    "name": "AuditQ20.Ports.to_network",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 633,
+    "name": "AuditQ20.Ports.pad_network",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 669,
+    "name": "AuditQ20.Ports.network_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 696,
+    "name": "AuditQ20.Ports.sample_len",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 699,
+    "name": "AuditQ20.Ports.sample_at",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 705,
+    "name": "AuditQ20.Ports.samples_none",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 713,
+    "name": "AuditQ20.Ports.Row.lengths",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 719,
+    "name": "AuditQ20.Ports.of_row",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 731,
+    "name": "AuditQ20.Ports.mk_row",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 753,
+    "name": "AuditQ20.Ports.of_run",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 779,
+    "name": "AuditQ20.Ports.mk_run",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 802,
+    "name": "AuditQ20.Ports.panel_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 842,
+    "name": "AuditQ20.Ports.vertical",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 846,
+    "name": "AuditQ20.Ports.horizontal",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 857,
+    "name": "AuditQ20.Ports.fanning",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 861,
+    "name": "AuditQ20.Ports.joining",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 865,
+    "name": "AuditQ20.Ports.seed",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 869,
+    "name": "AuditQ20.Ports.checkBit",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 876,
+    "name": "AuditQ20.Ports.gap.refl",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 877,
+    "name": "AuditQ20.Ports.gap.trans",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 879,
+    "name": "AuditQ20.Ports.fades.refl",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 884,
+    "name": "AuditQ20.Ports.fades.trans",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 891,
+    "name": "AuditQ20.Ports.fades.append",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 897,
+    "name": "AuditQ20.Ports.Rule.raise",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 904,
+    "name": "AuditQ20.Ports.Row.raise",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 912,
+    "name": "AuditQ20.Ports.Run.raise",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 918,
+    "name": "AuditQ20.Ports.Run.append",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 924,
+    "name": "AuditQ20.Ports.Run.split",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 934,
+    "name": "AuditQ20.Ports.Row.append",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 941,
+    "name": "AuditQ20.Ports.Row.split",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 968,
+    "name": "AuditQ20.Ports.idle_succ",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 969,
+    "name": "AuditQ20.Ports.idle_end",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 974,
+    "name": "AuditQ20.Ports.fill_row",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 981,
+    "name": "AuditQ20.Ports.fill_out",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 995,
+    "name": "AuditQ20.Ports.pass_row",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1002,
+    "name": "AuditQ20.Ports.pass_out",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1019,
+    "name": "AuditQ20.Ports.left_run",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1026,
+    "name": "AuditQ20.Ports.left_out",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1045,
+    "name": "AuditQ20.Ports.right_run",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1052,
+    "name": "AuditQ20.Ports.right_out",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1077,
+    "name": "AuditQ20.Ports.stretch_pass",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1085,
+    "name": "AuditQ20.Ports.stretch_out",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1099,
+    "name": "AuditQ20.Ports.stretch_run",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1104,
+    "name": "AuditQ20.Ports.stretch_inv",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1123,
+    "name": "AuditQ20.Ports.shifts.withLeft",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1136,
+    "name": "AuditQ20.Ports.toRight",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1155,
+    "name": "AuditQ20.Ports.toLeft",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1229,
+    "name": "AuditQ20.Ports.Plan.sizes",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1232,
+    "name": "AuditQ20.Ports.Plan.height",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1246,
+    "name": "AuditQ20.Ports.Plan.stretched",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1249,
+    "name": "AuditQ20.Ports.Plan.flat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1283,
+    "name": "AuditQ20.Ports.port_one",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1289,
+    "name": "AuditQ20.Ports.port_zero",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1296,
+    "name": "AuditQ20.Ports.port_last",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1300,
+    "name": "AuditQ20.Ports.port_first",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1303,
+    "name": "AuditQ20.Ports.port_length",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1306,
+    "name": "AuditQ20.Ports.port_erase",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1308,
+    "name": "AuditQ20.Ports.pair_run",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1313,
+    "name": "AuditQ20.Ports.pair_inv",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1326,
+    "name": "AuditQ20.Ports.shifts.pre",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1331,
+    "name": "AuditQ20.Ports.tail_row",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1345,
+    "name": "AuditQ20.Ports.Plan.length_out",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1362,
+    "name": "AuditQ20.Ports.Plan.right_draw",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1368,
+    "name": "AuditQ20.Ports.Plan.left_draw",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1371,
+    "name": "AuditQ20.Ports.Plan.complete",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1438,
+    "name": "AuditQ20.Ports.Plan.sound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1524,
+    "name": "AuditQ20.Ports.Plan.network",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1534,
+    "name": "AuditQ20.Ports.Plan.to_lattice",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1561,
+    "name": "AuditQ20.Ports.Plan.do_left",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1571,
+    "name": "AuditQ20.Ports.Plan.do_right",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1582,
+    "name": "AuditQ20.Ports.Plan.do_seq",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1584,
+    "name": "AuditQ20.Ports.Plan.do_copy",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1585,
+    "name": "AuditQ20.Ports.Plan.do_merge",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1586,
+    "name": "AuditQ20.Ports.Plan.do_init",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1587,
+    "name": "AuditQ20.Ports.Plan.do_test",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1604,
+    "name": "AuditQ20.Ports.Plan.rt1",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1607,
+    "name": "AuditQ20.Ports.Plan.rt2",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1610,
+    "name": "AuditQ20.Ports.Plan.rt3",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1613,
+    "name": "AuditQ20.Ports.Plan.rt4",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1616,
+    "name": "AuditQ20.Ports.Plan.rt5",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1619,
+    "name": "AuditQ20.Ports.Plan.rt6",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1622,
+    "name": "AuditQ20.Ports.Plan.rt7",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1631,
+    "name": "AuditQ20.Ports.Plan.do_flip",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1646,
+    "name": "AuditQ20.Ports.Plan.do_dup",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1650,
+    "name": "AuditQ20.Ports.Plan.do_widen",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1654,
+    "name": "AuditQ20.Ports.Plan.do_pick",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1658,
+    "name": "AuditQ20.Ports.Plan.do_endcaps",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1673,
+    "name": "AuditQ20.Ports.Plan.do_widen_rev",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1676,
+    "name": "AuditQ20.Ports.Plan.do_NAND",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1694,
+    "name": "AuditQ20.Ports.Plan.rt8",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1704,
+    "name": "AuditQ20.Ports.Plan.nand_exact",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1713,
+    "name": "AuditQ20.Ports.Plan.do_parity",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1723,
+    "name": "AuditQ20.Ports.Plan.do_first",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1728,
+    "name": "AuditQ20.Ports.Plan.do_last",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1733,
+    "name": "AuditQ20.Ports.Plan.do_cross",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1748,
+    "name": "AuditQ20.Ports.Plan.re_act",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1751,
+    "name": "AuditQ20.Ports.Plan.re_cost",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1758,
+    "name": "AuditQ20.Ports.Plan.trailing_cost",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1764,
+    "name": "AuditQ20.Ports.Plan.trailing_act",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1785,
+    "name": "AuditQ20.Ports.Plan.do_discard",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1788,
+    "name": "AuditQ20.Ports.Plan.do_requireBit",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1802,
+    "name": "AuditQ20.Ports.Plan.wires_eq",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1809,
+    "name": "AuditQ20.Ports.Plan.length_code",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1817,
+    "name": "AuditQ20.Ports.Plan.pull_head",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1820,
+    "name": "AuditQ20.Ports.Plan.pull_next",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1824,
+    "name": "AuditQ20.Ports.Plan.pull_act",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1846,
+    "name": "AuditQ20.Ports.Plan.drain_act",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1872,
+    "name": "AuditQ20.Ports.Plan.pin_action",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1892,
+    "name": "AuditQ20.Ports.Plan.prepare_action",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1937,
+    "name": "AuditQ20.Ports.Gates.builds",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1969,
+    "name": "AuditQ20.Ports.Gates.close_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1985,
+    "name": "AuditQ20.Ports.Plan.costs",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 1989,
+    "name": "AuditQ20.Ports.Plan.pull_cost",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2002,
+    "name": "AuditQ20.Ports.Plan.drain_cost",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2012,
+    "name": "AuditQ20.Ports.Plan.prepare_cost",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2031,
+    "name": "AuditQ20.Ports.Gates.build_cost",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2056,
+    "name": "AuditQ20.Ports.Gates.close_cost",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2103,
+    "name": "AuditQ20.Ports.produce_proper",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2126,
+    "name": "AuditQ20.Ports.reduction",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2144,
+    "name": "AuditQ20.Ports.total_bound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2151,
+    "name": "AuditQ20.Ports.extent_bound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2160,
+    "name": "AuditQ20.Ports.bounded_radius",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2174,
+    "name": "AuditQ20.Ports.produce_small",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2193,
+    "name": "AuditQ20.Ports.explicit_size",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2224,
+    "name": "AuditQ20.Machine.Cap.mono",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2231,
+    "name": "AuditQ20.Machine.iterate_cap",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2283,
+    "name": "AuditQ20.Machine.W.int_le",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2284,
+    "name": "AuditQ20.Machine.W.pos",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2285,
+    "name": "AuditQ20.Machine.W.ll",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2286,
+    "name": "AuditQ20.Machine.W.rr",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2287,
+    "name": "AuditQ20.Machine.W.len",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2291,
+    "name": "AuditQ20.Machine.W.app",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2295,
+    "name": "AuditQ20.Machine.W.lookup",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2303,
+    "name": "AuditQ20.Machine.W.list_append",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2305,
+    "name": "AuditQ20.Machine.W.list_len",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2307,
+    "name": "AuditQ20.Machine.W.list_look",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2369,
+    "name": "AuditQ20.Machine.Exec.cost",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2372,
+    "name": "AuditQ20.Machine.Exec.input",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2377,
+    "name": "AuditQ20.Machine.Exec.output",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2390,
+    "name": "AuditQ20.Machine.Cap.compose",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2404,
+    "name": "AuditQ20.Machine.Poly.base",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2405,
+    "name": "AuditQ20.Machine.Poly.con",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2406,
+    "name": "AuditQ20.Machine.Poly.le",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2409,
+    "name": "AuditQ20.Machine.Poly.add",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2413,
+    "name": "AuditQ20.Machine.Poly.mul",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2417,
+    "name": "AuditQ20.Machine.Poly.pow",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2421,
+    "name": "AuditQ20.Machine.Poly.subst",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2426,
+    "name": "AuditQ20.Machine.Fast.cap_in",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2432,
+    "name": "AuditQ20.Machine.Fast.cap",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2438,
+    "name": "AuditQ20.Machine.Fast.subst",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2443,
+    "name": "AuditQ20.Machine.Fast.eq",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2446,
+    "name": "AuditQ20.Machine.Fast.rebase",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2454,
+    "name": "AuditQ20.Machine.Fast.thenDo",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2466,
+    "name": "AuditQ20.Machine.Fast.pair",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2487,
+    "name": "AuditQ20.Machine.W.flag_size",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2488,
+    "name": "AuditQ20.Machine.W.nat_size",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2490,
+    "name": "AuditQ20.Machine.Op.bound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2525,
+    "name": "AuditQ20.Machine.Fast.prim",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2532,
+    "name": "AuditQ20.Machine.Fast.use",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2535,
+    "name": "AuditQ20.Machine.Fast.input",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2538,
+    "name": "AuditQ20.Machine.Fast.konst",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2541,
+    "name": "AuditQ20.Machine.Fast.L",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2542,
+    "name": "AuditQ20.Machine.Fast.R",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2544,
+    "name": "AuditQ20.Machine.Fast.branch",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2579,
+    "name": "AuditQ20.Machine.Fast.tree",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2628,
+    "name": "AuditQ20.Machine.Fast.congIn",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2631,
+    "name": "AuditQ20.Machine.Fast.useAt",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2636,
+    "name": "AuditQ20.Machine.Fast.cond",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2643,
+    "name": "AuditQ20.Machine.Fast.not",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2647,
+    "name": "AuditQ20.Machine.Fast.and",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2652,
+    "name": "AuditQ20.Machine.Fast.isLeaf",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2653,
+    "name": "AuditQ20.Machine.Fast.cat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2655,
+    "name": "AuditQ20.Machine.Fast.len",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2657,
+    "name": "AuditQ20.Machine.Fast.item",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2661,
+    "name": "AuditQ20.Machine.Fast.numCap",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2664,
+    "name": "AuditQ20.Machine.Fast.plus",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2668,
+    "name": "AuditQ20.Machine.Fast.times",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2672,
+    "name": "AuditQ20.Machine.Fast.lt",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2676,
+    "name": "AuditQ20.Machine.Fast.same",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2680,
+    "name": "AuditQ20.Machine.Fast.minus",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2686,
+    "name": "AuditQ20.Machine.Fast.inc",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2689,
+    "name": "AuditQ20.Machine.Fast.dec",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2692,
+    "name": "AuditQ20.Machine.Fast.singleton",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2694,
+    "name": "AuditQ20.Machine.Fast.double",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2697,
+    "name": "AuditQ20.Machine.W.pair_sz",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2698,
+    "name": "AuditQ20.Machine.Poly.pair",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2705,
+    "name": "AuditQ20.Machine.Poly.val",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2708,
+    "name": "AuditQ20.Machine.Poly.nat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2711,
+    "name": "AuditQ20.Machine.Poly.childList",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2729,
+    "name": "AuditQ20.Machine.Fast.fold",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2741,
+    "name": "AuditQ20.Machine.Fast.split",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2756,
+    "name": "AuditQ20.Machine.Fast.loop",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2815,
+    "name": "AuditQ20.Machine.W.list_max",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2827,
+    "name": "AuditQ20.Machine.Fast.tab",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2851,
+    "name": "AuditQ20.Machine.Fast.from_entries",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2875,
+    "name": "AuditQ20.Machine.Fast.replicate",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2881,
+    "name": "AuditQ20.Machine.Fast.map",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2895,
+    "name": "AuditQ20.Machine.Exec.unique",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2950,
+    "name": "AuditQ20.Machine.Fast.flag_and",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2956,
+    "name": "AuditQ20.Machine.Fast.sumFin",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 2992,
+    "name": "AuditQ20.Machine.Fast.allFin",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3012,
+    "name": "AuditQ20.Machine.Fast.ringZ",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3014,
+    "name": "AuditQ20.Machine.Fast.zadd",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3016,
+    "name": "AuditQ20.Machine.Fast.zsub",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3018,
+    "name": "AuditQ20.Machine.Fast.zmul",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3020,
+    "name": "AuditQ20.Machine.Fast.zdiv",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3022,
+    "name": "AuditQ20.Machine.Fast.zmod",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3024,
+    "name": "AuditQ20.Machine.Fast.zlt",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3026,
+    "name": "AuditQ20.Machine.Fast.zeq",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3029,
+    "name": "AuditQ20.Machine.Fast.zle",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3032,
+    "name": "AuditQ20.Machine.Fast.leN",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3035,
+    "name": "AuditQ20.Machine.Fast.znat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3041,
+    "name": "AuditQ20.Machine.Fast.ndiv",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3044,
+    "name": "AuditQ20.Machine.Fast.nmod",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3048,
+    "name": "AuditQ20.Machine.Fast.nmin",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3051,
+    "name": "AuditQ20.Machine.Fast.nmax",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3054,
+    "name": "AuditQ20.Machine.Fast.npow",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3064,
+    "name": "AuditQ20.Machine.W.subSize",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3070,
+    "name": "AuditQ20.Machine.Fast.tuple",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3079,
+    "name": "AuditQ20.Machine.Fast.filtered",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3127,
+    "name": "AuditQ20.Ports.sz_header",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3150,
+    "name": "AuditQ20.Ports.Plan.sz_tree",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3185,
+    "name": "AuditQ20.Ports.Plan.re_tree",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3187,
+    "name": "AuditQ20.Ports.Plan.re_debt",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3190,
+    "name": "AuditQ20.Ports.Plan.debt_trailing",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3195,
+    "name": "AuditQ20.Ports.Plan.debt_pull",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3204,
+    "name": "AuditQ20.Ports.Plan.debt_prepare",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3211,
+    "name": "AuditQ20.Ports.Plan.debt_drain",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3218,
+    "name": "AuditQ20.Ports.Gates.debt_build",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3231,
+    "name": "AuditQ20.Ports.writeHead",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3237,
+    "name": "AuditQ20.Ports.writeSeq",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3241,
+    "name": "AuditQ20.Ports.writeLeft",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3245,
+    "name": "AuditQ20.Ports.writeRight",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3251,
+    "name": "AuditQ20.Ports.writeTrailing",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3273,
+    "name": "AuditQ20.Ports.writeWires",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3277,
+    "name": "AuditQ20.Ports.writeDrain",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3298,
+    "name": "AuditQ20.Ports.pullCode_eq",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3307,
+    "name": "AuditQ20.Ports.writePull",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3344,
+    "name": "AuditQ20.Ports.chooseForms",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3365,
+    "name": "AuditQ20.Ports.inlets_size",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3373,
+    "name": "AuditQ20.Ports.writePin",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3384,
+    "name": "AuditQ20.Ports.writePrepare",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3421,
+    "name": "AuditQ20.Ports.Gates.word_est",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3444,
+    "name": "AuditQ20.Ports.Box.cases_word",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3450,
+    "name": "AuditQ20.Ports.Box.input_bound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3455,
+    "name": "AuditQ20.Ports.Box.output_bound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3468,
+    "name": "AuditQ20.Ports.writeGates",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3497,
+    "name": "AuditQ20.Ports.code_bound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3504,
+    "name": "AuditQ20.Ports.writePlan",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3512,
+    "name": "AuditQ20.Ports.read_size",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3517,
+    "name": "AuditQ20.Ports.code_lower",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3526,
+    "name": "AuditQ20.Ports.writePrice",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3535,
+    "name": "AuditQ20.Ports.canvas_bound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3537,
+    "name": "AuditQ20.Ports.cells_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3563,
+    "name": "AuditQ20.Ports.fastTable",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3571,
+    "name": "AuditQ20.Ports.sheet_size",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3586,
+    "name": "AuditQ20.Ports.writeRep",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3589,
+    "name": "AuditQ20.Ports.writeAppend",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3593,
+    "name": "AuditQ20.Ports.writeMove",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3603,
+    "name": "AuditQ20.Ports.writePairLine",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3607,
+    "name": "AuditQ20.Ports.writeKeepL",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3612,
+    "name": "AuditQ20.Ports.writeKeepR",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3641,
+    "name": "AuditQ20.Ports.Page.decreasing",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3647,
+    "name": "AuditQ20.Ports.Page.input_cost",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3650,
+    "name": "AuditQ20.Ports.Page.image_cost",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3666,
+    "name": "AuditQ20.Ports.Page.getArgs",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3675,
+    "name": "AuditQ20.Ports.Page.splitPage",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3696,
+    "name": "AuditQ20.Ports.Page.getPanels",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3706,
+    "name": "AuditQ20.Ports.sheetCat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3712,
+    "name": "AuditQ20.Ports.writePage",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3739,
+    "name": "AuditQ20.Ports.writeRows",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3743,
+    "name": "AuditQ20.Ports.readCells",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3770,
+    "name": "AuditQ20.Ports.masterView",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3775,
+    "name": "AuditQ20.Ports.View.atInput",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3780,
+    "name": "AuditQ20.Ports.View.height",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3783,
+    "name": "AuditQ20.Ports.View.widthP",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3784,
+    "name": "AuditQ20.Ports.View.heightP",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3786,
+    "name": "AuditQ20.Ports.View.cell",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3812,
+    "name": "AuditQ20.Ports.View.side",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3826,
+    "name": "AuditQ20.Ports.sides_match",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3841,
+    "name": "AuditQ20.Ports.View.matching",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3865,
+    "name": "AuditQ20.Ports.View.tolls",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3878,
+    "name": "AuditQ20.Ports.View.limit",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3898,
+    "name": "AuditQ20.Ports.View.field",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3913,
+    "name": "AuditQ20.Ports.look_ofFn",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3918,
+    "name": "AuditQ20.Ports.fastDelta",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3933,
+    "name": "AuditQ20.Ports.View.relief",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3954,
+    "name": "AuditQ20.Ports.View.roofZ",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3963,
+    "name": "AuditQ20.Ports.View.radiusN",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3969,
+    "name": "AuditQ20.Ports.coarseZ",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3976,
+    "name": "AuditQ20.Ports.View.surface",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 3981,
+    "name": "AuditQ20.Ports.View.scan_point",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4002,
+    "name": "AuditQ20.Ports.View.limN",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4006,
+    "name": "AuditQ20.Ports.readDigit",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4020,
+    "name": "AuditQ20.Ports.injectList",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4029,
+    "name": "AuditQ20.Ports.injectPoint",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4033,
+    "name": "AuditQ20.Ports.Instance.injectWord",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4041,
+    "name": "AuditQ20.Ports.writePoints",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4053,
+    "name": "AuditQ20.Ports.writeInstance",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4057,
+    "name": "AuditQ20.Ports.compile_spec",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4067,
+    "name": "AuditQ20.Ports.from_circuits",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4080,
+    "name": "AuditQ20.Ports.fixed_size",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4081,
+    "name": "AuditQ20.Ports.fixed_spec",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4125,
+    "name": "AuditQ20.Ports.Family.fill_spec",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4135,
+    "name": "AuditQ20.Ports.Family.fill_code",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4141,
+    "name": "AuditQ20.Ports.Family.from_bits",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4150,
+    "name": "AuditQ20.Ports.Family.wireBits",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4160,
+    "name": "AuditQ20.Ports.Family.fill_time",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4186,
+    "name": "AuditQ20.Ports.Instance.optimum",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4214,
+    "name": "AuditQ20.Ports.hard_points",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4225,
+    "name": "AuditQ20.Ports.question20",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4247,
+    "name": "AuditQ20.Representation.cast_form",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4250,
+    "name": "AuditQ20.Representation.form_succ",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4252,
+    "name": "AuditQ20.Representation.form_mix",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4255,
+    "name": "AuditQ20.Representation.form_symm",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4257,
+    "name": "AuditQ20.Representation.hit",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4277,
+    "name": "AuditQ20.Representation.unit_le",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4283,
+    "name": "AuditQ20.Representation.unit_form",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4292,
+    "name": "AuditQ20.Representation.form_squash",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4297,
+    "name": "AuditQ20.Representation.eliminate",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4302,
+    "name": "AuditQ20.Representation.form_back",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4312,
+    "name": "AuditQ20.Representation.cast_squash",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4315,
+    "name": "AuditQ20.Representation.cast_back",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4320,
+    "name": "AuditQ20.Representation.squash_bound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4330,
+    "name": "AuditQ20.Representation.back_bound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4357,
+    "name": "AuditQ20.Representation.cutoff_pos",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4366,
+    "name": "AuditQ20.Representation.findPivot",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4419,
+    "name": "AuditQ20.Representation.bounded_separate",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4462,
+    "name": "AuditQ20.Representation.embed_lift",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4464,
+    "name": "AuditQ20.Representation.rate_cast",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4467,
+    "name": "AuditQ20.Representation.aff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4470,
+    "name": "AuditQ20.Representation.within_lift",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4476,
+    "name": "AuditQ20.Representation.form_linearity",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4481,
+    "name": "AuditQ20.Representation.hull_in",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4495,
+    "name": "AuditQ20.Representation.outside",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4521,
+    "name": "AuditQ20.Representation.normal_surj",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4538,
+    "name": "AuditQ20.Representation.good_plain",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4541,
+    "name": "AuditQ20.Representation.test_Z",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4543,
+    "name": "AuditQ20.Representation.marks_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4547,
+    "name": "AuditQ20.Representation.choose_cut",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4598,
+    "name": "AuditQ20.Representation.node_spec",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4614,
+    "name": "AuditQ20.Representation.scalar_sum",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4619,
+    "name": "AuditQ20.Representation.unique_tie",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4653,
+    "name": "AuditQ20.Representation.farther",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4679,
+    "name": "AuditQ20.Representation.corners_exact",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4719,
+    "name": "AuditQ20.Representation.flat_zero",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4746,
+    "name": "AuditQ20.Representation.live_of_cut",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4754,
+    "name": "AuditQ20.Representation.enlarge",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4784,
+    "name": "AuditQ20.Representation.wall_exists",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4810,
+    "name": "AuditQ20.Representation.walls_exact",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4819,
+    "name": "AuditQ20.Representation.distinct_walls",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4829,
+    "name": "AuditQ20.Representation.maximal_face",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4844,
+    "name": "AuditQ20.Representation.face_touches",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4868,
+    "name": "AuditQ20.Representation.irredundant",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4925,
+    "name": "AuditQ20.Representation.bit_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4930,
+    "name": "AuditQ20.Representation.Answers.ofTest",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4933,
+    "name": "AuditQ20.Representation.Answers.iffOf",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4935,
+    "name": "AuditQ20.Representation.Answers.neg",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4937,
+    "name": "AuditQ20.Representation.Answers.both",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4939,
+    "name": "AuditQ20.Representation.Answers.imp",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4941,
+    "name": "AuditQ20.Representation.Answers.leZ",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4943,
+    "name": "AuditQ20.Representation.Answers.ltZ",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4945,
+    "name": "AuditQ20.Representation.Answers.eqZ",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4948,
+    "name": "AuditQ20.Representation.Answers.forallF",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4955,
+    "name": "AuditQ20.Representation.Answers.existsF",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4975,
+    "name": "AuditQ20.Representation.readBounded",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4985,
+    "name": "AuditQ20.Representation.readChoices",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4988,
+    "name": "AuditQ20.Representation.readNormal",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4993,
+    "name": "AuditQ20.Representation.ReadVec.through",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 4997,
+    "name": "AuditQ20.Representation.ReadVec.atIndex",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5002,
+    "name": "AuditQ20.Representation.ReadVec.coord",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5006,
+    "name": "AuditQ20.Representation.ReadVec.equal",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5014,
+    "name": "AuditQ20.Representation.readSumZ",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5022,
+    "name": "AuditQ20.Representation.ReadVec.rateF",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5038,
+    "name": "AuditQ20.Representation.ReadList.through",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5041,
+    "name": "AuditQ20.Representation.ReadList.length",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5044,
+    "name": "AuditQ20.Representation.ReadList.atIndex",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5050,
+    "name": "AuditQ20.Representation.ReadList.all_pts",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5063,
+    "name": "AuditQ20.Representation.ReadList.liveF",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5073,
+    "name": "AuditQ20.Representation.ReadList.submarks",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5090,
+    "name": "AuditQ20.Representation.ReadList.winnerF",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5104,
+    "name": "AuditQ20.Representation.ReadList.nodeF",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5127,
+    "name": "AuditQ20.Representation.ReadList.toV",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5143,
+    "name": "AuditQ20.Representation.ReadList.toH",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5163,
+    "name": "AuditQ20.Representation.mem_wall",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5176,
+    "name": "AuditQ20.Representation.correctV",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5183,
+    "name": "AuditQ20.Representation.correctH",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5216,
+    "name": "AuditQ20.Representation.box_fits",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5226,
+    "name": "AuditQ20.Representation.describe",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5238,
+    "name": "AuditQ20.Representation.all_times",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5257,
+    "name": "AuditQ20.Representation.strong_all",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "AHS20.lean",
+    "line": 5272,
+    "name": "AuditQ20.Representation.journal_question20",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 29,
+    "name": "AuditQ20.Tape.run_app",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 35,
+    "name": "AuditQ20.Tape.valid_app",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 44,
+    "name": "AuditQ20.Tape.run_head",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 53,
+    "name": "AuditQ20.Tape.peek_base",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 56,
+    "name": "AuditQ20.Tape.peek_drop",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 60,
+    "name": "AuditQ20.Tape.show_append",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 64,
+    "name": "AuditQ20.Tape.show_len",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 67,
+    "name": "AuditQ20.Tape.show_size",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 83,
+    "name": "AuditQ20.Tape.emit_spec",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 104,
+    "name": "AuditQ20.Tape.Checks.congr",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 110,
+    "name": "AuditQ20.Tape.check_bit",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 122,
+    "name": "AuditQ20.Tape.Checks.neg",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 129,
+    "name": "AuditQ20.Tape.Checks.conj",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 150,
+    "name": "AuditQ20.Tape.check_true",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 178,
+    "name": "AuditQ20.Tape.Test.change",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 183,
+    "name": "AuditQ20.Tape.Test.read",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 191,
+    "name": "AuditQ20.Tape.Test.truth",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 195,
+    "name": "AuditQ20.Tape.Test.neg",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 204,
+    "name": "AuditQ20.Tape.show_tandem",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 214,
+    "name": "AuditQ20.Tape.Test.conj",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 226,
+    "name": "AuditQ20.Tape.Test.disj",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 228,
+    "name": "AuditQ20.Tape.Test.imp",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 230,
+    "name": "AuditQ20.Tape.Test.iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 233,
+    "name": "AuditQ20.Tape.Test.cond",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 247,
+    "name": "AuditQ20.Tape.Test.host",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 252,
+    "name": "AuditQ20.Tape.Test.every",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 285,
+    "name": "AuditQ20.Tape.series_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 297,
+    "name": "AuditQ20.Tape.series_len",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 309,
+    "name": "AuditQ20.Tape.series_size",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 328,
+    "name": "AuditQ20.Tape.Test.range",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 380,
+    "name": "AuditQ20.Tape.index_old",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 383,
+    "name": "AuditQ20.Tape.index_now",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 387,
+    "name": "AuditQ20.Tape.Test.literal",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 395,
+    "name": "AuditQ20.Tape.Test.constant",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 408,
+    "name": "AuditQ20.Tape.byTests",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 486,
+    "name": "AuditQ20.Tape.TM.initial_cell",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 498,
+    "name": "AuditQ20.Tape.TM.previous_bounds",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 503,
+    "name": "AuditQ20.Tape.TM.cell_step",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 533,
+    "name": "AuditQ20.Tape.tap_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 536,
+    "name": "AuditQ20.Tape.address_bound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 548,
+    "name": "AuditQ20.Tape.radix",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 557,
+    "name": "AuditQ20.Tape.address_inj",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 572,
+    "name": "AuditQ20.Tape.fill_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 619,
+    "name": "AuditQ20.Tape.TM.start_eq",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 628,
+    "name": "AuditQ20.Tape.TM.verify_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 668,
+    "name": "AuditQ20.Tape.Test.atBit",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 672,
+    "name": "AuditQ20.Tape.testLit",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 679,
+    "name": "AuditQ20.Tape.pickFast",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 689,
+    "name": "AuditQ20.Tape.TM.initial_fast",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 701,
+    "name": "AuditQ20.Tape.TM.output_fast",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 707,
+    "name": "AuditQ20.Tape.TM.target_fast",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 718,
+    "name": "AuditQ20.Tape.TM.step_fast",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 738,
+    "name": "AuditQ20.Tape.TM.fast_verify",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 756,
+    "name": "AuditQ20.Tape.clock_fast",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 764,
+    "name": "AuditQ20.Tape.extra_fast",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 770,
+    "name": "AuditQ20.Tape.uniform_of_tape",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 796,
+    "name": "AuditQ20.Tape.strong_from_tapes",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "TapeNP.lean",
+    "line": 799,
+    "name": "AuditQ20.Tape.journal_from_tapes",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 63,
+    "name": "AuditQ20.Bit.one",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 72,
+    "name": "AuditQ20.Bit.Flow.pad",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 75,
+    "name": "AuditQ20.Bit.Flow.single",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 79,
+    "name": "AuditQ20.Bit.Flow.cat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 82,
+    "name": "AuditQ20.Bit.Flow.finish",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 92,
+    "name": "AuditQ20.Bit.enc_length",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 95,
+    "name": "AuditQ20.Bit.enc_nat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 98,
+    "name": "AuditQ20.Bit.enc_ineg",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 106,
+    "name": "AuditQ20.Bit.aux_cons",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 109,
+    "name": "AuditQ20.Bit.aux_app",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 124,
+    "name": "AuditQ20.Bit.load_one",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 130,
+    "name": "AuditQ20.Bit.load_number",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 143,
+    "name": "AuditQ20.Bit.load_tree",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 159,
+    "name": "AuditQ20.Bit.grab_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 172,
+    "name": "AuditQ20.Bit.pourX_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 181,
+    "name": "AuditQ20.Bit.pourY_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 198,
+    "name": "AuditQ20.Bit.del_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 201,
+    "name": "AuditQ20.Bit.dup_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 209,
+    "name": "AuditQ20.Bit.swap_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 219,
+    "name": "AuditQ20.Bit.push_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 221,
+    "name": "AuditQ20.Bit.pop_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 224,
+    "name": "AuditQ20.Bit.pair_put",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 227,
+    "name": "AuditQ20.Bit.join_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 230,
+    "name": "AuditQ20.Bit.peel_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 241,
+    "name": "AuditQ20.Bit.write_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 252,
+    "name": "AuditQ20.Bit.num_put",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 254,
+    "name": "AuditQ20.Bit.nat_put",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 256,
+    "name": "AuditQ20.Bit.num_view",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 261,
+    "name": "AuditQ20.Bit.unpair_left",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 270,
+    "name": "AuditQ20.Bit.unpair_right",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 281,
+    "name": "AuditQ20.Bit.rule_pair",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 290,
+    "name": "AuditQ20.Bit.choose_true",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 296,
+    "name": "AuditQ20.Bit.choose_false",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 312,
+    "name": "AuditQ20.Bit.pf",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 317,
+    "name": "AuditQ20.Bit.atCap",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 318,
+    "name": "AuditQ20.Bit.PF.src",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 319,
+    "name": "AuditQ20.Bit.PF.dst",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 320,
+    "name": "AuditQ20.Bit.PF.num",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 322,
+    "name": "AuditQ20.Bit.PF.eq",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 323,
+    "name": "AuditQ20.Bit.PF.sub",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 328,
+    "name": "AuditQ20.Bit.PF.input",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 331,
+    "name": "AuditQ20.Bit.PF.comp",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 337,
+    "name": "AuditQ20.Bit.PF.k",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 343,
+    "name": "AuditQ20.Bit.PF.left",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 346,
+    "name": "AuditQ20.Bit.PF.right",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 350,
+    "name": "AuditQ20.Bit.PF.pair",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 358,
+    "name": "AuditQ20.Bit.PF.cond",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 380,
+    "name": "AuditQ20.Bit.tag_put",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 393,
+    "name": "AuditQ20.Bit.tag_pair",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 394,
+    "name": "AuditQ20.Bit.tag_nat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 396,
+    "name": "AuditQ20.Bit.tag_num",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 404,
+    "name": "AuditQ20.Bit.PF.casesTag",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 422,
+    "name": "AuditQ20.Bit.PF.test",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 428,
+    "name": "AuditQ20.Bit.PF.atom",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 435,
+    "name": "AuditQ20.Bit.PF.integer",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 439,
+    "name": "AuditQ20.Bit.PF.negative",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 447,
+    "name": "AuditQ20.Bit.PF.zero",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 461,
+    "name": "AuditQ20.Bit.inc_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 473,
+    "name": "AuditQ20.Bit.dec_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 488,
+    "name": "AuditQ20.Bit.PF.inc",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 493,
+    "name": "AuditQ20.Bit.PF.dec",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 498,
+    "name": "AuditQ20.Bit.PF.nextN",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 502,
+    "name": "AuditQ20.Bit.PF.predN",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 515,
+    "name": "AuditQ20.Bit.wheels_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 537,
+    "name": "AuditQ20.Bit.PF.spin",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 552,
+    "name": "AuditQ20.Bit.PF.iter",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 585,
+    "name": "AuditQ20.Bit.tally_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 598,
+    "name": "AuditQ20.Bit.abs_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 606,
+    "name": "AuditQ20.Bit.PF.mass",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 608,
+    "name": "AuditQ20.Bit.PF.abs",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 612,
+    "name": "AuditQ20.Bit.PF.negativeAbs",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 621,
+    "name": "AuditQ20.Bit.PF.neg",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 626,
+    "name": "AuditQ20.Bit.PF.toNat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 631,
+    "name": "AuditQ20.Bit.PF.forward",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 638,
+    "name": "AuditQ20.Bit.PF.back",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 645,
+    "name": "AuditQ20.Bit.PF.plus",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 654,
+    "name": "AuditQ20.Bit.PF.minus",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 657,
+    "name": "AuditQ20.Bit.PF.lt",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 660,
+    "name": "AuditQ20.Bit.PF.same",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 663,
+    "name": "AuditQ20.Bit.PF.multN",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 680,
+    "name": "AuditQ20.Bit.PF.times",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 691,
+    "name": "AuditQ20.Bit.trial_next",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 702,
+    "name": "AuditQ20.Bit.trial_zero",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 705,
+    "name": "AuditQ20.Bit.trial_end",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 708,
+    "name": "AuditQ20.Bit.trial_bound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 716,
+    "name": "AuditQ20.Bit.PF.doubleN",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 720,
+    "name": "AuditQ20.Bit.PF.quotPos",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 745,
+    "name": "AuditQ20.Bit.PF.quot",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 761,
+    "name": "AuditQ20.Bit.PF.rem",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 773,
+    "name": "AuditQ20.Bit.cut_size",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 778,
+    "name": "AuditQ20.Bit.cut_succ",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 783,
+    "name": "AuditQ20.Bit.cut_look",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 788,
+    "name": "AuditQ20.Bit.cut_len",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 795,
+    "name": "AuditQ20.Bit.cut_tag",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 802,
+    "name": "AuditQ20.Bit.PF.len",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 820,
+    "name": "AuditQ20.Bit.PF.item",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 836,
+    "name": "AuditQ20.Bit.rolls_succ",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 842,
+    "name": "AuditQ20.Bit.rev_num",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 843,
+    "name": "AuditQ20.Bit.rev_pair",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 847,
+    "name": "AuditQ20.Bit.rev_twice",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 853,
+    "name": "AuditQ20.Bit.rolls_bound",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 866,
+    "name": "AuditQ20.Bit.PF.rev",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 877,
+    "name": "AuditQ20.Bit.PF.cat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 881,
+    "name": "AuditQ20.Bit.PF.op",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 910,
+    "name": "AuditQ20.Bit.popK_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 911,
+    "name": "AuditQ20.Bit.pushK_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 927,
+    "name": "AuditQ20.Bit.on_fork",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 930,
+    "name": "AuditQ20.Bit.down_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 936,
+    "name": "AuditQ20.Bit.ret_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 942,
+    "name": "AuditQ20.Bit.leaf",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 952,
+    "name": "AuditQ20.Bit.enter",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 964,
+    "name": "AuditQ20.Bit.after_one",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 975,
+    "name": "AuditQ20.Bit.another",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 986,
+    "name": "AuditQ20.Bit.after_two",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 997,
+    "name": "AuditQ20.Bit.descent_rule",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1013,
+    "name": "AuditQ20.Bit.traverse",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1067,
+    "name": "AuditQ20.Bit.sim_all",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1132,
+    "name": "AuditQ20.Bit.pf_of_fast",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1146,
+    "name": "AuditQ20.Bit.unary_eq",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1166,
+    "name": "AuditQ20.Bit.put_unique",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1204,
+    "name": "AuditQ20.Bit.ungroup_bits",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1210,
+    "name": "AuditQ20.Bit.recover",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1218,
+    "name": "AuditQ20.Bit.bit_injective",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1224,
+    "name": "AuditQ20.Bit.bit_length",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1249,
+    "name": "AuditQ20.Bit.fold_nat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1257,
+    "name": "AuditQ20.Bit.fold_neg",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1265,
+    "name": "AuditQ20.Bit.token_roundtrip",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1277,
+    "name": "AuditQ20.Bit.binary_roundtrip",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1280,
+    "name": "AuditQ20.Bit.accepted_encoding",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1295,
+    "name": "AuditQ20.Bit.list_injective",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1306,
+    "name": "AuditQ20.Bit.point_injective",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1314,
+    "name": "AuditQ20.Bit.mapped_unique",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1326,
+    "name": "AuditQ20.Bit.packet_unique",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1332,
+    "name": "AuditQ20.Bit.instance_unique",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1348,
+    "name": "AuditQ20.Bit.turn_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1357,
+    "name": "AuditQ20.Bit.each_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1370,
+    "name": "AuditQ20.Bit.write_aux",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1377,
+    "name": "AuditQ20.Bit.expand_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1393,
+    "name": "AuditQ20.Bit.pack_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1400,
+    "name": "AuditQ20.Bit.input_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1417,
+    "name": "AuditQ20.Bit.print_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1420,
+    "name": "AuditQ20.Bit.output_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1434,
+    "name": "AuditQ20.Bit.to_bits",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1460,
+    "name": "AuditQ20.Bit.Trace.cat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1474,
+    "name": "AuditQ20.Bit.places_self",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1496,
+    "name": "AuditQ20.Bit.no_empty",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1499,
+    "name": "AuditQ20.Bit.label_nil",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1504,
+    "name": "AuditQ20.Bit.E.trace",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1540,
+    "name": "AuditQ20.Bit.E.driver",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1554,
+    "name": "AuditQ20.Bit.col_top",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1560,
+    "name": "AuditQ20.Bit.space_inc",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1571,
+    "name": "AuditQ20.Bit.empty_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1576,
+    "name": "AuditQ20.Bit.empty_far",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1579,
+    "name": "AuditQ20.Bit.past",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1607,
+    "name": "AuditQ20.Bit.upd_spec",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1611,
+    "name": "AuditQ20.Bit.update_spec",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1629,
+    "name": "AuditQ20.Bit.alphabet_ok",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1637,
+    "name": "AuditQ20.Bit.unchanged",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1651,
+    "name": "AuditQ20.Bit.reaches.pad",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1655,
+    "name": "AuditQ20.Bit.reaches.cat",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1661,
+    "name": "AuditQ20.Bit.reaches.refl",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1663,
+    "name": "AuditQ20.Bit.stroke",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1670,
+    "name": "AuditQ20.Bit.stayInk",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1685,
+    "name": "AuditQ20.Bit.onTape_injective",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1694,
+    "name": "AuditQ20.Bit.finite_alphabet",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1696,
+    "name": "AuditQ20.Bit.finite_moves",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1705,
+    "name": "AuditQ20.Bit.halt_limit",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1718,
+    "name": "AuditQ20.Bit.unique_halt",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1763,
+    "name": "AuditQ20.Bit.band_raw",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1770,
+    "name": "AuditQ20.Bit.band_at",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1777,
+    "name": "AuditQ20.Bit.active_start",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1780,
+    "name": "AuditQ20.Bit.active_at",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1784,
+    "name": "AuditQ20.Bit.mark_at",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1789,
+    "name": "AuditQ20.Bit.active_next",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1806,
+    "name": "AuditQ20.Bit.finished_reel",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1830,
+    "name": "AuditQ20.Bit.rewind",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1855,
+    "name": "AuditQ20.Bit.progress",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1885,
+    "name": "AuditQ20.Bit.sweep_end",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1909,
+    "name": "AuditQ20.Bit.sweep",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1921,
+    "name": "AuditQ20.Bit.driver_step",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1937,
+    "name": "AuditQ20.Bit.Trace.simulation",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1949,
+    "name": "AuditQ20.Bit.real_time",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1958,
+    "name": "AuditQ20.Bit.OnBits.standard",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1965,
+    "name": "AuditQ20.Bit.standard_of_fast",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 1987,
+    "name": "AuditQ20.Bit.input_ok_of_proper",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 2010,
+    "name": "AuditQ20.Bit.same_hull",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 2029,
+    "name": "AuditQ20.Bit.target_iff",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 2045,
+    "name": "AuditQ20.Bit.describes_output",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 2069,
+    "name": "AuditQ20.Bit.all_binary_reductions",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 2097,
+    "name": "AuditQ20.Bit.hard_each",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 2102,
+    "name": "AuditQ20.Bit.journal_standard",
+    "paper": "4",
+    "already_in_first_addendum": false
+  },
+  {
+    "file": "SingleTape.lean",
+    "line": 2104,
+    "name": "AuditQ20.Bit.journal_hardness",
+    "paper": "4",
+    "already_in_first_addendum": false
+  }
+]

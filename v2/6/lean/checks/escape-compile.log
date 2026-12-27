@@ -1,0 +1,3 @@
+'AuditC10.first_row_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditC10.fibre_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditC10.double_triangle_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

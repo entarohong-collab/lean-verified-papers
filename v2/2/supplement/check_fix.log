@@ -1,0 +1,8 @@
+zero output: closed at depth 0, theorem emitted
+constant transition: no false sharpness, non-unit last coordinates rejected by both replayers
+nonvacuous sharpness on signed affine slices passed
+zero quadratic form rejected and positive form accepted
+exact interval oracle 2025 present 880 absent 1145
+two switched affine maps, depths 1..3 2187 present 570 absent 1617
+exact all-time truth on scalar family 243 decisive 243 unknown 0
+PASS

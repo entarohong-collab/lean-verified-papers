@@ -1,0 +1,1 @@
+{"kind":"ode_sos_lyapunov_3d","const_slack":0,"deg2_sos":[[2,[1,0,0]],[2,[0,1,0]],[2,[0,0,1]]],"deg4_sos":[],"v_pos_def_eps":1,"v_minus_eps_deg2_sos":[]}
