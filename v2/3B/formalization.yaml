@@ -40,9 +40,13 @@ sources:
       doi:10.5281/zenodo.25443642). The preprint has not been peer
       reviewed. The branch palomar-submission ports the Lean sources of
       the main branch (commit 01a6222d) to Lean's module system and adds
-      the Challenge statement surface. Imports between the ten certificate
-      files make Lake compile them one after another. No compared
-      statement was changed.
+      the Challenge statement surface. The certificate evaluator in
+      StrideSwar.lean masks bits instead of reducing modulo a power of 2
+      and keeps intermediate powers modulo p short, because an independent
+      kernel needed hours for the original form; the certificates are
+      unchanged and the soundness proof covers the new form. Imports
+      between the ten certificate files make Lake compile them one after
+      another. No compared statement was changed.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
 

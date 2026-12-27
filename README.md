@@ -72,7 +72,7 @@ lake build
 lake comparator --config Palomar/comparator-<paper>.json
 ```
 
-builds the proofs, the Challenge and the Solution (the Challenge produces `sorry` warnings) and then compares them. The registry runs the comparison in a sandbox on Linux with additional kernels.
+builds the proofs, the Challenge and the Solution (the Challenge produces `sorry` warnings) and then compares them. The registry runs the comparison in a sandbox on Linux with additional kernels. Papers 3A and 3B need about 16 GB of memory in the second kernel with two workers.
 
 Differences from `main`:
 
@@ -81,6 +81,7 @@ Differences from `main`:
 - Paper 1A: `SlowColors.lean` uses the scale and the cap of the Question 1 files instead of repeating the same definitions. The Question 1 files take the invertibility of 2, needed for `midpoint`, from Mathlib instead of local instances. The definition `ForbiddenSizes` stands next to `MidpointBound`.
 - Paper 2: `VerifiedCore.lean` also holds the contents of `VerifiedProgram.lean`, which now only imports it. One proof inside the definition `pdProof` is a separate lemma, `pd_sound`.
 - Paper 3A: `SpinCompute.lean` also holds the two companion files on conjugacy classes and on the character table, which now only import it. The lemma `ZPhi.ext` is written out, `LocallyGenuine` is defined earlier in its file, and `sl2F5ClassRep` is defined at the end of the module on the group order. `RepData.lean` has a higher heartbeat limit.
+- Paper 3B: the certificate evaluator in `StrideSwar.lean` uses a bit mask instead of reduction modulo a power of 2, and `powMod` for powers modulo `p`. The lemmas `shift_land` and `powMod_eq` show that the values are the same. The certificates did not change. The second kernel of the registry (con-ron) is slow on the original form.
 - Papers 3A and 3B: imports between the certificate files make Lake compile them one after another to limit memory use.
 
 The mergers and moves are needed because Lean numbers auxiliary definitions per module, while the Challenge is a single module and must match the Solution name by name.
