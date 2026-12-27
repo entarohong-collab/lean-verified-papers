@@ -6,7 +6,12 @@
   3. Case 6a: Explicit 4-Facet Global Relaxation for Every Lattice-Convex Prism in Z x Delta_2
   4. Case 6b (Crown Theorem): Parallel-Line Local-to-Global Theorem for Width-1 Type-(2,1) Sets
 -/
-import Defs
+module
+
+public import Defs
+
+@[expose] public section
+
 
 namespace AHSC10
 

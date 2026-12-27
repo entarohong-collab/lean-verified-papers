@@ -8,7 +8,7 @@ Use the paper in this directory and its Theorem 4.1 with the Lean checker here. 
 * `Main.lean` accepts consecutive pairs of problem and certificate filenames. It uses no search. For sample problems, exact input syntax and negative controls see `fixtures/tests.json`. Several negative controls are intentionally malformed.
 * An input is a finite byte array. Files above 2,000,000 bytes, rejected proposals and invalid data can give `UNKNOWN`. A failed or interrupted process can return no result. Only use the status for a successfully processed input. An exit code alone does not mean safety.
 
-The authoritative accepted language is the Lean UTF-8, JSON and typed decoder in VerifiedProgram. Mathematical scalars use integer tokens or quoted exact rationals. The checker acts on the decoded mathematical fields. Extra metadata gives no additional mathematical guarantees. For the formal definitions see `UV.Meaning`, `UV.AllSafe`, `UV.Failure` and `UV.decideBytes`.
+The authoritative accepted language is the Lean UTF-8, JSON and typed decoder in VerifiedCore. Mathematical scalars use integer tokens or quoted exact rationals. The checker acts on the decoded mathematical fields. Extra metadata gives no additional mathematical guarantees. For the formal definitions see `UV.Meaning`, `UV.AllSafe`, `UV.Failure` and `UV.decideBytes`.
 
 | Status | Guarantee |
 |---|---|

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.Challenge4",
+  "solution_module": "Palomar.Solution4",
+  "theorem_names": [
+    "AuditQ20.Bit.binary_roundtrip",
+    "AuditQ20.Bit.accepted_encoding",
+    "AuditQ20.Bit.packet_unique",
+    "AuditQ20.Bit.target_iff",
+    "AuditQ20.Bit.all_binary_reductions",
+    "AuditQ20.Bit.hard_each",
+    "AuditQ20.Bit.journal_standard",
+    "AuditQ20.Bit.journal_hardness"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

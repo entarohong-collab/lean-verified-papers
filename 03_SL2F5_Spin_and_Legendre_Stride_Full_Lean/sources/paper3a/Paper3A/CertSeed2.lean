@@ -1,4 +1,11 @@
-import Paper3A.CertV
+module
+
+public import Paper3A.CertV
+-- imported only so that Lake compiles these memory-heavy files one after another
+import Paper3A.CertSeed1
+
+@[expose] public section
+
 
 /-!
 # Kernel certificates for the seed (-1, -1, 0, 2)

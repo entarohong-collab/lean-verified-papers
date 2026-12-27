@@ -1,4 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib
+public import Q1.PellMidpoint
+
+@[expose] public section
+
 
 /-!
 # The residue test does not characterize mixed-integer convex representability
@@ -11,9 +17,9 @@ forces `R(X,d)` (residues of the integer witnesses modulo `m`).
 The staircase `T` below has losses `2^{-(i+3)}`. It is compact and star-shaped, it passes the
 residue test `R(T,d)` for every `d ≥ 1`, and in fact every band `[1/m, 1-1/m]` needs only
 `⌊log₂ m⌋ + 2` colors. Yet no convex set represents it with one integer variable, and it is not a
-finite union of convex sets. The scale, the cap and several basic lemmas are copied from
-`Standalone.lean` in the Question 1 sources (namespaces PellLoss, Lift, PellMid, PellWide); only the
-losses and the obstruction are new.
+finite union of convex sets. The scale and the cap are those of the
+Question 1 sources (namespaces PellLoss, Lift, PellMid), and several basic lemmas are copied from
+there; only the losses and the obstruction are new.
 -/
 
 set_option autoImplicit false
@@ -23,11 +29,10 @@ open Set
 namespace SlowColors
 noncomputable section
 
-/-! ### Pell scale, copied -/
-def seq : ℕ → ℤ × ℤ
-  | 0 => (1,1)
-  | n+1 => let t := seq n
-           (2*t.2+3*t.1, 3*t.2+4*t.1)
+/-! ### Pell scale, shared with the Question 1 sources -/
+export PellLoss (seq)
+export Lift (cost)
+export PellMid (Plane t cap unitBox)
 
 lemma seq_pos (i : ℕ) : 0 < (seq i).1 ∧ 0 < (seq i).2 := by
   induction i with
@@ -41,8 +46,6 @@ theorem seq_strict : StrictMono (fun n => (seq n).2) := by
   change (seq i).2 < 3*(seq i).2+4*(seq i).1
   omega
 
-def cost (i : ℕ) : ℤ := 5*(seq i).2+4
-
 lemma cost_growth (i : ℕ) : (2:ℤ)^i ≤ cost i := by
   induction i with
   | zero => decide
@@ -52,10 +55,6 @@ lemma cost_growth (i : ℕ) : (2:ℤ)^i ≤ cost i := by
     rw [seq,pow_succ]
     dsimp only
     omega
-
-abbrev Plane := ℝ × ℝ
-
-def t (i : ℕ) : ℝ := 9 / (cost (2*i) : ℝ)
 
 theorem t_zero : t 0 = 1 := by norm_num [t,cost,seq]
 
@@ -100,9 +99,6 @@ theorem small (x : ℝ) (p : 0 < x) : ∃ i, t (i+1) < x := by
   unfold t
   rw [div_lt_iff₀ (cost_pos _),mul_comm]
   exact (div_lt_iff₀ p).mp (e.trans_le w)
-
-def cap : Set Plane := {p | p.1^2 ≤ p.2}
-def unitBox : Set Plane := Set.Icc (0,0) (1,1)
 
 lemma boxed {p : Plane} : p ∈ unitBox ↔
     (0 ≤ p.1 ∧ 0 ≤ p.2) ∧ p.1 ≤ 1 ∧ p.2 ≤ 1 := Iff.rfl

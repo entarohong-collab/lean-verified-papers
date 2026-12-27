@@ -1,15 +1,20 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
+
 
 set_option autoImplicit false
 set_option maxHeartbeats 1200000

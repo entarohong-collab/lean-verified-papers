@@ -9,7 +9,12 @@ such a box for every `k`, the certificates stay inside `D` whenever their suppor
 
 Only the Lean core library is imported; the check is evaluated by the kernel (`decide +kernel`).
 -/
-import Q21Data
+module
+
+public import Q21Data
+
+@[expose] public section
+
 
 namespace Q21
 

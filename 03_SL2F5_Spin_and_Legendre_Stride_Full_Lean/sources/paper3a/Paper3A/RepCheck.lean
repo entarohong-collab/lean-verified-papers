@@ -1,4 +1,9 @@
-import Paper3A.RepData
+module
+
+public import Paper3A.RepData
+
+@[expose] public section
+
 
 /-!
 # Kernel checks for the quaternion realization of `U`

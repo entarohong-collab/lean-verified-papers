@@ -1,5 +1,10 @@
-import SlowColors
-import MICPLemmaL
+module
+
+public import SlowColors.SlowColors
+public import SlowColors.MICPLemmaL
+
+@[expose] public section
+
 
 /-!
 # Corollary of Paper 1A, §7: `T_slow` has no MICP representation, for any number `d` of

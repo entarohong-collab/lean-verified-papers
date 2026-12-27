@@ -1,4 +1,9 @@
-import StrideDefs
+module
+
+public import StrideDefs
+
+@[expose] public section
+
 
 /-!
 # Paper 3B, Section 5 — kernel checker for the finite range (sound by proof)

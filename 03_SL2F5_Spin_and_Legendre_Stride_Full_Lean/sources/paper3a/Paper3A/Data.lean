@@ -1,4 +1,9 @@
-import Paper3A.Propagate
+module
+
+public import Paper3A.Propagate
+
+@[expose] public section
+
 
 /-!
 # Literal class vectors of the six degree-8 seeds and of `V`

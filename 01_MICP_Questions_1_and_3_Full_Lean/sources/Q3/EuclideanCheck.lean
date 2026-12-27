@@ -1,5 +1,10 @@
-import PaperCheck
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Q3.PaperCheck
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
+
 
 /-!
 # Exact criterion in Euclidean spaces

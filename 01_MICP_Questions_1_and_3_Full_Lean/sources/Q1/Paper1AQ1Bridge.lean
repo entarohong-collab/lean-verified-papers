@@ -1,6 +1,11 @@
-import FiniteCriteriaV2
-import TwoColor
-import Mathlib.Data.Set.Card
+module
+
+public import FiniteCriteriaV2
+public import Q1.TwoColor
+public import Mathlib.Data.Set.Card
+
+@[expose] public section
+
 
 /-!
 # Paper 1A: Bridges between Sections 3-5 and Section 6
@@ -22,9 +27,6 @@ namespace P1AQ1
 open Lift PellMid
 noncomputable section
 set_option maxHeartbeats 2000000
-
-/-- Local `midpoint` instance matching `PellMid` and `PellWide`. -/
-local instance : Invertible (2:ℝ) := invertibleOfNonzero (by norm_num)
 
 theorem midpoint_eq_half (p q : Plane) : midpoint ℝ p q = (1/2:ℝ) • p + (1/2:ℝ) • q := by
   rw [midpoint_eq_smul_add, smul_add, invOf_eq_inv, ← one_div]

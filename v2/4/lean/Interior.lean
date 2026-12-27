@@ -1,4 +1,9 @@
-import ProofExtensions
+module
+
+public import ProofExtensions
+
+@[expose] public section
+
 
 /- The promise in Paper 4 includes an *interior lattice point*. A cube
 of side one proves full affine span, but it need not have such a point.

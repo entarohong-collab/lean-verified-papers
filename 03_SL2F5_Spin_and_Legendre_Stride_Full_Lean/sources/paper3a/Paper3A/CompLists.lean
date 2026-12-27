@@ -1,4 +1,9 @@
-import Paper3A.SeqLemmas
+module
+
+public import Paper3A.SeqLemmas
+
+@[expose] public section
+
 
 /-!
 # Efficient list tables for kernel evaluation, proven equal to the specification recurrences

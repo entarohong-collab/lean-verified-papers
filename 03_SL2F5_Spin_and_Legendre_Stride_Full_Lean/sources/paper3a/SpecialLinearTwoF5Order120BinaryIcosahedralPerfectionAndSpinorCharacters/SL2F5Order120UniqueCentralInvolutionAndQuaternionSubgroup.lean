@@ -1,10 +1,15 @@
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.GroupTheory.SpecificGroups.Quaternion
-import Mathlib.GroupTheory.SpecificGroups.Dihedral
-import Mathlib.GroupTheory.SpecificGroups.Alternating
-import Mathlib.GroupTheory.Index
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.GroupTheory.SpecificGroups.Quaternion
+public import Mathlib.GroupTheory.SpecificGroups.Dihedral
+public import Mathlib.GroupTheory.SpecificGroups.Alternating
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
+
 
 /-!
 # Order-120 Binary Icosahedral Group `SL_2(𝔽_5)`, Unique Central Involution, Non-Split `A_5` Extension, and Quaternion `Q_8` Sylow-2 Subgroup
@@ -131,7 +136,7 @@ private theorem sl2F5MatOfIdx_det2 :
         sl2F5MatOfIdx k 0 1 * sl2F5MatOfIdx k 1 0 = 1 := by
   decide
 
-private theorem sl2F5MatOfIdx_det (k : Fin 120) : (sl2F5MatOfIdx k).det = 1 := by
+theorem sl2F5MatOfIdx_det (k : Fin 120) : (sl2F5MatOfIdx k).det = 1 := by
   rw [Matrix.det_fin_two]
   exact sl2F5MatOfIdx_det2 k
 
@@ -143,7 +148,7 @@ def sl2F5OfFin120 (k : Fin 120) : G120 :=
 def fin120OfSL2F5 (g : G120) : Fin 120 :=
   ⟨Nat.mod (code625ToIdx120Arr.getD (code4OfMat5 g.1).val 0) 120, Nat.mod_lt _ (by decide)⟩
 
-private theorem fin120OfSL2F5_sl2F5OfFin120 :
+theorem fin120OfSL2F5_sl2F5OfFin120 :
     ∀ k : Fin 120, fin120OfSL2F5 (sl2F5OfFin120 k) = k := by
   decide
 
@@ -154,7 +159,7 @@ private theorem code625_det_one_roundtrip :
           mat5OfCode4 c := by
   decide
 
-private theorem sl2F5OfFin120_fin120OfSL2F5 (g : G120) :
+theorem sl2F5OfFin120_fin120OfSL2F5 (g : G120) :
     sl2F5OfFin120 (fin120OfSL2F5 g) = g := by
   apply Subtype.ext
   have hc_eq : mat5OfCode4 (code4OfMat5 g.1) = g.1 := mat5OfCode4_code4OfMat5 g.1
@@ -527,7 +532,7 @@ def isDiagOrAntiDiagSL2F5 (g : G120) : Prop :=
 instance instDecidablePredIsDiagOrAntiDiagSL2F5 : DecidablePred isDiagOrAntiDiagSL2F5 :=
   fun g => inferInstanceAs (Decidable ((g.1 0 1 = 0 ∧ g.1 1 0 = 0) ∨ (g.1 0 0 = 0 ∧ g.1 1 1 = 0)))
 
-private theorem isDiagOrAntiDiag_mul {g h : G120}
+theorem isDiagOrAntiDiag_mul {g h : G120}
     (hg : isDiagOrAntiDiagSL2F5 g) (hh : isDiagOrAntiDiagSL2F5 h) :
     isDiagOrAntiDiagSL2F5 (g * h) := by
   unfold isDiagOrAntiDiagSL2F5 at hg hh ⊢
@@ -636,7 +641,7 @@ def q8ToSylowTwoHom : QuaternionGroup 2 →* sylowTwoSL2F5 where
     have hmul := q8ToSylowTwoFun_mul_fin8 u v
     rwa [hu, hv] at hmul
 
-private theorem q8ToSylowTwoHom_bijective : Function.Bijective q8ToSylowTwoHom := by
+theorem q8ToSylowTwoHom_bijective : Function.Bijective q8ToSylowTwoHom := by
   have hinj : Function.Injective q8ToSylowTwoHom := by
     intro x y hxy
     let u := fin8EquivQ8.symm x
@@ -713,5 +718,17 @@ theorem sl2_f5_no_dihedral_d4_embedding :
     intro h1
     exact hs_props.2.2.1 (hψ_inj (h1.trans (map_one ψ).symm))
   exact hs_props.2.2.2.2 (hψ_inj (hψ1.trans hψ2.symm))
+
+/-- Canonical representative in `G120` for each conjugacy class `c : Fin 9`. -/
+def sl2F5ClassRep : Fin 9 → G120
+  | ⟨0, _⟩ => sl2F5EquivFin120 ⟨0, by decide⟩
+  | ⟨1, _⟩ => sl2F5EquivFin120 ⟨1, by decide⟩
+  | ⟨2, _⟩ => sl2F5EquivFin120 ⟨2, by decide⟩
+  | ⟨3, _⟩ => sl2F5EquivFin120 ⟨3, by decide⟩
+  | ⟨4, _⟩ => sl2F5EquivFin120 ⟨6, by decide⟩
+  | ⟨5, _⟩ => sl2F5EquivFin120 ⟨4, by decide⟩
+  | ⟨6, _⟩ => sl2F5EquivFin120 ⟨9, by decide⟩
+  | ⟨7, _⟩ => sl2F5EquivFin120 ⟨5, by decide⟩
+  | ⟨8, _⟩ => sl2F5EquivFin120 ⟨10, by decide⟩
 
 end SpecialLinearTwoF5Order120BinaryIcosahedralPerfectionAndSpinorCharacters

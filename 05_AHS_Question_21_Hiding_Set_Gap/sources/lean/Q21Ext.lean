@@ -7,10 +7,15 @@ Q21Ext.lean -- extensions of Q21Main (manuscript v1.2, sections 7 and 12):
 * Theorem 2: the buckets of section 6 colour the hiding graph `G(X_k)` with `5 + 5(k+1)^2` colours;
 * Lemma 7 (prism `X × {0,1}`) and Corollaries 8 and 9: the statements hold for every `d >= 3`.
 -/
-import Mathlib
-import Q21Data
-import Q21Core
-import Q21Main
+module
+
+public import Mathlib
+public import Q21Data
+public import Q21Core
+public import Q21Main
+
+@[expose] public section
+
 
 namespace Q21
 

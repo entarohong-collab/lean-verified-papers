@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.Challenge3B",
+  "solution_module": "Palomar.Solution3B",
+  "theorem_names": [
+    "LegendreStride.range_p_nonempty",
+    "LegendreStride.theorem2_bound",
+    "LegendreStride.theorem2_sharp_int",
+    "LegendreStride.theorem2_sharp",
+    "LegendreStride.Swar.theorem1",
+    "LegendreStride.Swar.theorem1_five"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,6 +1,11 @@
 -- Closed identities over the integers and constructive minimal-scale divisibility.
 -- No external library is required (5 matrix/det theorems axiom-free [];
 -- the 2 divisibility theorems depend only on [propext, Quot.sound]).
+module
+
+
+@[expose] public section
+
 namespace TraceFrameOptimal
 
 abbrev Vec := Int × Int × Int

@@ -23,14 +23,19 @@
        for any 2P1N-SAT instance realized on the 8-cycle / even-arm / clause-center tile graph.
 -/
 
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Rat.Cast.Defs
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Sum
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Rat.Cast.Defs
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic
+
+@[expose] public section
+
 
 namespace AHSQ19
 

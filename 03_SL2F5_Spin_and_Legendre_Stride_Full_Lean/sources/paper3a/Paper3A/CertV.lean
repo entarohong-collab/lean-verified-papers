@@ -1,4 +1,9 @@
-import Paper3A.Data
+module
+
+public import Paper3A.Data
+
+@[expose] public section
+
 
 /-!
 # Kernel certificates for `V`, and assembly of `SeedHyp` from per-seed certificates

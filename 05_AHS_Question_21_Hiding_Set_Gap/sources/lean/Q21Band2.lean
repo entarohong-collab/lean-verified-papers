@@ -12,12 +12,17 @@ The localisation is proved by a midpoint argument instead of the projection argu
 manuscript (see `localizeD`).  Lemma 8 reuses the certificates of `Q21Data` together with the
 window check `winAll_eq_true` of `Q21Win`.
 -/
-import Mathlib
-import Q21Data
-import Q21Win
-import Q21Core
-import Q21Main
-import Q21Ext
+module
+
+public import Mathlib
+public import Q21Data
+public import Q21Win
+public import Q21Core
+public import Q21Main
+public import Q21Ext
+
+@[expose] public section
+
 
 namespace Q21
 

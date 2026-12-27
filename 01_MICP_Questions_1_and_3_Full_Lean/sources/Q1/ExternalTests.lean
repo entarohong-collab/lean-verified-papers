@@ -1,19 +1,24 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.GCongr
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.GroupTheory.IsPerfect
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Basic.Complex.BigOperators
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Pi
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.GroupTheory.IsPerfect
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.Basic.Complex.BigOperators
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
+
 
 /-!
 # External powers of locally genuine characters

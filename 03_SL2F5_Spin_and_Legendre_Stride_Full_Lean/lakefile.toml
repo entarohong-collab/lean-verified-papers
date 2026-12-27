@@ -1,0 +1,32 @@
+name = "SpinAndStride"
+version = "2.0.0"
+defaultTargets = ["Paper3A", "Paper3B", "Companion", "Palomar"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Paper3A"
+srcDir = "sources/paper3a"
+roots = ["Paper3A.Audit", "Paper3A.AuditLocal", "Paper3A.CertSeed1", "Paper3A.CertSeed2", "Paper3A.CertSeed3", "Paper3A.CertSeed4", "Paper3A.CertSeed5", "Paper3A.CertSeed6", "Paper3A.CertV", "Paper3A.CompLists", "Paper3A.Data", "Paper3A.Enum", "Paper3A.LocalGenuine", "Paper3A.LocCheck", "Paper3A.LocData", "Paper3A.Main", "Paper3A.MainLocal", "Paper3A.MainRep", "Paper3A.NewtonLambda", "Paper3A.Propagate", "Paper3A.RepBridge", "Paper3A.RepCheck", "Paper3A.RepData", "Paper3A.SeqLemmas", "Paper3A.SpinCompute", "Paper3A.SymCert", "SpecialLinearTwoF5Order120BinaryIcosahedralPerfectionAndSpinorCharacters.SL2F5NineConjugacyClassesPerfectionAndNonsimplicity", "SpecialLinearTwoF5Order120BinaryIcosahedralPerfectionAndSpinorCharacters.SL2F5NineIrreducibleCharacterTableZPhiOrthogonalityAndSpinorTensor", "SpecialLinearTwoF5Order120BinaryIcosahedralPerfectionAndSpinorCharacters.SL2F5Order120UniqueCentralInvolutionAndQuaternionSubgroup"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Paper3B"
+srcDir = "sources/paper3b"
+roots = ["StrideAxioms", "StrideCerts01", "StrideCerts02", "StrideCerts03", "StrideCerts04", "StrideCerts05", "StrideCerts06", "StrideCerts07", "StrideCerts08", "StrideCerts09", "StrideCerts10", "StrideDefs", "StrideExample13", "StrideFourier", "StrideFourier2", "StrideLiouville", "StrideLower", "StrideSwar", "StrideTheorem1", "StrideUpper"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Companion"
+srcDir = "sources/companion"
+roots = ["TraceFrameOptimal", "TwistFiveVerified"]
+leanOptions = { warningAsError = true }
+
+# Palomar registry submission: Challenge (statements, proofs replaced by sorry) and Solution modules.
+[[lean_lib]]
+name = "Palomar"
+srcDir = "."
+roots = ["Palomar.Challenge3A", "Palomar.Solution3A", "Palomar.Challenge3B", "Palomar.Solution3B"]

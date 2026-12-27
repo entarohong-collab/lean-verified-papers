@@ -1,5 +1,10 @@
-import StrideTheorem1
-import StrideExample13
+module
+
+public import StrideTheorem1
+public import StrideExample13
+
+@[expose] public section
+
 
 /-! Axiom report for the main statements of Paper 3B (parsed by `build_all.py`). -/
 

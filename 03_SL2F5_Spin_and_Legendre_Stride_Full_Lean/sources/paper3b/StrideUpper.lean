@@ -1,5 +1,10 @@
-import StrideLower
-import Mathlib.Tactic.IntervalCases
+module
+
+public import StrideLower
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
+
 
 /-!
 # Paper 3B, Section 4 — upper bound for `h ≢ 0, ±1` and Theorem 1 for `p ≥ 2601`

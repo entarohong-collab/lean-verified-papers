@@ -1,4 +1,9 @@
-import Paper3A.NewtonLambda
+module
+
+public import Paper3A.NewtonLambda
+
+@[expose] public section
+
 
 /-!
 # Sequence lemmas behind the finite certificates

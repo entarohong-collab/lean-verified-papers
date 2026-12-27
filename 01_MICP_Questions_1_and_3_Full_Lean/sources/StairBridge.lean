@@ -1,5 +1,10 @@
-import FiniteCriteriaV2
-import Mathlib.Analysis.Convex.Basic
+module
+
+public import FiniteCriteriaV2
+public import Mathlib.Analysis.Convex.Basic
+
+@[expose] public section
+
 
 set_option autoImplicit false
 

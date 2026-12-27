@@ -1,7 +1,12 @@
 /- Supplementary checks for the 2026-12-21 revisions. See README.md. -/
-import Mathlib.Tactic
-import Mathlib.Basic.Complex.Basic
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Analysis.Real.Sqrt
+
+@[expose] public section
+
 
 noncomputable section
 set_option autoImplicit false

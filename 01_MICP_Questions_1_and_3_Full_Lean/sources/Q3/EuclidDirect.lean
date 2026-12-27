@@ -1,4 +1,9 @@
-import Paper1BClaims
+module
+
+public import Q3.Paper1BClaims
+
+@[expose] public section
+
 
 /-!
 # Paper 1B, Proposition 3.1 (iii) in the Euclidean norm, and the direct

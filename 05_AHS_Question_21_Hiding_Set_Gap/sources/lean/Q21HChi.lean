@@ -8,10 +8,15 @@ set `X ⊆ Z^d` (`d >= 0`):
 * `hiding_card_le_coloring` : every hiding set `H` and proper `m`-colouring of `G(X)` satisfy `|H| <= m`;
 * `HN_le_chiN`              : `H(X) <= chi(G(X))` whenever `G(X)` admits a finite colouring.
 -/
-import Q21Data
-import Q21Core
-import Q21Main
-import Q21Ext
+module
+
+public import Q21Data
+public import Q21Core
+public import Q21Main
+public import Q21Ext
+
+@[expose] public section
+
 
 namespace Q21
 

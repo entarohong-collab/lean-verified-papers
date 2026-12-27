@@ -1,4 +1,9 @@
-import VerifiedProgram
+module
+
+public import VerifiedProgram
+
+@[expose] public section
+
 
 /- The same function as the one in UV.file_to_stdout.
    With several pairs it emits one status per pair, in order. -/

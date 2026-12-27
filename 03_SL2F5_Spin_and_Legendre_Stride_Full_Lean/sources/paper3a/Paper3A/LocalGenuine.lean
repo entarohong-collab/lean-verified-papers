@@ -1,4 +1,9 @@
-import Paper3A.LocCheck
+module
+
+public import Paper3A.LocCheck
+
+@[expose] public section
+
 
 /-!
 # Local genuineness of spin characters of `SL₂(𝔽₅)` ⟺ the restriction cone
@@ -21,6 +26,11 @@ namespace Paper3A
 
 open SpecialLinearTwoF5Order120BinaryIcosahedralPerfectionAndSpinorCharacters
 open Finset
+
+/-- Local genuineness: the restriction to every proper subgroup is the character of an actual
+finite-dimensional complex representation. -/
+def LocallyGenuine (f : G120 → ℂ) : Prop :=
+  ∀ H : Subgroup G120, H ≠ ⊤ → ∃ V : FDRep ℂ H, ∀ h : H, V.character h = f h
 
 /-! ## 0. Group-level facts -/
 
@@ -361,11 +371,6 @@ theorem chi_matCharOn (H : Subgroup G120) (i : Fin 9) : IsMatCharOn H (fun h => 
   (chi_matChar i).on.comp H.subtype
 
 /-! ## 5. Local genuineness ⇒ cone -/
-
-/-- Local genuineness: the restriction to every proper subgroup is the character of an actual
-finite-dimensional complex representation. -/
-def LocallyGenuine (f : G120 → ℂ) : Prop :=
-  ∀ H : Subgroup G120, H ≠ ⊤ → ∃ V : FDRep ℂ H, ∀ h : H, V.character h = f h
 
 /-- A multiplicity against an actual representation is a natural number. -/
 theorem mult_nonneg (H : Subgroup G120) [DecidablePred (· ∈ H)] (card : ℂ) (hc : card ≠ 0)

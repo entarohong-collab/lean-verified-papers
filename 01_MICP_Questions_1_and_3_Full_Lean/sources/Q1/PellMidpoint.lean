@@ -1,4 +1,10 @@
-import ConvexRanks
+module
+
+public import Mathlib
+public import Q1.ConvexRanks
+
+@[expose] public section
+
 
 namespace PellMid
 open Lift PellLoss
@@ -128,8 +134,6 @@ lemma box_convex : Convex ℝ unitBox := by
   change (0 ≤ a*p.1+b*q.1 ∧ 0 ≤ a*p.2+b*q.2) ∧ a*p.1+b*q.1 ≤ 1 ∧ a*p.2+b*q.2 ≤ 1
   refine ⟨⟨by positivity,by positivity⟩,?_,?_⟩ <;> nlinarith
 
-local instance : Invertible (2:ℝ) := invertibleOfNonzero (by norm_num)
-
 theorem star : StarConvex ℝ (0,1) S := by
   intro p hp a b ha hb e
   have c : ((0,1):Plane) ∈ unitBox := boxed.mpr (by norm_num)
@@ -185,6 +189,11 @@ def MidpointBound (T : Set Plane) (w : ℕ) : Prop :=
   ∀ R : Set Plane, R ⊆ T →
     (∀ p ∈ R, ∀ q ∈ R, p ≠ q → midpoint ℝ p q ∉ T) →
       R.Finite ∧ Nat.card R ≤ w
+
+/-- Set of cardinalities of finite forbidden-midpoint families. -/
+def _root_.Paper1A.ForbiddenSizes (X : Set Plane) : Set ℕ :=
+  {w | ∃ R : Set Plane, R ⊆ X ∧ (∀ p ∈ R, ∀ q ∈ R, p ≠ q → midpoint ℝ p q ∉ X) ∧
+    R.Finite ∧ Nat.card R = w}
 
 theorem two_color : ∃ color : Plane → Bool, ∀ p ∈ S, ∀ q ∈ S,
     color p = color q → midpoint ℝ p q ∈ S := by

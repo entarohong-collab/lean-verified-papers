@@ -1,4 +1,9 @@
-import Interior
+module
+
+public import Interior
+
+@[expose] public section
+
 
 /- Unconditional reductions in every dimension 3+k.
    Port certificates, a complete NAND layout compiler, a charged

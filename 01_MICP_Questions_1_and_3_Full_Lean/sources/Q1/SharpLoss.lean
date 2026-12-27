@@ -1,4 +1,9 @@
-import ExternalTests
+module
+
+public import Q1.ExternalTests
+
+@[expose] public section
+
 
 /-!
 Optimal loss of a triplet in the three-test cone of A5.

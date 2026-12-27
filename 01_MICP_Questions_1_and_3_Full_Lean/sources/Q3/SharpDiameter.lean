@@ -1,4 +1,9 @@
-import StrictGrowth
+module
+
+public import Q3.StrictGrowth
+
+@[expose] public section
+
 
 /-!
 # Sharpness at every positive linear rate

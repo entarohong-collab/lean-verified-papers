@@ -1,0 +1,26 @@
+name = "AHSConjecture10"
+version = "2.0.0"
+defaultTargets = ["C10Sources", "C10", "Palomar"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "C10Sources"
+srcDir = "sources"
+roots = ["Bridge", "Core", "Defs", "Main", "Parallel", "Prop9", "Tiles"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "C10"
+srcDir = "."
+roots = ["ProofExtensions", "Escape", "AHS10"]
+leanOptions = { warningAsError = true }
+
+# Palomar registry submission: Challenge (statements, proofs replaced by sorry) and Solution modules.
+[[lean_lib]]
+name = "Palomar"
+srcDir = "."
+roots = ["Palomar.Challenge6", "Palomar.Solution6"]

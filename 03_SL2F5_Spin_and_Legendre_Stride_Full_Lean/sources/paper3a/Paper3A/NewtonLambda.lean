@@ -1,8 +1,13 @@
-import Mathlib.RingTheory.PowerSeries.Derivative
-import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
-import Mathlib.Algebra.Group.ForwardDiff
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.RingTheory.PowerSeries.Derivative
+public import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
+public import Mathlib.Algebra.Group.ForwardDiff
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
 
 /-!
 # Newton sequences, `λ`/`σ` operations on power sums, and their `λ`-ring meaning

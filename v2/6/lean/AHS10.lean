@@ -1,5 +1,10 @@
-import Escape
-import Mathlib.Analysis.Fourier.AddCircleMulti
+module
+
+public import Escape
+public import Mathlib.Analysis.Fourier.AddCircleMulti
+
+@[expose] public section
+
 
 /- Finite Fourier separation for families of integral slopes.
    Applied to the actual observer relation of AHS Conjecture 10. -/

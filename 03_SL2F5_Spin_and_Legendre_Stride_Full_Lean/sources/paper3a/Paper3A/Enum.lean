@@ -1,4 +1,9 @@
-import Paper3A.Propagate
+module
+
+public import Paper3A.Propagate
+
+@[expose] public section
+
 
 /-!
 # Finite enumeration of the restriction cone in degrees `≤ 8` (paper §2)

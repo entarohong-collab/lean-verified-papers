@@ -1,22 +1,27 @@
-import Mathlib.Analysis.Convex.Hull
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import Mathlib.Data.Int.ModEq
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Group.Finset.Pi
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.Instances.Int
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Topology.Algebra.Order.Floor
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.Topology.Instances.Rat
+module
+
+public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.Instances.Int
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.Algebra.Order.Floor
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Topology.Instances.RealVectorSpace
+public import Mathlib.Topology.Instances.Rat
+
+@[expose] public section
+
 
 /-!
 # Sublinear segment growth and periodic decomposition

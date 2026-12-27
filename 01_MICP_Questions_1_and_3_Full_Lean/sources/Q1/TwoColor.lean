@@ -1,4 +1,9 @@
-import PellBands
+module
+
+public import Q1.PellBands
+
+@[expose] public section
+
 
 namespace PellTail
 open Lift PellMid PellWide

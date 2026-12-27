@@ -1,10 +1,15 @@
-import Paper3A.Enum
-import Paper3A.CertSeed1
-import Paper3A.CertSeed2
-import Paper3A.CertSeed3
-import Paper3A.CertSeed4
-import Paper3A.CertSeed5
-import Paper3A.CertSeed6
+module
+
+public import Paper3A.Enum
+public import Paper3A.CertSeed1
+public import Paper3A.CertSeed2
+public import Paper3A.CertSeed3
+public import Paper3A.CertSeed4
+public import Paper3A.CertSeed5
+public import Paper3A.CertSeed6
+
+@[expose] public section
+
 
 /-!
 # Paper 3A, main theorem (1), (2), (3)

@@ -1,4 +1,9 @@
-import StrideSwar
+module
+
+public import StrideSwar
+
+@[expose] public section
+
 
 /-!
 # Paper 3B — the example `p = 13`: `K(13,h) = 5, 3, 3, 3, 2, 3` for `h = 1, …, 6`

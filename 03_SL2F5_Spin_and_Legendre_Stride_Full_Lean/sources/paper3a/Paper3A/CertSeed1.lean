@@ -1,4 +1,9 @@
-import Paper3A.CertV
+module
+
+public import Paper3A.CertV
+
+@[expose] public section
+
 
 /-!
 # Kernel certificates for the seed (0, 0, -1, 2)

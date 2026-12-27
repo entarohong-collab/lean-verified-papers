@@ -1,5 +1,10 @@
-import Paper3A.Main
-import Paper3A.RepBridge
+module
+
+public import Paper3A.Main
+public import Paper3A.RepBridge
+
+@[expose] public section
+
 
 /-!
 # Paper 3A, main theorem (1), (2), (3), stated with actual representations

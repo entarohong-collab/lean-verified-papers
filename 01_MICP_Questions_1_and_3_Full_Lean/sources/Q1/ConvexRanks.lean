@@ -1,8 +1,13 @@
-import SharpLoss
-import Mathlib.Analysis.Convex.Hull
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.Data.Nat.GCD.Basic
+module
+
+public import Q1.SharpLoss
+public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Data.Nat.GCD.Basic
+
+@[expose] public section
+
 
 namespace Lift
 set_option maxHeartbeats 1800000
