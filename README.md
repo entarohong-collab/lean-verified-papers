@@ -21,7 +21,7 @@ Eight revised preprints with Lean 4 proofs. The manuscripts carry the revision d
 
 ## Related preprint
 
-[Deciding Whether a Lattice-Convex Set Has Finitely Many Observers](https://doi.org/10.5281/zenodo.25690917) answers Question 22 in the journal version of the article by Averkov, Hojny and Schymura. Its Lean 4 proof, statement checks and verification records are in the separate repository [observer-finiteness](https://github.com/entarohong-collab/observer-finiteness).
+[Deciding Whether a Lattice-Convex Set Has Finitely Many Observers](https://doi.org/10.5281/zenodo.25690916) answers Question 22 in the journal version of the article by Averkov, Hojny and Schymura. Its Lean 4 proof, statement checks and verification records are in the separate repository [observer-finiteness](https://github.com/entarohong-collab/observer-finiteness).
 
 ## Reading the proofs
 
