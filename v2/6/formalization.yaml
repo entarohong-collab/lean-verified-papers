@@ -62,8 +62,8 @@ sources:
     location: "Mathematical Programming 197 (2023), 1173–1200; Conjecture 10"
     relationship: "background"
     note: >-
-      States the conjecture proved here. The authors have not been
-      contacted about this formalization.
+      States the conjecture proved here. As of 2026-12-28, the authors have not
+      been contacted about this formalization.
     license: "CC-BY-4.0"
     author_endorsement: "not-contacted"
   - title: "Complexity of linear relaxations in integer programming"
@@ -76,8 +76,8 @@ sources:
     relationship: "background"
     note: >-
       Structural analysis on which the written proof builds; the compared
-      theorem does not assume it. The authors have not been contacted
-      about this formalization.
+      theorem does not assume it. As of 2026-12-28, the authors have not been
+      contacted about this formalization.
     author_endorsement: "not-contacted"
 
 related_formalizations: []

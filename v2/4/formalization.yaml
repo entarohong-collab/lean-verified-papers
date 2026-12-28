@@ -64,9 +64,9 @@ sources:
     location: "Mathematical Programming 197 (2023), 1173–1200; Question 20 (Question 19 of arXiv:2105.12509)"
     relationship: "background"
     note: >-
-      Asks whether computing rc_Q is NP-hard: in dimension three in the
-      journal version, and in each fixed dimension d ≥ 3 in the preprint.
-      The authors have not been contacted about this formalization.
+      Asks whether computing rc_Q is NP-hard: in dimension three in the journal
+      version, and in each fixed dimension d ≥ 3 in the preprint. As of
+      2026-12-28, the authors have not been contacted about this formalization.
     license: "CC-BY-4.0"
     author_endorsement: "not-contacted"
 

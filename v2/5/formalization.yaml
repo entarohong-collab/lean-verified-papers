@@ -61,8 +61,8 @@ sources:
     location: "Mathematical Programming 197 (2023), 1173–1200; Question 24 (Question 21 of arXiv:2105.12509)"
     relationship: "background"
     note: >-
-      Proves rc(X) ≤ H(X) + 1 in the plane and asks whether an additive
-      constant exists in higher dimension. The authors have not been
+      Proves rc(X) ≤ H(X) + 1 in the plane and asks whether an additive constant
+      exists in higher dimension. As of 2026-12-28, the authors have not been
       contacted about this formalization.
     license: "CC-BY-4.0"
     author_endorsement: "not-contacted"
@@ -75,9 +75,9 @@ sources:
     location: "Mathematical Programming 154 (2015), no. 1–2, 407–425"
     relationship: "background"
     note: >-
-      Introduces hiding sets and the bound H(X) ≤ rc(X), which the
-      formalization reproves. The authors have not been contacted about
-      this formalization.
+      Introduces hiding sets and the bound H(X) ≤ rc(X), which the formalization
+      reproves. As of 2026-12-28, the authors have not been contacted about this
+      formalization.
     author_endorsement: "not-contacted"
 
 related_formalizations: []

@@ -62,9 +62,9 @@ sources:
     location: "Mathematics of Operations Research 47(1) (2022), 720–749; Theorem 5.1 and Question 3 (p. 33 of arXiv:1706.05135v3)"
     relationship: "background"
     note: >-
-      Proves the periodic decomposition theorem under a uniform diameter
-      bound and poses Question 3. The authors have not been contacted
-      about this formalization.
+      Proves the periodic decomposition theorem under a uniform diameter bound
+      and poses Question 3. As of 2026-12-28, the authors have not been
+      contacted about this formalization.
     author_endorsement: "not-contacted"
   - title: "A characterization of compact mixed-integer convex representable sets"
     authors:
@@ -76,9 +76,9 @@ sources:
     location: "arXiv:2612.03152v2"
     relationship: "background"
     note: >-
-      Related characterization of compact MICP-representable sets, cited
-      in the paper for comparison. The authors have not been contacted
-      about this formalization.
+      Related characterization of compact MICP-representable sets, cited in the
+      paper for comparison. As of 2026-12-28, the authors have not been
+      contacted about this formalization.
     author_endorsement: "not-contacted"
 
 related_formalizations: []

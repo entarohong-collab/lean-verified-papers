@@ -72,8 +72,8 @@ sources:
     location: "Mathematics of Operations Research 47(1) (2022), 720–749; Section 7, Question 1 (p. 33 of arXiv:1706.05135v3)"
     relationship: "background"
     note: >-
-      Poses Question 1, answered here in the negative for compact
-      star-shaped planar sets. The authors have not been contacted about
+      Poses Question 1, answered here in the negative for compact star-shaped
+      planar sets. As of 2026-12-28, the authors have not been contacted about
       this formalization.
     author_endorsement: "not-contacted"
   - title: "A characterization of compact mixed-integer convex representable sets"
@@ -86,12 +86,12 @@ sources:
     location: "arXiv:2612.03152v2; Theorem 2.1 and Proposition 2.5"
     relationship: "background"
     note: >-
-      Characterizes compact MICP-representable sets as finite unions of
-      compact convex sets. The non-representability in every dimension d
-      of the compact sets used here also follows from that result; the
-      formalization gives an independent proof. The paper does not
-      consider Question 1 or the residue tests. The authors have not been
-      contacted about this formalization.
+      Characterizes compact MICP-representable sets as finite unions of compact
+      convex sets. The non-representability in every dimension d of the compact
+      sets used here also follows from that result; the formalization gives an
+      independent proof. The paper does not consider Question 1 or the residue
+      tests. As of 2026-12-28, the authors have not been contacted about this
+      formalization.
     author_endorsement: "not-contacted"
 
 related_formalizations: []
