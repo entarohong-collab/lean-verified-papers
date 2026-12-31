@@ -446,8 +446,9 @@ bounded above by the padded output of some exact action on that input.
 \end{lemma}
 \begin{proof}
 The shared-edge rule shows that increasing any bottom bit from zero
-to one preserves the same choice of omissions. This preserves an
-entire run with the same output. Now induct on the plan. The table
+to one preserves the same choice of omissions. For a nonempty run the output
+can therefore be kept unchanged. For an empty run the output equals
+the input and rises with it. In either case the output does not decrease. Now induct on the plan. The table
 and identity give the base cases. For composition, split a run at
 the join. The first part supplies an exact attainable upper bound
 for the interface tape. Raise the second part's input to that bound,
@@ -487,7 +488,7 @@ the copies, then discard the second bit. To pin a one, create a fresh
 pair, duplicate it and require the first copy to be true. A complement
 then gives a pin for zero. An unrestricted input is just a fresh pair.
 
-\paragraph{NAND.}
+\paragraph{NAND}
 Complement the second input pair and merge the two middle bits of
 $(a,\neg a,\neg b,b)$. In the resulting $(a,u,b)$, where
 $u=\neg a\vee\neg b$, replace $u$ by $E(d)$ subject to $u\vee d$.
