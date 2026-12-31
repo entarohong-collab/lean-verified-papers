@@ -1,4 +1,9 @@
-import PellMidpoint
+module
+
+public import Q1.PellMidpoint
+
+@[expose] public section
+
 
 namespace PellWide
 open Lift PellMid
@@ -246,8 +251,6 @@ theorem every_band (δ : ℝ) (pos : 0 < δ) : ∃ n, SafeBand T δ n := by
   rw [div_lt_iff₀ (by positivity)] at klt
   rw [div_le_iff₀ (by unfold denom; positivity)]
   nlinarith
-
-local instance : Invertible (2:ℝ) := invertibleOfNonzero (by norm_num)
 
 theorem midpoint_bound : MidpointBound T 2 := by
   intro R sub bad

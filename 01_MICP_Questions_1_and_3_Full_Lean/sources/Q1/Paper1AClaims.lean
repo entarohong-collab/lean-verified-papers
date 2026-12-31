@@ -1,5 +1,10 @@
-import TwoColor
-import Mathlib.Data.Set.Card
+module
+
+public import Q1.TwoColor
+public import Mathlib.Data.Set.Card
+
+@[expose] public section
+
 
 /-!
 # Paper 1A: Kernel verification of three additional claims
@@ -21,9 +26,6 @@ namespace Paper1A
 open Lift PellMid PellWide
 noncomputable section
 set_option maxHeartbeats 2000000
-
-/-- Local `midpoint` instance matching `PellMid` and `PellWide`. -/
-local instance : Invertible (2:ℝ) := invertibleOfNonzero (by norm_num)
 
 /-! ## Claim 1. Sharpness of Theorem 4.1 -/
 
@@ -104,11 +106,6 @@ theorem pair_family {X : Set Plane} {p q : Plane} (hp : p ∈ X) (hq : q ∈ X) 
 /-- Sharpness of Theorem 4.1 via `MidpointBound`: 2 holds and 1 fails. -/
 theorem exactly_two : MidpointBound T 2 ∧ ¬ MidpointBound T 1 :=
   ⟨midpoint_bound, pair_family (tip_in 0) capPoint_mem tip_ne_capPoint midpoint_out⟩
-
-/-- Set of cardinalities of finite forbidden-midpoint families. -/
-def ForbiddenSizes (X : Set Plane) : Set ℕ :=
-  {w | ∃ R : Set Plane, R ⊆ X ∧ (∀ p ∈ R, ∀ q ∈ R, p ≠ q → midpoint ℝ p q ∉ X) ∧
-    R.Finite ∧ Nat.card R = w}
 
 /-- Sharpness of Theorem 4.1: the maximum forbidden-midpoint family size is exactly 2. -/
 theorem max_forbidden_family_eq_two : IsGreatest (ForbiddenSizes T) 2 := by

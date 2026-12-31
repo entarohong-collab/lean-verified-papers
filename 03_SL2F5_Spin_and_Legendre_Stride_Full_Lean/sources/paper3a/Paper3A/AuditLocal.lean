@@ -1,4 +1,9 @@
-import Paper3A.MainLocal
+module
+
+public import Paper3A.MainLocal
+
+@[expose] public section
+
 
 /-! Axiom audit for the local-genuineness modules (`LocData`, `LocCheck`, `LocalGenuine`,
 `MainLocal`). -/

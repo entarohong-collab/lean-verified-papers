@@ -1,4 +1,9 @@
-import Paper3A.MainRep
+module
+
+public import Paper3A.MainRep
+
+@[expose] public section
+
 
 /-!
 # Data for local genuineness (`LocCheck`, `LocalGenuine`)

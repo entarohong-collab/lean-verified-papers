@@ -18,7 +18,12 @@
        non-moat face admissibility on every tile!
 -/
 
-import Mathlib.Data.Int.Basic
+module
+
+public import Mathlib.Data.Int.Basic
+
+@[expose] public section
+
 
 namespace AHSQ19.Tiles
 

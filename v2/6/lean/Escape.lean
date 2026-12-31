@@ -1,4 +1,9 @@
-import ProofExtensions
+module
+
+public import ProofExtensions
+
+@[expose] public section
+
 
 /- Paper 6. Two discrete steps in the projection argument.
    The first auxiliary convex combination repeats the private triangle

@@ -1,4 +1,9 @@
-import Paper3A.SpinCompute
+module
+
+public import Paper3A.SpinCompute
+
+@[expose] public section
+
 
 /-!
 # Genuineness closure and the finite-difference certificates

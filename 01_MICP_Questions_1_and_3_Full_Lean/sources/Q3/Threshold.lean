@@ -1,4 +1,9 @@
-import SharpDiameter
+module
+
+public import Q3.SharpDiameter
+
+@[expose] public section
+
 
 /-!
 # Exact growth-envelope classification

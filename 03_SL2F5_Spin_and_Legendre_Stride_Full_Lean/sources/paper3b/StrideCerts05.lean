@@ -1,4 +1,11 @@
-import StrideSwar
+module
+
+public import StrideSwar
+-- imported only so that Lake compiles these memory-heavy files one after another
+import StrideCerts04
+
+@[expose] public section
+
 
 /-! Certificates for p = 1901 .. 2053 (10 primes). Checked by the kernel. -/
 

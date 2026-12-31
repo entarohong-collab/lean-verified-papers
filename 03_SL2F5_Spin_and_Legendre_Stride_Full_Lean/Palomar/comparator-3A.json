@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Palomar.Challenge3A",
+  "solution_module": "Palomar.Solution3A",
+  "theorem_names": [
+    "SpecialLinearTwoF5Order120BinaryIcosahedralPerfectionAndSpinorCharacters.ZPhi.ext",
+    "Paper3A.zre_one",
+    "Paper3A.zim_one",
+    "Paper3A.zre_zero",
+    "Paper3A.zim_zero",
+    "Paper3A.phiC_sq",
+    "Paper3A.locallyGenuine_iff_cone",
+    "Paper3A.paper3A_theorem1_local",
+    "Paper3A.paper3A_theorem1_example_local",
+    "Paper3A.paper3A_theorem2_local",
+    "Paper3A.paper3A_theorem2_exactly_six_local",
+    "Paper3A.paper3A_theorem3_local"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

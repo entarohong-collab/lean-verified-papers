@@ -1,5 +1,10 @@
-import PaperCheck
-import Mathlib.NumberTheory.Real.Irrational
+module
+
+public import Q3.PaperCheck
+public import Mathlib.NumberTheory.Real.Irrational
+
+@[expose] public section
+
 
 /-!
 # Paper 1B, Proposition 1.2 (indispensability of the unclosed recession cone)

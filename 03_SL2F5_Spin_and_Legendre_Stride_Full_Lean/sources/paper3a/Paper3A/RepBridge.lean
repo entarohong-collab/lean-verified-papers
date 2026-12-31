@@ -1,5 +1,10 @@
-import Paper3A.RepCheck
-import Mathlib.RepresentationTheory.Character
+module
+
+public import Paper3A.RepCheck
+public import Mathlib.RepresentationTheory.Character
+
+@[expose] public section
+
 
 /-!
 # `IsGenuine` is "character of an actual representation"

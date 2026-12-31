@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Palomar.Challenge1B",
+  "solution_module": "Palomar.Solution1B",
+  "theorem_names": [
+    "Paper1B.condition_three_iff",
+    "Paper1B.theorem_1_3",
+    "Paper1B.corollary_1_4",
+    "Paper1B.proposition_3_1_iii",
+    "Paper1B.lemma_2_1",
+    "Paper1B.tex_scale",
+    "Paper1B.tex_decomposition"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

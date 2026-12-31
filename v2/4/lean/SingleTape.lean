@@ -1,4 +1,9 @@
-import TapeNP
+module
+
+public import TapeNP
+
+@[expose] public section
+
 
 /- Ordinary single-tape polynomial-time reductions for the AHS question.
    Both input and output are binary strings. The deterministic machine has

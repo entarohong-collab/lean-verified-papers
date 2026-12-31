@@ -1,9 +1,14 @@
-import StrideDefs
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.GaussSum
-import Mathlib.Analysis.Fourier.ZMod
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import StrideDefs
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.GaussSum
+public import Mathlib.Analysis.Fourier.ZMod
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
+
 
 /-!
 # Paper 3B, Section 2 — Fourier expansion of `T_h` (finite-sum identities (1), (2))

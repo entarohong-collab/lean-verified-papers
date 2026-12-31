@@ -1,4 +1,9 @@
-import Paper3A.MainRep
+module
+
+public import Paper3A.MainRep
+
+@[expose] public section
+
 
 /-! Axiom audit of the main statements (output parsed as in the frozen package verifiers). -/
 

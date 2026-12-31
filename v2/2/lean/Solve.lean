@@ -1,4 +1,9 @@
-import VerifiedProgram
+module
+
+public import VerifiedProgram
+
+@[expose] public section
+
 
 /- A problem-only entry point. The generator's output can be arbitrary bytes. -/
 namespace UV

@@ -1,4 +1,9 @@
-import StrideSwar
+module
+
+public import StrideSwar
+
+@[expose] public section
+
 
 /-! Certificates for p = 13 .. 1129 (91 primes). Checked by the kernel. -/
 

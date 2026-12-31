@@ -5,11 +5,16 @@ Q21Count2.lean -- manuscript v2 (English draft, 19 Dec 2026), section 5:
 * `pieces_count`      : the translates meeting `D` number `5k^2 + 3k` (table of section 5);
 * `prop11_colouring`  : a proper colouring of `G(X_k)` with `5k^2 + 3k + 5` colours.
 -/
-import Q21Data
-import Q21Win
-import Q21Core
-import Q21Main
-import Q21Ext
+module
+
+public import Q21Data
+public import Q21Win
+public import Q21Core
+public import Q21Main
+public import Q21Ext
+
+@[expose] public section
+
 
 namespace Q21
 

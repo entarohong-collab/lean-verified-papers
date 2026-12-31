@@ -1,5 +1,10 @@
-import FiniteCriteriaV2
-import Mathlib
+module
+
+public import FiniteCriteriaV2
+public import Mathlib
+
+@[expose] public section
+
 
 /-!
 # Paper 1A: Additional Section 2 and Section 6 claims

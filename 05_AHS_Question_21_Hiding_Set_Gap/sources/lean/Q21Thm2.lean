@@ -9,14 +9,19 @@ Q21Thm2.lean -- manuscript v2 (English draft, 19 Dec 2026), Theorem 1, Section 6
 * `corollary2_bounds` : explicit sharp `rc`, `H`, `chi` bounds in every dimension `d = 3 + j >= 3`;
 * `corollary2_unbounded` & `question21_negative_v2` : `sup_X (rc(X) - chi(G(X))) = ∞` and negative answer to Question 21 for all `d >= 3`.
 -/
-import Q21Data
-import Q21Win
-import Q21Core
-import Q21Main
-import Q21Ext
-import Q21Band2
-import Q21Count2
-import Q21HChi
+module
+
+public import Q21Data
+public import Q21Win
+public import Q21Core
+public import Q21Main
+public import Q21Ext
+public import Q21Band2
+public import Q21Count2
+public import Q21HChi
+
+@[expose] public section
+
 
 namespace Q21
 

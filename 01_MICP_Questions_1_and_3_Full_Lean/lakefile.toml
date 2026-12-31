@@ -1,0 +1,20 @@
+name = "MICPQuestions"
+version = "2.0.0"
+defaultTargets = ["MICP", "Palomar"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "MICP"
+srcDir = "sources"
+roots = ["FiniteCriteriaV2", "Paper1AStair", "Q1.ConvexConsequences", "Q1.ConvexRanks", "Q1.ExternalTests", "Q1.Paper1AClaims", "Q1.Paper1AQ1Bridge", "Q1.PellBands", "Q1.PellMidpoint", "Q1.SharpLoss", "Q1.Standalone", "Q1.TableLink", "Q1.TwoColor", "Q3.Diameter", "Q3.EuclidDirect", "Q3.EuclideanCheck", "Q3.Paper1BClaims", "Q3.PaperCheck", "Q3.SharpDiameter", "Q3.SqrtBound", "Q3.Standalone", "Q3.StrictGrowth", "Q3.Threshold", "Q3.UnclosedCone", "SlowColors.MICPLemmaL", "SlowColors.Paper1ASlow", "SlowColors.SlowAllD", "SlowColors.SlowColors", "StairBridge"]
+leanOptions = { warningAsError = true }
+
+# Palomar registry submission: Challenge (statements, proofs replaced by sorry) and Solution modules.
+[[lean_lib]]
+name = "Palomar"
+srcDir = "."
+roots = ["Palomar.Challenge1A", "Palomar.Solution1A", "Palomar.Challenge1B", "Palomar.Solution1B"]

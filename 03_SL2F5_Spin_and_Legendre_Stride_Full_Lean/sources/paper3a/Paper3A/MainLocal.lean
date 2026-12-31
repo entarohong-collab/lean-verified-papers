@@ -1,4 +1,9 @@
-import Paper3A.LocalGenuine
+module
+
+public import Paper3A.LocalGenuine
+
+@[expose] public section
+
 
 /-!
 # Paper 3A, main theorem (1), (2), (3), in the manuscript's form

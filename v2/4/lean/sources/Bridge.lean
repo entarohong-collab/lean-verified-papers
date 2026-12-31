@@ -17,8 +17,13 @@
        fixed dimension `d = 3 + k ≥ 3`!
 -/
 
-import Tiles
-import Core
+module
+
+public import Tiles
+public import Core
+
+@[expose] public section
+
 
 namespace AHSQ19.Bridge
 

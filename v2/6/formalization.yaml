@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Finite Certificates for Relaxation Complexity in Dimension Three: Resolution of a Conjecture of Averkov, Hojny, and Schymura"
+  description: >-
+    For a finite lattice-convex set X ⊆ ℤ³ let rc(X) be the least number of
+    linear inequalities whose integer solutions are exactly X, and rc(X, Y)
+    the least number of inequalities that hold on X and exclude every point
+    of a finite set Y outside X. The formalization proves Conjecture 10 of
+    Averkov, Hojny and Schymura: for every finite full-dimensional
+    lattice-convex X ⊆ ℤ³ there is a finite Y with rc(X, Y) = rc(X), and the
+    local relaxation complexity equals rc(X). The only hypotheses are the
+    two conditions on X.
+  authors:
+    - name: "Jae-Hwa Hong"
+      orcid: "0009-0000-2426-2695"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Jae-Hwa Hong"
+      orcid: "0009-0000-2426-2695"
+
+classification:
+  arxiv: ["math.CO", "math.OC", "math.MG"]
+  msc2020: ["90C10", "52B20", "52C07", "68V20"]
+
+sources:
+  - title: "Finite Certificates for Relaxation Complexity in Dimension Three: Resolution of a Conjecture of Averkov, Hojny, and Schymura (Zenodo preprint, second edition)"
+    authors:
+      - name: "Jae-Hwa Hong"
+        orcid: "0009-0000-2426-2695"
+    id: "doi:10.5281/zenodo.25688847"
+    type: "original-proof"
+    location: "https://doi.org/10.5281/zenodo.25688847"
+    relationship: "other"
+    note: >-
+      The result is first presented by this formalization together with
+      its accompanying preprint (first edition:
+      doi:10.5281/zenodo.25444063; all versions:
+      doi:10.5281/zenodo.25444062). The preprint has not been peer
+      reviewed. The branch palomar-submission ports the Lean sources of
+      the main branch (commit 01a6222d) to Lean's module system and adds
+      the Challenge statement surface. Two private declarations (liftPick,
+      emptyCells) are public because the module system requires it. No
+      compared statement was changed.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Computational aspects of relaxation complexity: possibilities and limitations"
+    authors:
+      - "Gennadiy Averkov"
+      - "Christopher Hojny"
+      - "Matthias Schymura"
+    contributors:
+      - name: "Gennadiy Averkov"
+        role: "problem-proposer (Conjecture 10)"
+      - name: "Christopher Hojny"
+        role: "problem-proposer (Conjecture 10)"
+      - name: "Matthias Schymura"
+        role: "problem-proposer (Conjecture 10)"
+    id: "doi:10.1007/s10107-021-01754-8"
+    type: "paper"
+    location: "Mathematical Programming 197 (2023), 1173–1200; Conjecture 10"
+    relationship: "background"
+    note: >-
+      States the conjecture proved here. As of 2026-12-28, the authors have not
+      been contacted about this formalization.
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Complexity of linear relaxations in integer programming"
+    authors:
+      - "Gennadiy Averkov"
+      - "Matthias Schymura"
+    id: "doi:10.1007/s10107-021-01623-4"
+    type: "paper"
+    location: "Mathematical Programming 194 (2022), 191–227; Lemma 6.6 and the case analysis of Section 6"
+    relationship: "background"
+    note: >-
+      Structural analysis on which the written proof builds; the compared
+      theorem does not assume it. As of 2026-12-28, the authors have not been
+      contacted about this formalization.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized and compared: conjecture10 (existence of a finite
+    certificate) and conjecture10_local (equality of the local complexity,
+    defined through lattice boxes, with rc, and the same equality for the
+    supremum over all finite exterior sets). Relaxations have real
+    coefficients and the dimension is three. Not formalized: statements in
+    other dimensions, bounds on the size of the certificate Y, an algorithm
+    for finding it, and the paper's remarks on lower-dimensional sets. Built
+    with Lean 4.35.0 and Mathlib v4.35.0 (commit
+    56a005855ea17e0b0958f73ec801ae140b0a1679).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Anthropic Claude"
+        - "Google Gemini"
+        - "OpenAI Codex"
+      framework: "agentic coding assistants (Claude Code, Google Antigravity, OpenAI Codex)"
+      tool_setup: >-
+        AI-assisted mathematical exploration, proof drafting, Lean 4
+        formalization and repair, verification scripts, manuscript
+        drafting, internal AI audits, and the module-system port and
+        Challenge extraction for this submission
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local workstation (Windows with WSL2), Lean builds run locally"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The author chose the problem, set the verification criteria, directed
+    the AI systems, and approved the final statements. Large language model
+    systems produced most of the proof search, Lean code, scripts, and draft
+    text, and audited the manuscript and the Lean statements. The author
+    takes full responsibility for the content. The Challenge was extracted
+    from the proof sources by a script (definitions copied verbatim, proofs
+    replaced by sorry, docstrings added where missing) and checked against
+    the Solution by lake comparator.
+
+fidelity:
+  divergences: >-
+    The paper first gives a proof by cases that uses the classification of
+    Averkov and Schymura. The compared Lean theorem does not take that
+    classification as a hypothesis: ProofExtensions.lean replaces it by an
+    approximation argument on a torus and separation in the plane, described
+    as the second proof in the paper. Lattice convexity is stated with
+    finite convex combinations in coordinates.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI audits by Anthropic Claude and OpenAI Codex sessions"
+  notes: >-
+    Not peer reviewed and not reviewed by an independent human expert. The
+    Solution has no sorry, admit, native_decide or custom axiom. For this
+    submission lake comparator (Lean 4.35.0, sandboxed) accepted it with
+    Lean's default kernel and with the bundled independent checkers nanoda
+    and con-ron. The author is not aware of an earlier proof of Conjecture
+    10, but novelty was not established by a systematic literature search.
+
+alignment:
+  statements:
+    - source: "Theorem 1.1 (Conjecture 10)"
+      lean: "AuditC10.conjecture10"
+      module: "Palomar.Challenge6"
+      status: "proved"
+      note: "Every finite full-dimensional lattice-convex X ⊆ ℤ³ has a finite exterior set Y with rc(X, Y) = rc(X)."
+    - source: "Theorem 1.1, equivalent form"
+      lean: "AuditC10.conjecture10_local"
+      module: "Palomar.Challenge6"
+      status: "proved"
+      note: "The local relaxation complexity, over lattice boxes or over all finite exterior sets, equals rc(X)."
+
+acknowledgements: >-
+  The Mathlib community and the Lean FRO, and G. Averkov, C. Hojny and M.
+  Schymura, whose conjecture motivated this work.

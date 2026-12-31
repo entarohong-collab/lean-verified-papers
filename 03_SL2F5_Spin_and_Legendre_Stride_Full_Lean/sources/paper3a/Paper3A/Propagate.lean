@@ -1,4 +1,9 @@
-import Paper3A.SymCert
+module
+
+public import Paper3A.SymCert
+
+@[expose] public section
+
 
 /-!
 # Propagation from a seed `X` to `Y_t = X + t V` (paper §3, "Propagation")

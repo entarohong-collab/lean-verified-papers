@@ -6,7 +6,12 @@
   3. Cramer's rule max-volume simplex containment in `T_3` + witness-certified enumeration of all 43 subsets
   4. Unconditional AHS Proposition 9: `FullDim3 X → ∃ Y, (∀ y ∈ Y, y ∉ X) ∧ ∀ k < 4, ∀ P, ¬ Separates3 X Y P`
 -/
-import Defs
+module
+
+public import Defs
+
+@[expose] public section
+
 
 namespace AHSC10
 

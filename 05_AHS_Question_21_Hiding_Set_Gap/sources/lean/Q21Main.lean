@@ -13,9 +13,14 @@ Definitions follow the paper:
                     (rc(X) = least such n; we state the lower bound for every relaxation);
 * hiding set      : H ⊆ Z^d \ X with [x, y] ∩ conv(X) ≠ ∅ for all distinct x, y ∈ H.
 -/
-import Mathlib
-import Q21Data
-import Q21Core
+module
+
+public import Mathlib
+public import Q21Data
+public import Q21Core
+
+@[expose] public section
+
 
 namespace Q21
 

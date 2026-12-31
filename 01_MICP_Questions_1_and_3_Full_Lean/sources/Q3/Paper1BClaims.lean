@@ -1,7 +1,12 @@
-import EuclideanCheck
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Data.EReal.Basic
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
+module
+
+public import Q3.EuclideanCheck
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Data.EReal.Basic
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+
+@[expose] public section
+
 
 /-!
 # Paper 1B: Corollary 1.4, Proposition 3.1(iii), Theorem 1.3 in one statement,

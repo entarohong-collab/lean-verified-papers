@@ -1,4 +1,9 @@
-import Diameter
+module
+
+public import Q3.Diameter
+
+@[expose] public section
+
 
 /-!
 # Strictness of the growth relaxation

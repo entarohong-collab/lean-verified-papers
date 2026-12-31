@@ -1,15 +1,20 @@
-import StrideUpper
-import StrideSwar
-import StrideCerts01
-import StrideCerts02
-import StrideCerts03
-import StrideCerts04
-import StrideCerts05
-import StrideCerts06
-import StrideCerts07
-import StrideCerts08
-import StrideCerts09
-import StrideCerts10
+module
+
+public import StrideUpper
+public import StrideSwar
+public import StrideCerts01
+public import StrideCerts02
+public import StrideCerts03
+public import StrideCerts04
+public import StrideCerts05
+public import StrideCerts06
+public import StrideCerts07
+public import StrideCerts08
+public import StrideCerts09
+public import StrideCerts10
+
+@[expose] public section
+
 
 /-!
 # Paper 3B — Theorem 1 (assembled)

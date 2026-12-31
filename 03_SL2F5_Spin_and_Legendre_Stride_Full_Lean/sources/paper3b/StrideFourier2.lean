@@ -1,4 +1,9 @@
-import StrideFourier
+module
+
+public import StrideFourier
+
+@[expose] public section
+
 
 /-!
 # Paper 3B, Section 2 — the normalized identities (1) and (2)

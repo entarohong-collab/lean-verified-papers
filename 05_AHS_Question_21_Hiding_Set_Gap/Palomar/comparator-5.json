@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Palomar.Challenge5",
+  "solution_module": "Palomar.Solution5",
+  "theorem_names": [
+    "Q21.hiding_le_relax",
+    "Q21.Xk_has_relaxation",
+    "Q21.q21_negative_values",
+    "Q21.theorem1_v2",
+    "Q21.theorem1_gap",
+    "Q21.theorem1_k11",
+    "Q21.theorem1_ratio",
+    "Q21.corollary2_bounds",
+    "Q21.corollary2_unbounded",
+    "Q21.question21_negative_v2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

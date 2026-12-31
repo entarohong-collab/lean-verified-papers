@@ -1,4 +1,9 @@
-import SlowColors
+module
+
+public import SlowColors.SlowColors
+
+@[expose] public section
+
 
 /-!
 # Paper 1A: Additional Section 7 claims for `T_slow`
@@ -17,8 +22,6 @@ namespace P1ASlow
 open SlowColors
 noncomputable section
 set_option maxHeartbeats 2000000
-
-local instance : Invertible (2:ℝ) := invertibleOfNonzero (by norm_num)
 
 theorem midpoint_eq_half (p q : Plane) : midpoint ℝ p q = (1/2:ℝ) • p + (1/2:ℝ) • q := by
   rw [midpoint_eq_smul_add, smul_add, invOf_eq_inv, ← one_div]

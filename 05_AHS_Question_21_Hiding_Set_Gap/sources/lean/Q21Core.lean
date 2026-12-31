@@ -12,8 +12,13 @@ Q21Core.lean -- the two-dimensional part of the d = 3 negative answer to Questio
                        points of the band are pairwise at squared distance <= 12.
 * `band_card_le`     : (manuscript lemma 1 + lemma 4) at most 3 points of I lie in a band.
 -/
-import Mathlib
-import Q21Data
+module
+
+public import Mathlib
+public import Q21Data
+
+@[expose] public section
+
 
 namespace Q21
 

@@ -6,6 +6,11 @@ Lean kernel (`checkAll_eq_true`, `planesOK_eq_true`, `coverOK_eq_true`).
 Imports only the Lean core library.
 -/
 
+module
+
+
+@[expose] public section
+
 namespace Q21
 
 /-- the periodic perturbation `psi(x mod 4, y mod 4)` of the manuscript, section 2 -/

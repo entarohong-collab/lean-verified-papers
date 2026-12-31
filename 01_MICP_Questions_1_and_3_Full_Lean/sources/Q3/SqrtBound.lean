@@ -1,4 +1,9 @@
-import StrictGrowth
+module
+
+public import Q3.StrictGrowth
+
+@[expose] public section
+
 
 /-!
 # Explicit sqrt(R) bound and epsilon-step bound (Paper 1B, Proposition 1.5)

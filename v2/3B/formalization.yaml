@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Maximum Stride Amplitude in Double Cumulative Sums of the Legendre Symbol"
+  description: >-
+    For a prime p ≡ 1 (mod 4), let S(x) be the cumulative sum of the
+    Legendre symbol, T_h(j) the sum of S(hu) for 1 ≤ u ≤ j, and K(p, h) the
+    difference between the maximum and the minimum of T_h. The formalization
+    proves that for p ≥ 13 the amplitude K(p, h) over nonzero strides h is
+    largest exactly for h ≡ ±1 (mod p), and that for p = 5 all four strides
+    give 1 (Theorem 1). It also proves |∑ χ(x) w(x)| ≤ (K(p, h)/2) ∑ |Δ₁Δ_h
+    w(x)| for every real function w on ℤ/pℤ, and that the constant is
+    attained by an integer-valued w (Theorem 2).
+  authors:
+    - name: "Jae-Hwa Hong"
+      orcid: "0009-0000-2426-2695"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Jae-Hwa Hong"
+      orcid: "0009-0000-2426-2695"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11L40", "11T24", "11F20", "68V20"]
+
+sources:
+  - title: "Maximum Stride Amplitude in Double Cumulative Sums of the Legendre Symbol (Zenodo preprint, second edition)"
+    authors:
+      - name: "Jae-Hwa Hong"
+        orcid: "0009-0000-2426-2695"
+    id: "doi:10.5281/zenodo.25688844"
+    type: "original-proof"
+    location: "https://doi.org/10.5281/zenodo.25688844"
+    relationship: "other"
+    note: >-
+      The result is first presented by this formalization together with
+      its accompanying preprint (first edition:
+      doi:10.5281/zenodo.25443643; all versions:
+      doi:10.5281/zenodo.25443642). The preprint has not been peer
+      reviewed. The branch palomar-submission ports the Lean sources of
+      the main branch (commit 01a6222d) to Lean's module system and adds
+      the Challenge statement surface. The certificate evaluator in
+      StrideSwar.lean masks bits instead of reducing modulo a power of 2
+      and keeps intermediate powers modulo p short, because the
+      independent kernel con-ron did not finish the original form within
+      20 minutes on ten threads; the certificates are unchanged and the
+      soundness proof covers the new form. Imports between the ten
+      certificate files make Lake compile them one after another. No
+      compared statement was changed.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized and compared: Theorem 1 for all primes p ≡ 1 (mod 4) with p ≥
+    13 (theorem1) and for p = 5 (theorem1_five), and Theorem 2
+    (theorem2_bound, theorem2_sharp_int, theorem2_sharp). The proof of
+    Theorem 1 combines an analytic argument for p ≥ 2601 with certificates
+    for the smaller primes that the Lean kernel evaluates. Not in the
+    comparison: the table of amplitudes for p = 13 and the companion
+    statement on finite intervals modulo 5 (TwistFiveVerified.lean), which
+    other files prove. The case p ≡ 3 (mod 4) is not treated. Built with
+    Lean 4.35.0 and Mathlib v4.35.0 (commit
+    56a005855ea17e0b0958f73ec801ae140b0a1679).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Anthropic Claude"
+        - "Google Gemini"
+        - "OpenAI Codex"
+      framework: "agentic coding assistants (Claude Code, Google Antigravity, OpenAI Codex)"
+      tool_setup: >-
+        AI-assisted mathematical exploration, proof drafting, Lean 4
+        formalization and repair, verification scripts, manuscript
+        drafting, internal AI audits, and the module-system port and
+        Challenge extraction for this submission
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local workstation (Windows with WSL2), Lean builds run locally"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The author chose the problem, set the verification criteria, directed
+    the AI systems, and approved the final statements. Large language model
+    systems produced most of the proof search, Lean code, scripts, and draft
+    text, and audited the manuscript and the Lean statements. The author
+    takes full responsibility for the content. The Challenge was extracted
+    from the proof sources by a script (definitions copied verbatim, proofs
+    replaced by sorry, docstrings added where missing) and checked against
+    the Solution by lake comparator.
+
+fidelity:
+  divergences: >-
+    T_h and K are defined through the representatives 0, …, p - 1 in ℤ/pℤ.
+    Theorem 2 is stated for functions on ℤ/pℤ instead of p-periodic
+    functions on ℤ. The certificates for small primes are evaluated by the
+    kernel through decide +kernel; native_decide is not used.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI audits by Anthropic Claude and OpenAI Codex sessions"
+  notes: >-
+    Not peer reviewed and not reviewed by an independent human expert. The
+    Solution has no sorry, admit, native_decide or custom axiom. For this
+    submission lake comparator (Lean 4.35.0, sandboxed) accepted it with
+    Lean's default kernel and with the bundled independent checkers nanoda
+    and con-ron. The paper answers no published question. Novelty was not
+    established by a systematic literature search.
+
+alignment:
+  statements:
+    - source: "Theorem 1"
+      lean: "LegendreStride.Swar.theorem1"
+      module: "Palomar.Challenge3B"
+      status: "proved"
+      note: "For p ≡ 1 (mod 4), p ≥ 13 and h ≠ 0: K(p, h) ≤ K(p, 1), with equality iff h = ±1."
+    - source: "Theorem 1, p = 5"
+      lean: "LegendreStride.Swar.theorem1_five"
+      module: "Palomar.Challenge3B"
+      status: "proved"
+      note: "K(5, h) = 1 for every nonzero h."
+    - source: "Theorem 2 (bound)"
+      lean: "LegendreStride.theorem2_bound"
+      module: "Palomar.Challenge3B"
+      status: "proved"
+      note: "The second-difference inequality with constant K(p, h)/2 for every real w."
+    - source: "Theorem 2 (sharpness, integers)"
+      lean: "LegendreStride.theorem2_sharp_int"
+      module: "Palomar.Challenge3B"
+      status: "proved"
+      note: "Equality for some integer-valued w with nonzero second difference."
+    - source: "Theorem 2 (sharpness, reals)"
+      lean: "LegendreStride.theorem2_sharp"
+      module: "Palomar.Challenge3B"
+      status: "proved"
+      note: "The same equality written over the reals."
+    - source: "Lemma used by a definition"
+      module: "Palomar.Challenge3B"
+      status: "proved"
+      note: "LegendreStride.range_p_nonempty (the index range is not empty) is compared because the definition of K refers to it."
+
+acknowledgements: >-
+  The Mathlib community and the Lean FRO, and the authors of the work on
+  Legendre sums cited in the paper.

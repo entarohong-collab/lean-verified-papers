@@ -1,4 +1,9 @@
-import ConvexRanks
+module
+
+public import Q1.ConvexRanks
+
+@[expose] public section
+
 
 namespace Lift
 open PellLoss

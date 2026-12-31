@@ -1,4 +1,9 @@
-import Standalone
+module
+
+public import Q3.Standalone
+
+@[expose] public section
+
 
 /-!
 # Statement check for the question in Section 7

@@ -1,9 +1,14 @@
-import Bridge
-import Mathlib.Tactic
-import Main
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Analysis.Convex.Topology
+module
+
+public import Bridge
+public import Mathlib.Tactic
+public import Main
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Analysis.Convex.Topology
+
+@[expose] public section
+
 
 /- Paper 4 -/
 section
@@ -632,7 +637,7 @@ def MaskCover {W H : ℕ} (G : TileGrid W H) (t : ℕ) : Prop :=
     (∀ p ∈ A, listed G p) ∧
     ∀ w ∈ rectGrid (12*W) (12*H), ∃ p ∈ A, hits G p w
 
-private def liftPick {W H : ℕ} (G : TileGrid W H) (p : Pick W H) :=
+def liftPick {W H : ℕ} (G : TileGrid W H) (p : Pick W H) :=
   G.liftFace p.1 p.2.1 p.2.2
 
 theorem hit_iff {W H : ℕ} (G : TileGrid W H) (p : Pick W H) (w : GridPt) :
@@ -703,7 +708,7 @@ instance midDecidable {W H : ℕ} (G : TileGrid W H) : Decidable (MidMatch G) :=
       · intro h
         exact ⟨fun x hx y => h.1 x.val hx y, fun x y hy => h.2 x y.val hy⟩)
 
-private def emptyCells (W H : ℕ) : Fin W → Fin H → TileKind × Sym8 := fun _ _ => (.BLANK,.id)
+def emptyCells (W H : ℕ) : Fin W → Fin H → TileKind × Sym8 := fun _ _ => (.BLANK,.id)
 
 /-- Invalid seams map to a valid all-blank array and a zero budget. -/
 def compileGrid {W H : ℕ} (a : Fin W → Fin H → TileKind × Sym8) :=

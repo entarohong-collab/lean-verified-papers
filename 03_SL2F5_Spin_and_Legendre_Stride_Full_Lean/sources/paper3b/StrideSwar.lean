@@ -1,4 +1,9 @@
-import StrideDefs
+module
+
+public import StrideDefs
+
+@[expose] public section
+
 
 /-!
 # Paper 3B, Section 5 — kernel checker for the finite range (sound by proof)
@@ -25,9 +30,14 @@ open Finset LegendreStride
 /-- Lane `i` (16 bits) of `X`. -/
 noncomputable def dig (X i : Nat) : Nat := Nat.land (Nat.shiftRight X (Nat.mul i 16)) 65535
 
+/-- `x ^ e % p`, computed as `(x ^ 64 % p) ^ (e / 64) * x ^ (e % 64) % p` so that all intermediate
+numbers stay short (see `powMod_eq`). -/
+noncomputable def powMod (p x e : Nat) : Nat :=
+  Nat.mod (Nat.mul (Nat.pow (Nat.mod (Nat.pow x 64) p) (Nat.div e 64)) (Nat.pow x (Nat.mod e 64))) p
+
 /-- Euler's criterion as a number: `χ(x) + 1`. -/
 noncomputable def chiE (p x : Nat) : Nat :=
-  let r := Nat.mod (Nat.pow x (Nat.div p 2)) p
+  let r := powMod p x (Nat.div p 2)
   cond (Nat.beq r 1) 2 (cond (Nat.beq r 0) 1 0)
 
 /-- `allB f k i = f i && f (i+1) && … && f (i+k-1)`. -/
@@ -83,14 +93,14 @@ noncomputable def checkS (p tbl : Nat) : Bool :=
 
 /-- `D` holds discrete logarithms: `g ^ D[u] ≡ u`, `D[u] < p - 1`, `1 ≤ u ≤ p - 1`. -/
 noncomputable def checkD (p g D : Nat) : Bool :=
-  allB (fun u => Nat.blt (dig D u) (Nat.sub p 1) && Nat.beq (Nat.mod (Nat.pow g (dig D u)) p) u)
+  allB (fun u => Nat.blt (dig D u) (Nat.sub p 1) && Nat.beq (powMod p g (dig D u)) u)
     (Nat.sub p 1) 1
 
-/-- The lane loop over `u = 1, …, p-1`. -/
+/-- The lane loop over `u = 1, …, p-1`. `M` is the mask `65536 ^ n - 1` that keeps the first `n` lanes. -/
 noncomputable def swarLoop (SH D Z C G1 G2 M : Nat) : Nat → Nat → Nat → Bool :=
   Nat.rec (fun _ _ => true)
     (fun _ ih u Y =>
-      let Y' := Nat.sub (Nat.add Y (Nat.mod (Nat.shiftRight SH (Nat.mul (dig D u) 16)) M)) Z
+      let Y' := Nat.sub (Nat.add Y (Nat.land (Nat.shiftRight SH (Nat.mul (dig D u) 16)) M)) Z
       cond (Nat.beq (Nat.land Y' G2) G2)
         (cond (Nat.beq (Nat.land (Nat.add Y' C) G1) 0) (ih (Nat.add u 1) Y') false) false)
 
@@ -107,7 +117,7 @@ noncomputable def coreCheck (p g Y0 : Nat) (bd : Nat → Nat) : Bool :=
   let G1 := Nat.mul 32768 O
   let G2 := Nat.mul 16384 O
   checkS p tbl &&
-  checkDigits SH (Nat.mul 2 n) (fun m => dig tbl (Nat.mod (Nat.pow g m) p)) &&
+  checkDigits SH (Nat.mul 2 n) (fun m => dig tbl (powMod p g m)) &&
   checkD p g D &&
   checkDigits O n (fun _ => 1) &&
   checkDigits C n (fun m => Nat.sub 16383 (bd m)) &&
@@ -115,7 +125,7 @@ noncomputable def coreCheck (p g Y0 : Nat) (bd : Nat → Nat) : Bool :=
   Nat.beq (Nat.land Y0 G1) 0 &&
   Nat.beq (Nat.land Y0 G2) G2 &&
   Nat.beq (Nat.land (Nat.add Y0 C) G1) 0 &&
-  swarLoop SH D Z C G1 G2 M n 1 Y0
+  swarLoop SH D Z C G1 G2 (Nat.sub M 1) n 1 Y0
 
 /-- Partial sums `∑_{v=u}^{u+k-1} tbl[v]` (accumulator form; the `beq` only forces evaluation). -/
 noncomputable def pAux (tbl : Nat) : Nat → Nat → Nat → Nat :=
@@ -269,6 +279,10 @@ theorem shift_mod {s : ℕ → ℕ} {N d n : ℕ} (hs : ∀ i < N, s i < 65536) 
     Nat.add_mul_mod_self_left,
     Nat.mod_eq_of_lt (enc_lt (fun i hi => hs (d + i) (by omega)))]
 
+theorem shift_land {s : ℕ → ℕ} {N d n : ℕ} (hs : ∀ i < N, s i < 65536) (hdn : d + n ≤ N) :
+    (enc s N >>> (d * 16)) &&& (65536 ^ n - 1) = enc (fun m => s (d + m)) n := by
+  rw [← shift_mod hs hdn, ← pow16 n, Nat.and_two_pow_sub_one_eq_mod]
+
 theorem enc_zero_fun (n : ℕ) : enc (fun _ => 0) n = 0 := by simp [enc]
 
 theorem bit14 {x : ℕ} (hx : x < 49152) (h : x &&& 16384 = 16384) : 16384 ≤ x ∧ x < 32768 := by
@@ -289,6 +303,13 @@ theorem bit15 {x : ℕ} (hx : x < 65536) (h : x &&& 32768 = 0) : x < 32768 := by
   simp only [decide_eq_false_iff_not] at h2
   norm_num at h2
   omega
+
+/-! ### Powers modulo `p` -/
+
+theorem powMod_eq (p x e : ℕ) : powMod p x e = x ^ e % p := by
+  show (x ^ 64 % p) ^ (e / 64) * x ^ (e % 64) % p = x ^ e % p
+  conv_rhs => rw [← Nat.div_add_mod e 64, pow_add, pow_mul]
+  rw [Nat.mul_mod, ← Nat.pow_mod, ← Nat.mul_mod]
 
 /-! ### Boolean loops -/
 
@@ -378,7 +399,9 @@ theorem chiE_spec (hp2 : p ≠ 2) (x : ℕ) : (chiE p x : ℤ) = chi p (x : ZMod
     have := legendreSym.eq_pow p (x : ℤ)
     rw [e, Int.cast_natCast] at this
     exact this.symm
-  show ((cond (Nat.beq (x ^ (p / 2) % p) 1) 2 (cond (Nat.beq (x ^ (p / 2) % p) 0) 1 0) : ℕ) : ℤ) = _
+  have hE : chiE p x = cond (Nat.beq (x ^ (p / 2) % p) 1) 2 (cond (Nat.beq (x ^ (p / 2) % p) 0) 1 0) := by
+    rw [← powMod_eq]; rfl
+  rw [hE]
   generalize x ^ (p / 2) % p = r at hrlt hcast ⊢
   have hcz : ∀ a : ℕ, a < p → ((a : ZMod p) = ((r : ℕ) : ZMod p) ↔ a = r) := by
     intro a ha
@@ -468,7 +491,7 @@ theorem checkD_sound {g D : ℕ} (h : checkD p g D = true) :
   unfold checkD at h
   rw [show Nat.sub p 1 = p - 1 from rfl] at h
   have := allB_spec h u hu1 (by omega)
-  simp only [Bool.and_eq_true, Nat.blt_eq, Nat.beq_eq] at this
+  simp only [Bool.and_eq_true, Nat.blt_eq, Nat.beq_eq, powMod_eq] at this
   obtain ⟨h1, h2⟩ := this
   refine ⟨h1, ?_⟩
   have := congrArg (fun a : ℕ => (a : ZMod p)) h2
@@ -480,7 +503,7 @@ theorem checkD_sound {g D : ℕ} (h : checkD p g D = true) :
 theorem loop_sound {SH D Z C G1 G2 M n N : ℕ} {s c : ℕ → ℕ}
     (hSH : SH = enc s N) (hs : ∀ i < N, s i ≤ 128)
     (hZ : Z = enc (fun _ => 64) n) (hC : C = enc c n) (hc : ∀ i < n, c i ≤ 16383)
-    (hG1 : G1 = enc (fun _ => 32768) n) (hG2 : G2 = enc (fun _ => 16384) n) (hM : M = 65536 ^ n) :
+    (hG1 : G1 = enc (fun _ => 32768) n) (hG2 : G2 = enc (fun _ => 16384) n) (hM : M = 65536 ^ n - 1) :
     ∀ k u Y (y : ℕ → ℕ), (∀ v, u ≤ v → v < u + k → dig D v + n ≤ N) →
       Y = enc y n → (∀ m < n, 16384 ≤ y m ∧ y m < 32768 ∧ y m + c m < 32768) →
       swarLoop SH D Z C G1 G2 M k u Y = true →
@@ -503,13 +526,13 @@ theorem loop_sound {SH D Z C G1 G2 M n N : ℕ} {s c : ℕ → ℕ}
     have hdun : du + n ≤ N := hdN u le_rfl (by omega)
     -- the new lanes
     set y' : ℕ → ℕ := fun m => y m + s (du + m) - 64 with hy'
-    have hY' : Y + (SH >>> (du * 16)) % M - Z = enc y' n := by
-      rw [hSH, hM, shift_mod hs' hdun, hY, enc_add, hZ, enc_sub]
+    have hY' : Y + ((SH >>> (du * 16)) &&& M) - Z = enc y' n := by
+      rw [hSH, hM, shift_land hs' hdun, hY, enc_add, hZ, enc_sub]
       intro i hi; have := hy i hi; omega
     have e : swarLoop SH D Z C G1 G2 M (k + 1) u Y =
-        cond (Nat.beq ((Y + (SH >>> (du * 16)) % M - Z) &&& G2) G2)
-          (cond (Nat.beq (((Y + (SH >>> (du * 16)) % M - Z) + C) &&& G1) 0)
-            (swarLoop SH D Z C G1 G2 M k (u + 1) (Y + (SH >>> (du * 16)) % M - Z)) false) false := rfl
+        cond (Nat.beq ((Y + ((SH >>> (du * 16)) &&& M) - Z) &&& G2) G2)
+          (cond (Nat.beq (((Y + ((SH >>> (du * 16)) &&& M) - Z) + C) &&& G1) 0)
+            (swarLoop SH D Z C G1 G2 M k (u + 1) (Y + ((SH >>> (du * 16)) &&& M) - Z)) false) false := rfl
     rw [e, hY'] at hloop
     have hy'lt : ∀ i < n, y' i < 49152 := by
       intro i hi
@@ -571,7 +594,7 @@ theorem core_sound (hp2 : p ≠ 2) {g Y0 : ℕ} {bd : ℕ → ℕ} (hchk : coreC
   have hn : Nat.sub p 1 = p - 1 := rfl
   have hn2 : Nat.mul 2 (p - 1) = 2 * (p - 1) := rfl
   simp only [hn] at hSH hO hC hYlt hloop
-  simp only [hn2] at hSH
+  simp only [hn2, powMod_eq] at hSH
   set n := p - 1 with hndef
   have hp1 := one_lt_p (p := p)
   have hSt := checkS_sound hp2 hS
@@ -588,10 +611,10 @@ theorem core_sound (hp2 : p ≠ 2) {g Y0 : ℕ} {bd : ℕ → ℕ} (hchk : coreC
   obtain ⟨hSHe, -⟩ := checkDigits_sound hSH
   obtain ⟨hOe, -⟩ := checkDigits_sound hO
   obtain ⟨hCe, -⟩ := checkDigits_sound hC
-  set s : ℕ → ℕ := fun m => dig tbl (Nat.mod (Nat.pow g m) p) with hsdef
+  set s : ℕ → ℕ := fun m => dig tbl (g ^ m % p) with hsdef
   have hsv : ∀ k, (s k : ℤ) = S p ((g : ZMod p) ^ k) + 64 ∧ s k ≤ 128 := by
     intro k
-    have hk : Nat.mod (Nat.pow g k) p < p := Nat.mod_lt _ (by omega)
+    have hk : g ^ k % p < p := Nat.mod_lt _ (by omega)
     obtain ⟨e1, e2⟩ := hSt _ hk
     refine ⟨?_, e2⟩
     simp only [hsdef]
@@ -642,7 +665,7 @@ theorem core_sound (hp2 : p ≠ 2) {g Y0 : ℕ} {bd : ℕ → ℕ} (hchk : coreC
       (enc_inj (fun j hj => Nat.and_lt_two_pow (n := 16) _ (by norm_num)) (fun _ _ => by norm_num) h i hi)
   -- run the loop lemma
   have hL := loop_sound (n := n) (N := 2 * n) (s := s) (c := c) (D := D) hSHe (fun i _ => (hsv i).2)
-    hZ hCe hcle hG1 hG2 hM n 1 Y0 y
+    hZ hCe hcle hG1 hG2 (by rw [← hM]; rfl) n 1 Y0 y
     (fun v hv1 hv2 => by have := (hDt v hv1 (by omega)).1; omega) hY0
     (fun i hi => ⟨hy14 i hi, hy15 i hi, hyc i hi⟩) hloop
   -- translate to `T`

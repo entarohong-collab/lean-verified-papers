@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Palomar.Challenge1A",
+  "solution_module": "Palomar.Solution1A",
+  "theorem_names": [
+    "PellMid.question_one_negative",
+    "PellWide.size_exists",
+    "PellWide.all_bands_negative",
+    "PellTail.two_color_counterexample",
+    "P1AQ1.S_bound_exactly_two",
+    "Paper1A.max_forbidden_family_eq_two",
+    "Paper1A.reversed_quantifier_false",
+    "Paper1A.theorem_5_1_wide",
+    "Stair.theorem_6_2_i",
+    "Stair.chi_whole_eq",
+    "LemmaL.lemmaL_weights",
+    "SlowColors.residue_test_insufficient_all_d",
+    "P1ASlow.theorem_7_1_ii_log"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

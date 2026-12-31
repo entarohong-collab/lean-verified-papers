@@ -1,0 +1,209 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Relaxation Complexity Is Not Within an Additive Constant of the Hiding Set Bound in Dimension Three"
+  description: >-
+    For a finite lattice-convex set X ⊆ ℤ^d let rc(X) be the least number of
+    linear inequalities whose integer solutions are exactly X, H(X) the
+    largest size of a hiding set, and χ(G(X)) the chromatic number of the
+    hiding graph, so that H(X) ≤ χ(G(X)) ≤ rc(X). Averkov, Hojny and
+    Schymura ask whether rc(X) ≤ H(X) + h_d for a constant depending only on
+    d. The formalization proves a negative answer for every d ≥ 3. It
+    constructs full-dimensional lattice-convex sets X_k ⊆ ℤ³ with rc(X_k) ≥
+    ⌈16k²/3⌉ and χ(G(X_k)) ≤ 5k² + 3k + 5, and transfers the gap to higher
+    dimensions by prisms.
+  authors:
+    - name: "Jae-Hwa Hong"
+      orcid: "0009-0000-2426-2695"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Jae-Hwa Hong"
+      orcid: "0009-0000-2426-2695"
+
+classification:
+  arxiv: ["math.CO", "math.OC", "math.MG"]
+  msc2020: ["90C11", "52B20", "52C07", "90C57", "68V20"]
+
+sources:
+  - title: "Relaxation Complexity Is Not Within an Additive Constant of the Hiding Set Bound in Dimension Three (Zenodo preprint, second edition)"
+    authors:
+      - name: "Jae-Hwa Hong"
+        orcid: "0009-0000-2426-2695"
+    id: "doi:10.5281/zenodo.25688846"
+    type: "original-proof"
+    location: "https://doi.org/10.5281/zenodo.25688846"
+    relationship: "other"
+    note: >-
+      The result is first presented by this formalization together with
+      its accompanying preprint (first edition:
+      doi:10.5281/zenodo.25443957; all versions:
+      doi:10.5281/zenodo.25443956). The preprint has not been peer
+      reviewed. The branch palomar-submission ports the Lean sources of
+      the main branch (commit 01a6222d) to Lean's module system and adds
+      the Challenge statement surface. No compared statement was changed.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Computational aspects of relaxation complexity: possibilities and limitations"
+    authors:
+      - "Gennadiy Averkov"
+      - "Christopher Hojny"
+      - "Matthias Schymura"
+    contributors:
+      - name: "Gennadiy Averkov"
+        role: "problem-proposer (Question 24)"
+      - name: "Christopher Hojny"
+        role: "problem-proposer (Question 24)"
+      - name: "Matthias Schymura"
+        role: "problem-proposer (Question 24)"
+    id: "doi:10.1007/s10107-021-01754-8"
+    type: "paper"
+    location: "Mathematical Programming 197 (2023), 1173–1200; Question 24 (Question 21 of arXiv:2105.12509)"
+    relationship: "background"
+    note: >-
+      Proves rc(X) ≤ H(X) + 1 in the plane and asks whether an additive constant
+      exists in higher dimension. As of 2026-12-28, the authors have not been
+      contacted about this formalization.
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Lower bounds on the sizes of integer programs without additional variables"
+    authors:
+      - "Volker Kaibel"
+      - "Stefan Weltge"
+    id: "Math. Program. 154 (2015), 407–425"
+    type: "paper"
+    location: "Mathematical Programming 154 (2015), no. 1–2, 407–425"
+    relationship: "background"
+    note: >-
+      Introduces hiding sets and the bound H(X) ≤ rc(X), which the formalization
+      reproves. As of 2026-12-28, the authors have not been contacted about this
+      formalization.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized and compared: Theorem 1 with its explicit constants for every
+    k ≥ 1 (theorem1_v2), the gap form (theorem1_gap), the case k = 11
+    (theorem1_k11) and the ratio form (theorem1_ratio); Corollary 2 for
+    iterated prisms (corollary2_bounds, corollary2_unbounded); the negative
+    answer for every d ≥ 3 (question21_negative_v2 and the stronger
+    q21_negative_values); and two statements showing that rc is attained and
+    bounded below by H (Xk_has_relaxation, hiding_le_relax). Relaxations
+    have real coefficients. The exact values of rc(X_k), H(X_k) and
+    χ(G(X_k)) are not determined, and the planar theorem of Averkov, Hojny
+    and Schymura is not formalized. Built with Lean 4.35.0 and Mathlib
+    v4.35.0 (commit 56a005855ea17e0b0958f73ec801ae140b0a1679).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Anthropic Claude"
+        - "Google Gemini"
+        - "OpenAI Codex"
+      framework: "agentic coding assistants (Claude Code, Google Antigravity, OpenAI Codex)"
+      tool_setup: >-
+        AI-assisted mathematical exploration, proof drafting, Lean 4
+        formalization and repair, verification scripts, manuscript
+        drafting, internal AI audits, and the module-system port and
+        Challenge extraction for this submission
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local workstation (Windows with WSL2), Lean builds run locally"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The author chose the problem, set the verification criteria, directed
+    the AI systems, and approved the final statements. Large language model
+    systems produced most of the proof search, Lean code, scripts, and draft
+    text, and audited the manuscript and the Lean statements. The author
+    takes full responsibility for the content. The Challenge was extracted
+    from the proof sources by a script (definitions copied verbatim, proofs
+    replaced by sorry, docstrings added where missing) and checked against
+    the Solution by lake comparator.
+
+fidelity:
+  divergences: >-
+    rcN, HN and chiN are natural-number valued, defined by infima and
+    suprema of sets of natural numbers; Xk_has_relaxation shows that the
+    infimum for X_k is attained. The ratio statement is written with ε and K
+    instead of a limit inferior. The paper builds a piecewise-linear surface
+    over a triangulation; Lean uses seven integer supporting planes and 484
+    barycentric certificates, evaluated by the kernel, in its place. The
+    theorem names keep the numbering of the preprint (Question 21).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI audits by Anthropic Claude and OpenAI Codex sessions"
+  notes: >-
+    Not peer reviewed and not reviewed by an independent human expert. The
+    Solution has no sorry, admit, native_decide or custom axiom. For this
+    submission lake comparator (Lean 4.35.0, sandboxed) accepted it with
+    Lean's default kernel and with the bundled independent checkers nanoda
+    and con-ron. The author is not aware of an earlier answer to this
+    question, but novelty was not established by a systematic literature
+    search.
+
+alignment:
+  statements:
+    - source: "Question 24 (Question 21 of the preprint)"
+      lean: "Q21.question21_negative_v2"
+      module: "Palomar.Challenge5"
+      status: "proved"
+      note: "For every d ≥ 3 no additive constant h satisfies rc(X) ≤ H(X) + h for all finite full-dimensional lattice-convex X."
+    - source: "Theorem 1, bounds (1.1)"
+      lean: "Q21.theorem1_v2"
+      module: "Palomar.Challenge5"
+      status: "proved"
+      note: "X_k is lattice-convex and full-dimensional, with rc(X_k) ≥ ⌈16k²/3⌉ and H ≤ χ ≤ 5k² + 3k + 5."
+    - source: "Theorem 1(i)"
+      lean: "Q21.theorem1_gap"
+      module: "Palomar.Challenge5"
+      status: "proved"
+      note: "rc(X_k) - χ(G(X_k)) ≥ (k² - 9k - 15)/3."
+    - source: "Theorem 1(ii)"
+      lean: "Q21.theorem1_k11"
+      module: "Palomar.Challenge5"
+      status: "proved"
+      note: "rc(X_11) ≥ 646 and χ(G(X_11)) ≤ 643."
+    - source: "Theorem 1(iii)"
+      lean: "Q21.theorem1_ratio"
+      module: "Palomar.Challenge5"
+      status: "proved"
+      note: "The lower limit of rc(X_k)/χ(G(X_k)) is at least 16/15, in ε-K form."
+    - source: "Corollary 2, bounds"
+      lean: "Q21.corollary2_bounds"
+      module: "Palomar.Challenge5"
+      status: "proved"
+      note: "Explicit bounds for the prisms X_k × {0, 1}^j."
+    - source: "Corollary 2, unboundedness"
+      lean: "Q21.corollary2_unbounded"
+      module: "Palomar.Challenge5"
+      status: "proved"
+      note: "For every d ≥ 3 the difference rc(X) - χ(G(X)) is unbounded."
+    - source: "Answer with attained values"
+      lean: "Q21.q21_negative_values"
+      module: "Palomar.Challenge5"
+      status: "proved"
+      note: "For all d ≥ 3 and M some X has rc(X) attained and at least M above both H(X) and χ(G(X))."
+    - source: "Auxiliary: rc is attained"
+      lean: "Q21.Xk_has_relaxation"
+      module: "Palomar.Challenge5"
+      status: "proved"
+      note: "X_k has a finite relaxation, so rc(X_k) is attained."
+    - source: "Introduction, H(X) ≤ rc(X)"
+      lean: "Q21.hiding_le_relax"
+      module: "Palomar.Challenge5"
+      status: "proved"
+      note: "A hiding set is never larger than a relaxation."
+
+acknowledgements: >-
+  The Mathlib community and the Lean FRO, and G. Averkov, C. Hojny and M.
+  Schymura, whose question motivated this work.

@@ -1,4 +1,9 @@
-import Paper3A.LocData
+module
+
+public import Paper3A.LocData
+
+@[expose] public section
+
 
 /-!
 # Kernel checks for local genuineness

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.Challenge6",
+  "solution_module": "Palomar.Solution6",
+  "theorem_names": [
+    "AuditC10.conjecture10",
+    "AuditC10.conjecture10_local"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

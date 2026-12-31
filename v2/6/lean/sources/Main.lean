@@ -7,9 +7,14 @@
   4. Case 6b (`case6b_conjecture10`): Width-1 type-`(2,1)` parallel-line local-to-global equivalence
   5. Crown Assembly Theorem (`ahs_conjecture_10_resolved`) and `rc_loc(X) = rc(X)` corollary!
 -/
-import Defs
-import Parallel
-import Prop9
+module
+
+public import Defs
+public import Parallel
+public import Prop9
+
+@[expose] public section
+
 
 namespace AHSC10
 

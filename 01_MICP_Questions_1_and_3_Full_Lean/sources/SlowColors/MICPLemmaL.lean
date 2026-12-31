@@ -1,12 +1,17 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.MetricSpace.Sequences
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Tactic.Module
+
+@[expose] public section
+
 
 /-!
 # Lemma L of Paper 1A (§7), without the flatness theorem

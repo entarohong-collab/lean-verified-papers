@@ -1,15 +1,20 @@
-import Mathlib.Analysis.Convex.Hull
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Int.ModEq
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+module
+
+public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+
+@[expose] public section
+
 
 /-!
 # The midpoint obstruction does not characterize mixed-integer convex representability

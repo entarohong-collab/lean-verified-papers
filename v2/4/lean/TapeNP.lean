@@ -1,4 +1,9 @@
-import AHS20
+module
+
+public import AHS20
+
+@[expose] public section
+
 
 /- Uniform NAND verifiers from discrete Turing machine transitions.
    This file is part of the proof for the fixed-dimension question. -/

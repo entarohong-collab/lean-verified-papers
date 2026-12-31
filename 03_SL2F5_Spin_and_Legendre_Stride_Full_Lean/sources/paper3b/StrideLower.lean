@@ -1,7 +1,12 @@
-import StrideFourier2
-import StrideLiouville
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import StrideFourier2
+public import StrideLiouville
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
+
 
 /-!
 # Paper 3B, Section 3 — lower bound `B_1 ≥ π²/12 - 0.012` for `p ≥ 2601`

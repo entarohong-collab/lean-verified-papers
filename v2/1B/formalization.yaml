@@ -1,0 +1,194 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An Exact Diameter-Growth Criterion for Periodic Decomposition in Rational Mixed-Integer Convex Representability"
+  description: >-
+    Lubin, Vielma and Zadik ask (Question 3) whether the uniform diameter
+    hypothesis of their periodic decomposition theorem can be relaxed. For a
+    nonnegative function g, the formalization proves that bounding the
+    lengths of all segments in the part of a closed rational
+    MICP-representable set inside a ball of radius R by g(R), for large R,
+    forces a finite decomposition into compact convex sets and closed
+    periodic sets in every finite dimension if and only if liminf g(R)/R = 0
+    (Theorem 1.3). The converse uses four-dimensional sets in the maximum
+    norm and in the Euclidean norm. The statement is a criterion for the
+    bound g, not a test for an individual set.
+  authors:
+    - name: "Jae-Hwa Hong"
+      orcid: "0009-0000-2426-2695"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Jae-Hwa Hong"
+      orcid: "0009-0000-2426-2695"
+
+classification:
+  arxiv: ["math.OC", "math.MG"]
+  msc2020: ["90C11", "90C25", "52A20", "90C22", "68V20"]
+
+sources:
+  - title: "An Exact Diameter-Growth Criterion for Periodic Decomposition in Rational Mixed-Integer Convex Representability (Zenodo preprint, second edition)"
+    authors:
+      - name: "Jae-Hwa Hong"
+        orcid: "0009-0000-2426-2695"
+    id: "doi:10.5281/zenodo.25688804"
+    type: "original-proof"
+    location: "https://doi.org/10.5281/zenodo.25688804"
+    relationship: "other"
+    note: >-
+      The result is first presented by this formalization together with
+      its accompanying preprint (first edition:
+      doi:10.5281/zenodo.25443369; all versions:
+      doi:10.5281/zenodo.25443368). The preprint has not been peer
+      reviewed. The branch palomar-submission ports the Lean sources of
+      the main branch (commit 01a6222d) to Lean's module system and adds
+      the Challenge statement surface. No compared statement was changed.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Mixed-integer convex representability"
+    authors:
+      - "Miles Lubin"
+      - "Juan Pablo Vielma"
+      - "Ilias Zadik"
+    contributors:
+      - name: "Miles Lubin"
+        role: "problem-proposer (Question 3)"
+      - name: "Juan Pablo Vielma"
+        role: "problem-proposer (Question 3)"
+      - name: "Ilias Zadik"
+        role: "problem-proposer (Question 3)"
+    id: "arXiv:1706.05135v3"
+    type: "paper"
+    location: "Mathematics of Operations Research 47(1) (2022), 720–749; Theorem 5.1 and Question 3 (p. 33 of arXiv:1706.05135v3)"
+    relationship: "background"
+    note: >-
+      Proves the periodic decomposition theorem under a uniform diameter bound
+      and poses Question 3. As of 2026-12-28, the authors have not been
+      contacted about this formalization.
+    author_endorsement: "not-contacted"
+  - title: "A characterization of compact mixed-integer convex representable sets"
+    authors:
+      - "T. Xu"
+      - "L. Wei"
+      - "K. Yu"
+    id: "arXiv:2612.03152v2"
+    type: "paper"
+    location: "arXiv:2612.03152v2"
+    relationship: "background"
+    note: >-
+      Related characterization of compact MICP-representable sets, cited in the
+      paper for comparison. As of 2026-12-28, the authors have not been
+      contacted about this formalization.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized and compared: the equivalence of Theorem 1.3 (theorem_1_3),
+    with the four-dimensional condition stated in the maximum norm and in
+    the Euclidean norm; the equivalence of the two forms of the growth
+    condition (condition_three_iff); the first sentence of Corollary 1.4
+    (corollary_1_4); Proposition 3.1(iii) in the maximum norm
+    (proposition_3_1_iii); Lemma 2.1; the choice of scale in the proof of
+    Theorem 1.3 with (2.1) and (2.2) (tex_scale); and the decomposition for
+    a single set (tex_decomposition). Not in the comparison: Proposition 1.2
+    on the unclosed recession cone, the power case of Corollary 1.4 and the
+    explicit bounds of Proposition 1.5, which other files of the project
+    prove. Built with Lean 4.35.0 and Mathlib v4.35.0 (commit
+    56a005855ea17e0b0958f73ec801ae140b0a1679).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Anthropic Claude"
+        - "Google Gemini"
+        - "OpenAI Codex"
+      framework: "agentic coding assistants (Claude Code, Google Antigravity, OpenAI Codex)"
+      tool_setup: >-
+        AI-assisted mathematical exploration, proof drafting, Lean 4
+        formalization and repair, verification scripts, manuscript
+        drafting, internal AI audits, and the module-system port and
+        Challenge extraction for this submission
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local workstation (Windows with WSL2), Lean builds run locally"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The author chose the problem, set the verification criteria, directed
+    the AI systems, and approved the final statements. Large language model
+    systems produced most of the proof search, Lean code, scripts, and draft
+    text, and audited the manuscript and the Lean statements. The author
+    takes full responsibility for the content. The Challenge was extracted
+    from the proof sources by a script (definitions copied verbatim, proofs
+    replaced by sorry, docstrings added where missing) and checked against
+    the Solution by lake comparator.
+
+fidelity:
+  divergences: >-
+    The limit inferior is stated in the extended reals (EReal), because
+    Mathlib gives unbounded real limits inferior a default value, and is
+    proved equivalent to convergence along a sequence of radii. The bound g
+    is a function on all of ℝ whose values at nonpositive arguments are
+    irrelevant. The spaces are finite-dimensional real normed spaces;
+    rational representability is the predicate defined in the Challenge.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "AI audits by Anthropic Claude and OpenAI Codex sessions"
+  notes: >-
+    Not peer reviewed and not reviewed by an independent human expert. The
+    Solution has no sorry, admit, native_decide or custom axiom. For this
+    submission lake comparator (Lean 4.35.0, sandboxed) accepted it with
+    Lean's default kernel and with the bundled independent checkers nanoda
+    and con-ron. The author is not aware of an earlier answer to Question 3,
+    but novelty was not established by a systematic literature search.
+
+alignment:
+  statements:
+    - source: "Theorem 1.3"
+      lean: "Paper1B.theorem_1_3"
+      module: "Palomar.Challenge1B"
+      status: "proved"
+      note: "Conditions (1), (2) in both norms on ℝ⁴, and (3) in both forms are equivalent."
+    - source: "Theorem 1.3, condition (3)"
+      lean: "Paper1B.condition_three_iff"
+      module: "Palomar.Challenge1B"
+      status: "proved"
+      note: "liminf g(R)/R = 0 in EReal is equivalent to convergence to 0 along radii tending to infinity."
+    - source: "Corollary 1.4 (first sentence)"
+      lean: "Paper1B.corollary_1_4"
+      module: "Palomar.Challenge1B"
+      status: "proved"
+      note: "A closed rational MICP-representable set with liminf D_S(R)/R = 0 has the decomposition."
+    - source: "Lemma 2.1"
+      lean: "Paper1B.lemma_2_1"
+      module: "Palomar.Challenge1B"
+      status: "proved"
+      note: "Length bound for segments with an endpoint in the ball of radius R/2."
+    - source: "Section 2, (2.1) and (2.2)"
+      lean: "Paper1B.tex_scale"
+      module: "Palomar.Challenge1B"
+      status: "proved"
+      note: "The scale k = ⌊R/(2M)⌋ and the resulting bounds."
+    - source: "Section 2, (3) ⇒ (1)"
+      lean: "Paper1B.tex_decomposition"
+      module: "Palomar.Challenge1B"
+      status: "proved"
+      note: "The decomposition for one set under the growth condition along some radii."
+    - source: "Proposition 3.1(iii)"
+      lean: "Paper1B.proposition_3_1_iii"
+      module: "Palomar.Challenge1B"
+      status: "proved"
+      note: "In the witness set convex subsets are bounded, segments satisfy the length bound, and D_S(R) ≤ λR, in the maximum norm."
+
+acknowledgements: >-
+  The Mathlib community and the Lean FRO, and M. Lubin, J. P. Vielma and I.
+  Zadik, whose Question 3 motivated this work.
